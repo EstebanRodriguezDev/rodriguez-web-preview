@@ -866,6 +866,13 @@ html[data-hero-capas="inicial"] .hero-capas-prototipo .hero-capas-control[hidden
 .hero-capas-prototipo .hero-capas-capa[aria-pressed="true"] {
   border-color: var(--rw-color-action);
   background: var(--rw-color-accent-surface);
+  box-shadow: inset 0 0 0 1px var(--rw-color-action);
+}
+
+@media (forced-colors: active) {
+  .hero-capas-prototipo .hero-capas-capa[aria-pressed="true"] {
+    border: 2px solid;
+  }
 }
 
 /* Control único de reproducción (pausar / reanudar / repetir): sólo icono.

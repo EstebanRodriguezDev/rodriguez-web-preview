@@ -2499,6 +2499,30 @@ export function estadoEn(t, poses, opciones = {}) {
   return estadoRetornoFoto(tiempo - tp.retornoFoto, poses, opciones);
 }
 
+// Nombre seleccionado por estado: el de la capa al frente, con la elección
+// manual explícita en el instante en que se elige. Antes de que aparezca la
+// caja de Diseño visual en la entrada no hay ninguna seleccionada. Fallback:
+// diseno.
+export function capaSeleccionadaDeEstado(estado) {
+  if (!estado) return 'diseno';
+  if (estado.fase === 'entrada') {
+    const visibleDiseno = estado.nombres && estado.nombres.cajas
+      ? Number(estado.nombres.cajas.diseno) || 0
+      : (estado.capas && estado.capas.diseno ? Number(estado.capas.diseno.o) || 0 : 1);
+    if (!(visibleDiseno > 0)) return null;
+  }
+  if (CAPAS.includes(estado.capa)) return estado.capa;
+  if (estado.nombres && Array.isArray(estado.nombres.orden)) {
+    const capaNom = estado.nombres.orden[0];
+    if (CAPAS.includes(capaNom)) return capaNom;
+  }
+  if (Array.isArray(estado.orden)) {
+    const capaOrden = PLANO_A_CAPA[estado.orden[0]];
+    if (CAPAS.includes(capaOrden)) return capaOrden;
+  }
+  return 'diseno';
+}
+
 // ---------- Pila de capas (misma cuenta que stackPose de view.js) ----------
 
 export function stackPose(original, from, to, progress, selected) {
@@ -3385,6 +3409,7 @@ export function segmentoGuiaEscritorio(capa, planoEstado, opciones = {}) {
 export function escribirGuiasEstado(estado, ctx) {
   const { esMovil, layoutMovil, guiasCapa, guiasMoviles, fijar, capaSel } = ctx || {};
   const quitar = ctx && typeof ctx.quitar === 'function' ? ctx.quitar : null;
+  const seleccionada = capaSel !== undefined ? capaSel : capaSeleccionadaDeEstado(estado);
   if (esMovil && layoutMovil) {
     for (const capa of CAPAS) {
       const plano = CAPA_A_PLANO[capa];
@@ -3400,7 +3425,7 @@ export function escribirGuiasEstado(estado, ctx) {
       const oculta = g <= 0 || pts.length < 2;
       fijar(path, 'opacity', oculta ? '0' : '1');
       fijar(path, 'visibility', oculta ? 'hidden' : 'visible');
-      fijar(path, 'dataSeleccionada', estado.capa === capa ? 'true' : 'false');
+      fijar(path, 'dataSeleccionada', seleccionada === capa ? 'true' : 'false');
     }
     return;
   }
@@ -3434,7 +3459,7 @@ export function escribirGuiasEstado(estado, ctx) {
     if (quitar) quitar(guia, 'strokeDashoffset');
     fijar(guia, 'opacity', g <= 0 ? '0' : '1');
     if (typeof guia.setAttribute === 'function') {
-      const pressed = String(capa === capaSel);
+      const pressed = String(capa === seleccionada);
       if (!guia.getAttribute || guia.getAttribute('data-presionada') !== pressed) {
         guia.setAttribute('data-presionada', pressed);
       }
@@ -4503,7 +4528,7 @@ function iniciar() {
       quitar,
       marco: layoutEscritorio ? layoutEscritorio.marco : 600,
       dpr: typeof window !== 'undefined' && window.devicePixelRatio ? window.devicePixelRatio : 1,
-      capaSel: capaSeleccionada(),
+      capaSel: capaSeleccionadaDeEstado(estado),
     });
   }
 
@@ -4520,12 +4545,6 @@ function iniciar() {
   }
 
   // ---------- Estado actual y reloj ----------
-  function capaSeleccionada() {
-    if (app.modo === 'reducido') return app.capaReducida;
-    if (app.modo === 'capas' || app.modo === 'reinicio') return app.capaActual;
-    return null;
-  }
-
   function estadoActual() {
     const o = opciones();
     switch (app.modo) {
@@ -4551,8 +4570,8 @@ function iniciar() {
 
   const ui = { quieto: null, controlEstado: null, controlEtiqueta: null, controlOculto: null };
 
-  function actualizarUI() {
-    const capaSel = capaSeleccionada();
+  function actualizarUI(estado) {
+    const capaSel = capaSeleccionadaDeEstado(estado);
     for (const capa of CAPAS) {
       const btn = botonesCapa[capa];
       if (!btn) continue;
@@ -4613,7 +4632,7 @@ function iniciar() {
     actualizarPromocionMovil();
     aplicarEstado(estado);
     aplicarOpacidadArte();
-    actualizarUI();
+    actualizarUI(estado);
     const quieto = esQuieto(estado);
     if (ui.quieto !== quieto) {
       ui.quieto = quieto;
