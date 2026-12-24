@@ -5,29 +5,6 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>
-    (() => {
-      const raiz = document.documentElement;
-      const inicial = { pendiente: true, expirado: false, timer: 0 };
-      window.__heroCapasInicial = inicial;
-      raiz.setAttribute('data-hero-capas', 'inicial');
-      inicial.timer = window.setTimeout(() => {
-        if (!inicial.pendiente) return;
-        inicial.pendiente = false;
-        inicial.expirado = true;
-        inicial.timer = 0;
-        raiz.removeAttribute('data-hero-capas');
-      }, 3000);
-      window.__heroCapasCancelarInicial = () => {
-        if (inicial.timer) {
-          window.clearTimeout(inicial.timer);
-          inicial.timer = 0;
-        }
-        inicial.pendiente = false;
-        raiz.removeAttribute('data-hero-capas');
-      };
-    })();
-  </script>
   <script data-no-optimize="1">
     (() => {
       const raiz = document.documentElement;
@@ -50,21 +27,23 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800&amp;family=Host+Grotesk:wght@400;500;600&amp;display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/css/tokens.css?v=9afb43d0">
-  <link rel="stylesheet" href="assets/css/reset.css?v=9afb43d0">
-  <link rel="stylesheet" href="assets/css/base.css?v=9afb43d0">
-  <link rel="stylesheet" href="assets/css/layout.css?v=9afb43d0">
-  <link rel="stylesheet" href="assets/css/components.css?v=9afb43d0">
-  <link rel="stylesheet" href="assets/css/sections.css?v=9afb43d0">
-  <link rel="stylesheet" href="assets/css/utilities.css?v=9afb43d0">
-  <link rel="stylesheet" href="assets/css/motion.css?v=9afb43d0">
-  <link rel="stylesheet" href="assets/hero-capas/hero-capas.css?v=9afb43d0">
-  <script type="module" src="assets/hero-capas/hero-capas.js?v=9afb43d0"
-    onerror="(() => { const raiz = document.documentElement; if (window.__heroCapasCancelarInicial) window.__heroCapasCancelarInicial(); else raiz.removeAttribute('data-hero-capas'); const restaurar = () => { const escenario = document.querySelector('.hero-capas'); if (escenario) { escenario.removeAttribute('data-prototipo'); escenario.removeAttribute('data-pose'); escenario.setAttribute('data-moment', 'rest'); } document.querySelectorAll('.hero-capas-capas, .hero-capas-control, .hero-capas-guias-escritorio').forEach((nodo) => { nodo.hidden = true; }); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restaurar, { once: true }); else restaurar(); })()"></script>
-  <script type="module" src="assets/js/main.js?v=9afb43d0"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css?v=062e8c56">
+  <link rel="stylesheet" href="assets/css/reset.css?v=062e8c56">
+  <link rel="stylesheet" href="assets/css/base.css?v=062e8c56">
+  <link rel="stylesheet" href="assets/css/layout.css?v=062e8c56">
+  <link rel="stylesheet" href="assets/css/components.css?v=062e8c56">
+  <link rel="stylesheet" href="assets/css/sections.css?v=062e8c56">
+  <link rel="stylesheet" href="assets/css/utilities.css?v=062e8c56">
+  <link rel="stylesheet" href="assets/css/motion.css?v=062e8c56">
+  <link rel="stylesheet" href="assets/hero-capas/hero-capas.css?v=062e8c56">
+  <link rel="stylesheet" href="assets/hero-capas/capa-superpuesta.css?v=062e8c56">
+  <link rel="stylesheet" href="assets/hero-capas/portada-tipografia.css?v=062e8c56">
+  <script type="module" src="assets/hero-capas/auto-inicio.js?v=062e8c56"
+    onerror="(() => { document.querySelectorAll('.hero-capas-raiz').forEach((raiz) => { if (raiz.heroCapasTimer) window.clearTimeout(raiz.heroCapasTimer); raiz.setAttribute('data-portada', 'quieta'); }); })()"></script>
+  <script type="module" src="assets/js/main.js?v=062e8c56"></script>
 </head>
 
-<body class="rw-page hero-capas-prototipo">
+<body class="rw-page">
   <a class="rw-skip-link" href="#contenido">Saltar al contenido</a>
   <header class="rw-site-header">
     <div class="rw-container">
@@ -107,7 +86,15 @@
             </svg><span>Podés contarme tu caso por escrito. Si hace falta hablar, coordinamos una charla breve.</span></p>
         </div>
         <div class="rw-hero__visual">
-          <div class="hero-capas-marco">
+          <div class="hero-capas-raiz" data-hero-capas-raiz
+            data-nombre-diseno="Diseño visual" data-nombre-contenido="Contenido" data-nombre-estructura="Estructura"
+            data-texto-chip="Lo cambiás vos"
+            data-mensaje-etiqueta="Ejemplo" data-mensaje-titulo="Consulta por un destino"
+            data-mensaje-texto="«Hola, vi los destinos y me gustó el Lago. ¿Tienen lugar para dos?»"
+            data-control-pausar="Pausar animación" data-control-reanudar="Reanudar animación" data-control-repetir="Repetir animación"
+            data-anuncio-capa="Capa {capa} seleccionada. La animación se detuvo.">
+            <script>(()=>{const r=document.currentScript.parentElement;if(!r)return;r.setAttribute('data-portada','inicial');r.heroCapasTimer=setTimeout(()=>{if(r.getAttribute('data-portada')==='inicial')r.setAttribute('data-portada','quieta')},3000)})()</script>
+            <div class="hero-capas-marco">
             <button class="hero-capas-control" type="button" data-control data-estado="pausar" aria-label="Pausar animación" hidden>
               <svg class="hero-capas-control__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <g data-icono="pausar">
@@ -124,6 +111,42 @@
               </svg>
             </button>
             <div class="hero-capas-zona">
+              <div class="hero-capas-quieta">
+                <div class="hero-capas-superpuesta">
+                  <picture class="hero-capas-superpuesta__imagen" aria-hidden="true">
+                    <source media="(max-width: 607.98px)" type="image/avif" srcset="assets/hero-capas/img/m/portada-quieta.avif?v=104560f7">
+                    <source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/portada-quieta.webp?v=104560f7">
+                    <source type="image/avif" srcset="assets/hero-capas/img/portada-quieta.avif?v=104560f7">
+                    <img src="assets/hero-capas/img/portada-quieta.webp?v=104560f7" width="1080" height="1080" alt="" loading="lazy" decoding="async">
+                  </picture>
+                  <div class="hero-capas-superpuesta__nombres">
+                    <span class="hero-capas-superpuesta__nombre hero-capas-superpuesta__nombre--diseno hero-capas-superpuesta__nombre--seleccionado" data-nombre-capa="diseno">Diseño visual<span class="hero-capas-superpuesta__marca" aria-hidden="true"></span></span>
+                    <span class="hero-capas-superpuesta__nombre hero-capas-superpuesta__nombre--contenido" data-nombre-capa="contenido">Contenido</span>
+                    <span class="hero-capas-superpuesta__nombre hero-capas-superpuesta__nombre--estructura" data-nombre-capa="estructura">Estructura</span>
+                    <div class="hero-capas-superpuesta__guias hero-capas-superpuesta__guias--escritorio" aria-hidden="true">
+                      <svg viewBox="0 0 100 90" preserveAspectRatio="none" focusable="false">
+                        <line class="hero-capas-superpuesta__guia hero-capas-superpuesta__guia--diseno hero-capas-superpuesta__guia--seleccionada" x1="77.6667" y1="27.8333" x2="70.0917" y2="27.8333"></line>
+                        <line class="hero-capas-superpuesta__guia hero-capas-superpuesta__guia--contenido" x1="77.6667" y1="42.3333" x2="72.2854" y2="42.3333"></line>
+                        <line class="hero-capas-superpuesta__guia hero-capas-superpuesta__guia--estructura" x1="77.6667" y1="54.8333" x2="75.2667" y2="54.8333"></line>
+                      </svg>
+                    </div>
+                    <div class="hero-capas-superpuesta__guias hero-capas-superpuesta__guias--movil" aria-hidden="true">
+                      <span class="hero-capas-superpuesta__segmento hero-capas-superpuesta__segmento--diseno-1 hero-capas-superpuesta__segmento--seleccionado"></span>
+                      <span class="hero-capas-superpuesta__segmento hero-capas-superpuesta__segmento--contenido-1"></span>
+                      <span class="hero-capas-superpuesta__segmento hero-capas-superpuesta__segmento--contenido-2"></span>
+                      <span class="hero-capas-superpuesta__segmento hero-capas-superpuesta__segmento--contenido-3"></span>
+                      <span class="hero-capas-superpuesta__segmento hero-capas-superpuesta__segmento--estructura-1"></span>
+                      <span class="hero-capas-superpuesta__segmento hero-capas-superpuesta__segmento--estructura-2"></span>
+                      <span class="hero-capas-superpuesta__segmento hero-capas-superpuesta__segmento--estructura-3"></span>
+                    </div>
+                  </div>
+                  <span class="hero-capas-superpuesta__chip" aria-hidden="true">Lo cambiás vos</span>
+                  <div class="hero-capas-superpuesta__mensaje" aria-hidden="true">
+                    <div class="hero-capas-superpuesta__mensaje__cabecera"><span class="hero-capas-superpuesta__mensaje__chip">Ejemplo</span><span class="hero-capas-superpuesta__mensaje__titulo">Consulta por un destino</span></div>
+                    <p class="hero-capas-superpuesta__mensaje__texto">«Hola, vi los destinos y me gustó el Lago. ¿Tienen lugar para dos?»</p>
+                  </div>
+                </div>
+              </div>
               <div class="hero-capas" data-moment="rest">
 <div class="hero-capas-plano hero-capas-plano--estructura" aria-hidden="true">
               <div class="hero-capas-gesto hero-capas-gesto--estructura" aria-hidden="true">
@@ -264,16 +287,16 @@
                   </svg>
                 </div>
                 <div class="hero-capas-capas" role="group" aria-label="Capas" hidden>
-                  <button class="hero-capas-capa hero-capas-capa--diseno" type="button" aria-pressed="false">Diseño visual</button>
-                  <button class="hero-capas-capa hero-capas-capa--contenido" type="button" aria-pressed="false">Contenido</button>
-                  <button class="hero-capas-capa hero-capas-capa--estructura" type="button" aria-pressed="false">Estructura</button>
+                  <button class="hero-capas-capa hero-capas-capa--diseno" type="button" aria-pressed="false"><span class="hero-capas-capa__texto">Diseño visual</span></button>
+                  <button class="hero-capas-capa hero-capas-capa--contenido" type="button" aria-pressed="false"><span class="hero-capas-capa__texto">Contenido</span></button>
+                  <button class="hero-capas-capa hero-capas-capa--estructura" type="button" aria-pressed="false"><span class="hero-capas-capa__texto">Estructura</span></button>
                 </div>
               </div>
             </div>
           </div>
-
-          <p class="rw-visually-hidden" data-descripcion>Ilustración en capas de una página de ejemplo: primero aparece la estructura con su nombre, después el contenido y al final el diseño visual, que se arma con sus piezas, primero edita el título y después cambia la foto —el título y la foto los puede cambiar el dueño del sitio— y, al final, el título original y la foto original vuelven a su lugar. Al pulsar el botón «Ver destinos», las tarjetas Montaña y Lago se levantan una por una: Montaña vuelve a su lugar y Lago queda levantada mientras sale una consulta por un destino: «Hola, vi los destinos y me gustó el Lago. ¿Tienen lugar para dos?». Cada capa se puede elegir por su nombre o tocando la ilustración y hace su propio gesto: Estructura dibuja sus líneas; Contenido escribe primero sus textos y después baja sus fotos y tarjetas; Diseño visual levanta sus piezas. La animación se puede pausar y repetir, y está oculta para tecnologías de asistencia; los botones de capa y de control sí son accesibles.</p>
-          <p class="rw-visually-hidden" role="status" aria-live="polite" data-anuncio></p>
+            <p class="rw-visually-hidden" data-descripcion>Ilustración en capas de una página de ejemplo: primero aparece la estructura con su nombre, después el contenido y al final el diseño visual, que se arma con sus piezas, primero edita el título y después cambia la foto —el título y la foto los puede cambiar el dueño del sitio— y, al final, el título original y la foto original vuelven a su lugar. Al pulsar el botón «Ver destinos», las tarjetas Montaña y Lago se levantan una por una: Montaña vuelve a su lugar y Lago queda levantada mientras sale una consulta por un destino: «Hola, vi los destinos y me gustó el Lago. ¿Tienen lugar para dos?». Cada capa se puede elegir por su nombre o tocando la ilustración y hace su propio gesto: Estructura dibuja sus líneas; Contenido escribe primero sus textos y después baja sus fotos y tarjetas; Diseño visual levanta sus piezas. La animación se puede pausar y repetir, y está oculta para tecnologías de asistencia; los botones de capa y de control sí son accesibles.</p>
+            <p class="rw-visually-hidden" role="status" aria-live="polite" data-anuncio></p>
+          </div>
         </div>
       </div>
     </section>

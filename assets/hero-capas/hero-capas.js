@@ -118,13 +118,7 @@ export function zPiezasGestoDe(estado) {
 // Sólo lo necesario para animar: caja de cada arte, plumas por letra, puntos de
 // cursor (arriba/abajo, que también definen el corte por letra) y dirección de
 // corte. Datos mínimos embebidos (~3 KB), sin el JSON completo de 450 KB.
-export const TITULO_TEXTO = {
-  viejo: ['Diseñá tu próxima', 'escapada'],
-  nuevo: ['Viví tu próxima', 'aventura'],
-  etiqueta: 'Lo cambiás vos',
-};
-export const ETIQUETA_TEXTO = TITULO_TEXTO.etiqueta;
-export const TITULO_GEO = {"viejo":{"caja":{"x":14.312,"y":24.125,"w":27.125,"h":15.062},"lineas":[{"texto":"DiseÃ±Ã¡ tu prÃ³xima","plumas":[[16.924,36.217],[18.941,35.353],[19.619,35.062],[21.109,34.423],[22.724,33.731],[24.401,33.013],[25.977,32.337],[26.561,32.087],[27.579,31.65],[29.256,30.932],[29.84,30.681],[31.556,29.946],[32.613,29.493],[34.282,28.778],[35.827,28.116],[36.504,27.825],[39.056,26.731],[40.632,26.056]],"cursores":[[[14.821,34.229],[17.446,36.712]],[[16.839,33.365],[19.464,35.847]],[[17.516,33.074],[20.141,35.557]],[[19.007,32.435],[21.632,34.918]],[[20.622,31.743],[23.247,34.226]],[[22.298,31.025],[24.924,33.507]],[[23.874,30.349],[26.5,32.832]],[[24.459,30.099],[27.084,32.581]],[[25.477,29.662],[28.102,32.145]],[[27.154,28.944],[29.779,31.426]],[[27.738,28.693],[30.363,31.176]],[[29.453,27.958],[32.079,30.44]],[[30.51,27.505],[33.136,29.987]],[[32.179,26.79],[34.804,29.272]],[[33.724,26.127],[36.35,28.61]],[[34.402,25.837],[37.027,28.32]],[[36.954,24.743],[39.579,27.226]],[[38.53,24.068],[41.155,26.55]]],"direccion":[0.72648,0.68718]},{"texto":"escapada","plumas":[[18.958,38.115],[20.716,37.361],[22.35,36.661],[24.092,35.914],[25.819,35.174],[27.686,34.374],[29.412,33.634],[31.287,32.831],[33.013,32.091]],"cursores":[[[16.787,36.062],[19.504,38.631]],[[18.545,35.308],[21.262,37.877]],[[20.179,34.608],[22.896,37.177]],[[21.921,33.861],[24.638,36.43]],[[23.648,33.121],[26.365,35.69]],[[25.515,32.321],[28.231,34.89]],[[27.241,31.581],[29.958,34.15]],[[29.115,30.778],[31.832,33.347]],[[30.842,30.037],[33.559,32.607]]],"direccion":[0.72662,0.68704]}]},"nuevo":{"caja":{"x":15.0,"y":26.5,"w":21.875,"h":12.062},"lineas":[{"texto":"VivÃ­ tu prÃ³xima","plumas":[[16.924,36.217],[18.964,35.343],[19.642,35.052],[21.241,34.367],[21.911,34.08],[22.495,33.83],[23.513,33.393],[25.19,32.674],[25.774,32.424],[27.49,31.689],[28.547,31.236],[30.216,30.52],[31.761,29.858],[32.438,29.568],[34.99,28.474],[36.566,27.799]],"cursores":[[[14.821,34.229],[17.446,36.712]],[[16.862,33.355],[19.487,35.837]],[[17.539,33.064],[20.165,35.547]],[[19.139,32.379],[21.764,34.861]],[[19.808,32.092],[22.433,34.574]],[[20.393,31.841],[23.018,34.324]],[[21.411,31.405],[24.036,33.887]],[[23.087,30.686],[25.713,33.169]],[[23.672,30.436],[26.297,32.918]],[[25.387,29.701],[28.012,32.183]],[[26.444,29.248],[29.069,31.73]],[[28.113,28.532],[30.738,31.015]],[[29.658,27.87],[32.283,30.353]],[[30.335,27.58],[32.961,30.062]],[[32.888,26.486],[35.513,28.968]],[[34.464,25.81],[37.089,28.293]]],"direccion":[0.72648,0.68718]},{"texto":"aventura","plumas":[[18.958,38.115],[20.685,37.375],[22.427,36.628],[24.185,35.874],[26.021,35.088],[27.167,34.597],[29.002,33.81],[30.187,33.302],[31.914,32.562]],"cursores":[[[16.787,36.062],[19.504,38.631]],[[18.514,35.321],[21.231,37.89]],[[20.256,34.575],[22.973,37.144]],[[22.014,33.821],[24.731,36.39]],[[23.85,33.035],[26.566,35.604]],[[24.996,32.543],[27.712,35.112]],[[26.831,31.757],[29.548,34.326]],[[28.016,31.249],[30.732,33.818]],[[29.743,30.509],[32.459,33.078]]],"direccion":[0.72662,0.68704]}]}};
+export const TITULO_GEO = {"viejo":{"caja":{"x":14.312,"y":24.125,"w":27.125,"h":15.062},"lineas":[{"plumas":[[16.924,36.217],[18.941,35.353],[19.619,35.062],[21.109,34.423],[22.724,33.731],[24.401,33.013],[25.977,32.337],[26.561,32.087],[27.579,31.65],[29.256,30.932],[29.84,30.681],[31.556,29.946],[32.613,29.493],[34.282,28.778],[35.827,28.116],[36.504,27.825],[39.056,26.731],[40.632,26.056]],"cursores":[[[14.821,34.229],[17.446,36.712]],[[16.839,33.365],[19.464,35.847]],[[17.516,33.074],[20.141,35.557]],[[19.007,32.435],[21.632,34.918]],[[20.622,31.743],[23.247,34.226]],[[22.298,31.025],[24.924,33.507]],[[23.874,30.349],[26.5,32.832]],[[24.459,30.099],[27.084,32.581]],[[25.477,29.662],[28.102,32.145]],[[27.154,28.944],[29.779,31.426]],[[27.738,28.693],[30.363,31.176]],[[29.453,27.958],[32.079,30.44]],[[30.51,27.505],[33.136,29.987]],[[32.179,26.79],[34.804,29.272]],[[33.724,26.127],[36.35,28.61]],[[34.402,25.837],[37.027,28.32]],[[36.954,24.743],[39.579,27.226]],[[38.53,24.068],[41.155,26.55]]],"direccion":[0.72648,0.68718]},{"plumas":[[18.958,38.115],[20.716,37.361],[22.35,36.661],[24.092,35.914],[25.819,35.174],[27.686,34.374],[29.412,33.634],[31.287,32.831],[33.013,32.091]],"cursores":[[[16.787,36.062],[19.504,38.631]],[[18.545,35.308],[21.262,37.877]],[[20.179,34.608],[22.896,37.177]],[[21.921,33.861],[24.638,36.43]],[[23.648,33.121],[26.365,35.69]],[[25.515,32.321],[28.231,34.89]],[[27.241,31.581],[29.958,34.15]],[[29.115,30.778],[31.832,33.347]],[[30.842,30.037],[33.559,32.607]]],"direccion":[0.72662,0.68704]}]},"nuevo":{"caja":{"x":15.0,"y":26.5,"w":21.875,"h":12.062},"lineas":[{"plumas":[[16.924,36.217],[18.964,35.343],[19.642,35.052],[21.241,34.367],[21.911,34.08],[22.495,33.83],[23.513,33.393],[25.19,32.674],[25.774,32.424],[27.49,31.689],[28.547,31.236],[30.216,30.52],[31.761,29.858],[32.438,29.568],[34.99,28.474],[36.566,27.799]],"cursores":[[[14.821,34.229],[17.446,36.712]],[[16.862,33.355],[19.487,35.837]],[[17.539,33.064],[20.165,35.547]],[[19.139,32.379],[21.764,34.861]],[[19.808,32.092],[22.433,34.574]],[[20.393,31.841],[23.018,34.324]],[[21.411,31.405],[24.036,33.887]],[[23.087,30.686],[25.713,33.169]],[[23.672,30.436],[26.297,32.918]],[[25.387,29.701],[28.012,32.183]],[[26.444,29.248],[29.069,31.73]],[[28.113,28.532],[30.738,31.015]],[[29.658,27.87],[32.283,30.353]],[[30.335,27.58],[32.961,30.062]],[[32.888,26.486],[35.513,28.968]],[[34.464,25.81],[37.089,28.293]]],"direccion":[0.72648,0.68718]},{"plumas":[[18.958,38.115],[20.685,37.375],[22.427,36.628],[24.185,35.874],[26.021,35.088],[27.167,34.597],[29.002,33.81],[30.187,33.302],[31.914,32.562]],"cursores":[[[16.787,36.062],[19.504,38.631]],[[18.514,35.321],[21.231,37.89]],[[20.256,34.575],[22.973,37.144]],[[22.014,33.821],[24.731,36.39]],[[23.85,33.035],[26.566,35.604]],[[24.996,32.543],[27.712,35.112]],[[26.831,31.757],[29.548,34.326]],[[28.016,31.249],[30.732,33.818]],[[29.743,30.509],[32.459,33.078]]],"direccion":[0.72662,0.68704]}]}};
 
 const TITULO_EDIT_BASE = { espera: 200, borrado: 550, escritura: 1000, caretQueda: 250, hold: 500, etiquetaDur: 200, etiquetaSaleDur: 200 };
 function armarTimingsTitulo(base, escala = 1) {
@@ -631,29 +625,25 @@ export function promocionMovil(modo, seleccionReposo, esMovil) {
 }
 
 // ---------- Control único (pausar / reanudar / repetir) y repetición ----------
-export const NOMBRES_CONTROL = {
-  pausar: 'Pausar animación',
-  reanudar: 'Reanudar animación',
-  repetir: 'Repetir animación',
-};
-
 export const DURACION_REINICIO = 320;
 
 // Estado accesible del único botón: sin texto visible, sin aria-pressed.
-export function estadoControl(opciones = {}) {
+// Las etiquetas se reciben desde los data attributes de la raíz (markup).
+export function estadoControl(opciones = {}, etiquetas = {}) {
   const modo = opciones && opciones.modo ? opciones.modo : 'auto';
   const pausado = Boolean(opciones && opciones.pausado);
   const terminado = Boolean(opciones && opciones.terminado);
+  const labels = etiquetas || {};
   if (modo === 'reducido' || modo === 'cargando') {
     return { oculto: true, estado: null, icono: null, etiqueta: '' };
   }
   if (terminado || modo === 'fin') {
-    return { oculto: false, estado: 'repetir', icono: 'repetir', etiqueta: NOMBRES_CONTROL.repetir };
+    return { oculto: false, estado: 'repetir', icono: 'repetir', etiqueta: labels.repetir || '' };
   }
   if ((modo === 'auto' || modo === 'reinicio') && !pausado) {
-    return { oculto: false, estado: 'pausar', icono: 'pausar', etiqueta: NOMBRES_CONTROL.pausar };
+    return { oculto: false, estado: 'pausar', icono: 'pausar', etiqueta: labels.pausar || '' };
   }
-  return { oculto: false, estado: 'reanudar', icono: 'reanudar', etiqueta: NOMBRES_CONTROL.reanudar };
+  return { oculto: false, estado: 'reanudar', icono: 'reanudar', etiqueta: labels.reanudar || '' };
 }
 
 // Velo de salida (1 → 0) y de restauración (desde → 1) de la repetición.
@@ -1181,16 +1171,16 @@ export const GROSOR_MASCARA = 26; // trazos.json grosor_mascara (viewBox 0 0 160
 export const CONTENIDO_GEOM = {
   lienzo: 1600,
   piezas: {
-    "c-foto": { x: 41.688, y: 30.75, w: 32.062, h: 19.062, casa: "contenido-foto.webp", suelta: "contenido-foto-suelta.webp" },
-    "c-tarjeta-1": { x: 27.812, y: 53.5, w: 22.812, h: 13.938, casa: "contenido-tarjeta-1.webp", suelta: "contenido-tarjeta-1-suelta.webp" },
-    "c-tarjeta-2": { x: 43.25, y: 46.625, w: 22.5, h: 13.875, casa: "contenido-tarjeta-2.webp", suelta: "contenido-tarjeta-2-suelta.webp" },
-    "c-tarjeta-3": { x: 58.312, y: 39.625, w: 23.0, h: 14.125, casa: "contenido-tarjeta-3.webp", suelta: "contenido-tarjeta-3-suelta.webp" },
+    "c-foto": { x: 41.688, y: 30.75, w: 32.062, h: 19.062 },
+    "c-tarjeta-1": { x: 27.812, y: 53.5, w: 22.812, h: 13.938 },
+    "c-tarjeta-2": { x: 43.25, y: 46.625, w: 22.5, h: 13.875 },
+    "c-tarjeta-3": { x: 58.312, y: 39.625, w: 23.0, h: 14.125 },
   },
   textos: {
-    "c-titulo": { x: 17.5, y: 41.625, w: 25.5, h: 12.875, inicio: [19.301, 52.792], fin: [41.141, 43.217], archivo: "contenido-titulo.webp" },
-    "c-renglon-1": { x: 20.562, y: 44.25, w: 23.562, h: 11.562, inicio: [21.455, 54.851], fin: [43.191, 45.257], archivo: "contenido-renglon-1.webp" },
-    "c-renglon-2": { x: 22.0, y: 46.625, w: 21.25, h: 10.312, inicio: [22.867, 56.0], fin: [42.327, 47.453], archivo: "contenido-renglon-2.webp" },
-    "c-renglon-3": { x: 23.312, y: 49.5, w: 17.188, h: 8.438, inicio: [24.362, 57.116], fin: [39.537, 50.44], archivo: "contenido-renglon-3.webp" },
+    "c-titulo": { x: 17.5, y: 41.625, w: 25.5, h: 12.875, inicio: [19.301, 52.792], fin: [41.141, 43.217] },
+    "c-renglon-1": { x: 20.562, y: 44.25, w: 23.562, h: 11.562, inicio: [21.455, 54.851], fin: [43.191, 45.257] },
+    "c-renglon-2": { x: 22.0, y: 46.625, w: 21.25, h: 10.312, inicio: [22.867, 56.0], fin: [42.327, 47.453] },
+    "c-renglon-3": { x: 23.312, y: 49.5, w: 17.188, h: 8.438, inicio: [24.362, 57.116], fin: [39.537, 50.44] },
   },
   piezasOrden: ['c-foto', 'c-tarjeta-1', 'c-tarjeta-2', 'c-tarjeta-3'],
   textosOrden: ['c-titulo', 'c-renglon-1', 'c-renglon-2', 'c-renglon-3'],
@@ -2263,7 +2253,7 @@ function estadoMensaje(m, poses, opciones) {
   // suben y se asientan una por una con el levante de piezas aprobado, pero
   // con más aire en este recorrido: paso 650 ms y pausa arriba 220 ms (subida
   // 300 y muelle 380 sin cambios). La pausa general de 120 ms del levante de
-  // Diseño visual no se toca. Después Lago —ya asentada— vuelve a subir y se
+  // La capa frontal no se toca. Después Lago —ya asentada— vuelve a subir y se
   // queda arriba hasta que sale el mensaje.
   const tarjetas = [['tarjeta-montana', 0], ['tarjeta-lago', 1]];
   const retencionTope = LEVANTAR_DUR + MENSAJE.tarjetasPausa; // 300 + 220
@@ -2502,7 +2492,7 @@ export function estadoEn(t, poses, opciones = {}) {
 
 // Nombre seleccionado por estado: el de la capa al frente, con la elección
 // manual explícita en el instante en que se elige. Antes de que aparezca la
-// caja de Diseño visual en la entrada no hay ninguna seleccionada. Fallback:
+// caja de la capa frontal en la entrada no hay ninguna seleccionada. Fallback:
 // diseno.
 export function capaSeleccionadaDeEstado(estado) {
   if (!estado) return 'diseno';
@@ -3018,7 +3008,7 @@ export function estadoCapa(ms, inicio, poses, destino, opciones = {}) {
       est.gestos[plano] = resolverGestoPlano(plano, fromG, tiempo, movil);
     }
   }
-  // ---- Piezas globales (foto, tarjetas, botón, textos de Diseño visual) ----
+  // ---- Piezas globales (foto, tarjetas, botón, textos de la capa frontal) ----
   const base = retrasoPila + (cambiaOrden ? 450 : 0);
   for (const p of PIEZAS) {
     const from = inicio.piezas[p];
@@ -3362,18 +3352,6 @@ const CLASE_PIEZA = {
   'tarjeta-bosque': 'hero-capas-pieza--tarjeta-bosque',
 };
 const CLASE_CAPA = { diseno: 'hero-capas-capa--diseno', contenido: 'hero-capas-capa--contenido', estructura: 'hero-capas-capa--estructura' };
-const NOMBRES_CAPA = { diseno: 'Diseño visual', contenido: 'Contenido', estructura: 'Estructura' };
-const IMAGENES_GESTO = {
-  estructura: ['estructura-placa.webp', 'estructura-lineas.webp'],
-  contenido: [
-    'contenido-placa.webp', 'contenido-foto.webp', 'contenido-foto-suelta.webp',
-    'contenido-tarjeta-1.webp', 'contenido-tarjeta-1-suelta.webp',
-    'contenido-tarjeta-2.webp', 'contenido-tarjeta-2-suelta.webp',
-    'contenido-tarjeta-3.webp', 'contenido-tarjeta-3-suelta.webp',
-    'contenido-titulo.webp', 'contenido-renglon-1.webp', 'contenido-renglon-2.webp', 'contenido-renglon-3.webp',
-  ],
-};
-const URL_IMG = (archivo) => new URL('./img/' + archivo, import.meta.url).href;
 const GUIA_BASE = { placa: 69.8333, contenido: 72.3333, estructura: 75.3333 };
 
 // Geometría medida de las líneas de nombres en escritorio (unidades: cqw del
@@ -3576,8 +3554,8 @@ function cssTransformCorte(corte, v) {
   return `translate(${cqwCss(t.x)}, ${cqwCss(t.y)}) scale(${redondear(t.s, 4)}) rotate(${redondear(t.r, 4)}deg)`;
 }
 
-function leerMascara(img) {
-  const canvas = document.createElement('canvas');
+function leerMascara(img, doc) {
+  const canvas = doc.createElement('canvas');
   canvas.width = HIT_GRID;
   canvas.height = HIT_GRID;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -3603,7 +3581,13 @@ function golpeaImagen(img, mascara, ev) {
   return mascara[(y * HIT_GRID + x) * 4 + 3] > HIT_ALFA;
 }
 
-function decodificar(imagenes, tiempoMax) {
+function decodificar(imagenes, tiempoMax, api) {
+  const prog = api && typeof api.programar === 'function'
+    ? api.programar
+    : (fn, ms) => setTimeout(fn, ms);
+  const canc = api && typeof api.cancelar === 'function'
+    ? api.cancelar
+    : (id) => clearTimeout(id);
   const lista = imagenes.map((img) => (img && typeof img.decode === 'function' ? img.decode().catch(() => {}) : Promise.resolve()));
   return new Promise((resolver) => {
     let resuelto = false;
@@ -3612,12 +3596,12 @@ function decodificar(imagenes, tiempoMax) {
       if (resuelto) return;
       resuelto = true;
       if (timer) {
-        window.clearTimeout(timer);
+        canc(timer);
         timer = 0;
       }
       resolver();
     };
-    timer = window.setTimeout(terminar, tiempoMax);
+    timer = prog(terminar, tiempoMax);
     Promise.all(lista).then(terminar, terminar);
   });
 }
@@ -3869,53 +3853,153 @@ export function opacidadesParCortes(disponibleA, disponibleB, oA, oB) {
   return [a, b];
 }
 
-// Retira la marca de espera de <head> y cancela su timeout de seguridad en el
-// mismo cuadro en que el módulo ya escribió el estado que corresponde mostrar.
-function tomarControlInicial() {
-  if (typeof document === 'undefined') return;
-  if (window.__heroCapasCancelarInicial) window.__heroCapasCancelarInicial();
-  else document.documentElement.removeAttribute('data-hero-capas');
-}
+// Raíces iniciadas y IDs reservados por documento (multi-instancia y destruir).
+const instanciasRaiz = new WeakMap();
+const idsPorDocumento = new WeakMap();
 
-// Vuelve al arte original completo con los controles ocultos (sin JS/caída).
-function restaurarArteCompleto() {
-  tomarControlInicial();
-  const escenario = document.querySelector('.hero-capas');
-  if (escenario) {
-    escenario.removeAttribute('data-prototipo');
-    escenario.removeAttribute('data-pose');
-    escenario.setAttribute('data-moment', 'rest');
-    escenario.style.removeProperty('opacity');
-    // La composición de reposo no debe heredar estilos inline a medio escribir.
-    escenario.querySelectorAll('[style]').forEach((el) => el.removeAttribute('style'));
+function reservarIdsRaiz(raiz, doc) {
+  let usados = idsPorDocumento.get(doc);
+  if (!usados) {
+    usados = new Set();
+    idsPorDocumento.set(doc, usados);
   }
-  document.querySelectorAll('.hero-capas-capas, .hero-capas-control, .hero-capas-guias-escritorio').forEach((n) => {
-    n.hidden = true;
-  });
-}
-
-export function iniciar() {
-  const escenario = document.querySelector('.hero-capas');
-  if (!escenario) {
-    tomarControlInicial();
-    return;
-  }
-  // Si el timeout de seguridad ya mostró el arte completo (el módulo llegó
-  // tarde), no se toma el escenario ni se pinta el vacío de t = 0.
-  const marcaInicial = window.__heroCapasInicial;
-  if (marcaInicial && marcaInicial.expirado) return;
-  if (marcaInicial) {
-    if (marcaInicial.timer) {
-      window.clearTimeout(marcaInicial.timer);
-      marcaInicial.timer = 0;
+  const elementos = Array.from(raiz.querySelectorAll('[id]'));
+  const mapa = new Map();
+  const reservados = [];
+  for (const el of elementos) {
+    const viejo = el.getAttribute('id');
+    if (!viejo) continue;
+    let nuevo = viejo;
+    if (usados.has(nuevo) || reservados.includes(nuevo)) {
+      let i = 2;
+      while (usados.has(`${viejo}-${i}`) || reservados.includes(`${viejo}-${i}`)) i += 1;
+      nuevo = `${viejo}-${i}`;
     }
-    marcaInicial.pendiente = false;
+    if (nuevo !== viejo) {
+      el.setAttribute('id', nuevo);
+      mapa.set(viejo, nuevo);
+    }
+    usados.add(nuevo);
+    reservados.push(nuevo);
   }
-  const marco = escenario.closest('.hero-capas-marco');
+  if (mapa.size) {
+    const reemplazarRef = (txt) => String(txt)
+      .replace(/url\(#([^)]+)\)/g, (m, id) => `url(#${mapa.get(id) || id})`)
+      .replace(/^#(.+)$/, (m, id) => `#${mapa.get(id) || id}`);
+    const atributos = ['mask', 'clip-path', 'fill', 'stroke', 'href', 'xlink:href'];
+    for (const el of [raiz, ...Array.from(raiz.querySelectorAll('*'))]) {
+      const nombres = typeof el.getAttributeNames === 'function'
+        ? el.getAttributeNames()
+        : Object.keys(el.attrs || {});
+      for (const nombre of nombres) {
+        if (!atributos.includes(nombre)) continue;
+        const valor = el.getAttribute(nombre);
+        if (!valor || !valor.includes('#')) continue;
+        const nuevo = reemplazarRef(valor);
+        if (nuevo !== valor) el.setAttribute(nombre, nuevo);
+      }
+    }
+  }
+  const clave = (id) => mapa.get(id) || id;
+  return {
+    ids: {
+      mascara: clave('hero-capas-mascara-estructura'),
+      clipTitulo: {
+        viejo: clave('hero-capas-clip-titulo-viejo'),
+        nuevo: clave('hero-capas-clip-titulo-nuevo'),
+      },
+    },
+    liberar() {
+      for (const id of reservados) usados.delete(id);
+    },
+  };
+}
+
+// Arranca un componente sobre UNA raíz autocontenida. Devuelve { destruir }.
+// Varias raíces pueden convivir; la segunda llamada sobre la misma raíz es
+// ignorada (devuelve el mismo destructor). Si la marca inicial ya venció
+// (data-portada="quieta"), mantiene la versión quieta sin tomar el escenario.
+export function iniciarHeroCapas(raiz, opcionesInicio = {}) {
+  const noop = { destruir() {} };
+  if (!raiz || typeof raiz.querySelector !== 'function') return noop;
+  const existente = instanciasRaiz.get(raiz);
+  if (existente) return { destruir: existente.destruir };
+  const doc = raiz.ownerDocument;
+  if (!doc) return noop;
+  if (raiz.getAttribute('data-portada') === 'quieta') {
+    if (raiz.heroCapasTimer) {
+      clearTimeout(raiz.heroCapasTimer);
+      raiz.heroCapasTimer = 0;
+    }
+    const reservaQuieta = reservarIdsRaiz(raiz, doc);
+    const quietaHandle = {
+      destruir() {
+        if (!instanciasRaiz.has(raiz)) return;
+        instanciasRaiz.delete(raiz);
+        reservaQuieta.liberar();
+        raiz.removeAttribute('data-portada');
+      },
+    };
+    instanciasRaiz.set(raiz, quietaHandle);
+    return quietaHandle;
+  }
+  const vista = doc.defaultView;
+  if (!vista) return noop;
+  const marcaTimer = raiz.heroCapasTimer;
+  if (marcaTimer) {
+    clearTimeout(marcaTimer);
+    raiz.heroCapasTimer = 0;
+  }
+  const escenario = raiz.matches && raiz.matches('.hero-capas')
+    ? raiz
+    : raiz.querySelector('.hero-capas');
+  if (!escenario) return noop;
+  const idsRaiz = reservarIdsRaiz(raiz, doc);
+  const handle = { destruir() {} };
+  instanciasRaiz.set(raiz, handle);
+  let destruido = false;
+  const limpiezas = [];
+  const observers = [];
+  const timersActivos = new Set();
+  function programar(fn, ms) {
+    let id = 0;
+    id = setTimeout(() => {
+      timersActivos.delete(id);
+      if (!destruido) fn();
+    }, ms);
+    timersActivos.add(id);
+    return id;
+  }
+  function cancelar(id) {
+    if (!id) return;
+    timersActivos.delete(id);
+    clearTimeout(id);
+  }
+  function escuchar(target, tipo, fn, opcionesEvento) {
+    if (!target || typeof target.addEventListener !== 'function') return;
+    target.addEventListener(tipo, fn, opcionesEvento);
+    limpiezas.push(() => {
+      if (typeof target.removeEventListener === 'function') target.removeEventListener(tipo, fn, opcionesEvento);
+    });
+  }
+  function dejarQuieta() {
+    if (destruido) return noop;
+    destruido = true;
+    instanciasRaiz.delete(raiz);
+    idsRaiz.liberar();
+    raiz.removeAttribute('data-portada');
+    return noop;
+  }
+  function tomarControlRaiz() {
+    if (!destruido) raiz.setAttribute('data-portada', 'activo');
+  }
+  const marco = raiz.matches && raiz.matches('.hero-capas-marco')
+    ? raiz
+    : (escenario.closest('.hero-capas-marco') || raiz);
   const zonaEl = escenario.parentElement;
-  const capasWrap = document.querySelector('.hero-capas-capas');
-  const guiasEscritorio = document.querySelector('.hero-capas-guias-escritorio');
-  const botonControl = document.querySelector('.hero-capas-control');
+  const capasWrap = raiz.querySelector('.hero-capas-capas');
+  const guiasEscritorio = raiz.querySelector('.hero-capas-guias-escritorio');
+  const botonControl = raiz.querySelector('.hero-capas-control');
   const guiaMovilSvg = escenario.querySelector('.hero-capas-guia-movil');
   const guiasMoviles = {};
   if (guiaMovilSvg) {
@@ -3923,7 +4007,7 @@ export function iniciar() {
       guiasMoviles[c] = guiaMovilSvg.querySelector('path[data-guia-capa="' + c + '"]');
     }
   }
-  const anuncio = document.querySelector('[data-anuncio]');
+  const anuncio = raiz.querySelector('[data-anuncio]');
   const originalEl = escenario.querySelector('.hero-capas-original');
   const originalSombraEl = escenario.querySelector('.hero-capas-original__sombra');
   const quadEl = escenario.querySelector('.hero-capas-quad');
@@ -3946,10 +4030,7 @@ export function iniciar() {
   const planosEl = {};
   for (const plano of PLANOS) {
     const el = escenario.querySelector('.hero-capas-plano--' + plano);
-    if (!el) {
-      tomarControlInicial();
-      return;
-    }
+    if (!el) return dejarQuieta();
     planosEl[plano] = {
       el,
       original: el.querySelector('.hero-capas-plano__original'),
@@ -3966,10 +4047,7 @@ export function iniciar() {
   const gpiezas = {};
   for (const k of CONTENIDO_GEOM.piezasOrden) {
     const el = escenario.querySelector('.hero-capas-gpieza--' + k);
-    if (!el) {
-      tomarControlInicial();
-      return;
-    }
+    if (!el) return dejarQuieta();
     const g = CONTENIDO_GEOM.piezas[k];
     el.style.left = g.x + '%';
     el.style.top = g.y + '%';
@@ -3985,10 +4063,7 @@ export function iniciar() {
   const gtextos = {};
   for (const k of CONTENIDO_GEOM.textosOrden) {
     const el = escenario.querySelector('.hero-capas-gtexto--' + k);
-    if (!el) {
-      tomarControlInicial();
-      return;
-    }
+    if (!el) return dejarQuieta();
     const g = CONTENIDO_GEOM.textos[k];
     el.style.left = g.x + '%';
     el.style.top = g.y + '%';
@@ -4000,10 +4075,7 @@ export function iniciar() {
   const imgs = {};
   for (const p of PIEZAS) {
     const el = escenario.querySelector('.' + CLASE_PIEZA[p]);
-    if (!el) {
-      tomarControlInicial();
-      return;
-    }
+    if (!el) return dejarQuieta();
     piezasEl[p] = el;
     if (p === 'foto') {
       imgs[p] = {
@@ -4037,6 +4109,41 @@ export function iniciar() {
       : (btn ? btn.querySelector('.hero-capas-capa__guia') : null);
   }
 
+  function textoSegunRaiz(attr, el) {
+    const valor = raiz.getAttribute(attr);
+    if (valor !== null) return valor;
+    return el && el.textContent !== null && el.textContent !== undefined
+      ? String(el.textContent).trim()
+      : '';
+  }
+  const nombresCapa = {};
+  for (const capa of CAPAS) {
+    const btn = botonesCapa[capa];
+    const nombre = textoSegunRaiz('data-nombre-' + capa, btn);
+    const textoBtn = btn ? (btn.querySelector('.hero-capas-capa__texto') || btn) : null;
+    if (textoBtn) textoBtn.textContent = nombre;
+    nombresCapa[capa] = nombre;
+  }
+  const textoChip = chipFotoEl ? textoSegunRaiz('data-texto-chip', chipFotoEl) : '';
+  if (chipFotoEl) chipFotoEl.textContent = textoChip;
+  const msgChipEl = msgEl ? msgEl.querySelector('.hero-capas-mensaje__chip') : null;
+  const msgTituloEl = msgEl ? msgEl.querySelector('.hero-capas-mensaje__titulo') : null;
+  const msgTextoEl = msgEl ? msgEl.querySelector('.hero-capas-mensaje__texto') : null;
+  const textosMensaje = {
+    etiqueta: textoSegunRaiz('data-mensaje-etiqueta', msgChipEl),
+    titulo: textoSegunRaiz('data-mensaje-titulo', msgTituloEl),
+    texto: textoSegunRaiz('data-mensaje-texto', msgTextoEl),
+  };
+  if (msgChipEl && raiz.getAttribute('data-mensaje-etiqueta') !== null) msgChipEl.textContent = textosMensaje.etiqueta;
+  if (msgTituloEl && raiz.getAttribute('data-mensaje-titulo') !== null) msgTituloEl.textContent = textosMensaje.titulo;
+  if (msgTextoEl && raiz.getAttribute('data-mensaje-texto') !== null) msgTextoEl.textContent = textosMensaje.texto;
+  const etiquetasControl = {
+    pausar: raiz.getAttribute('data-control-pausar') || '',
+    reanudar: raiz.getAttribute('data-control-reanudar') || '',
+    repetir: raiz.getAttribute('data-control-repetir') || '',
+  };
+  const plantillaAnuncioCapa = raiz.getAttribute('data-anuncio-capa') || '';
+
   let esMovil = false;
   const registrosImagen = new WeakMap();
   const registrosSvg = new WeakMap();
@@ -4065,7 +4172,7 @@ export function iniciar() {
     for (const nombre of ['home', 'scattered']) {
       escenario.setAttribute('data-pose', nombre);
       for (const p of PIEZAS) {
-        const cs = getComputedStyle(piezasEl[p]);
+        const cs = vista.getComputedStyle(piezasEl[p]);
         resultado[nombre][p] = {
           x: numeroCss(cs.getPropertyValue('--x'), 0),
           y: numeroCss(cs.getPropertyValue('--y'), 0),
@@ -4075,7 +4182,7 @@ export function iniciar() {
       }
     }
     escenario.setAttribute('data-pose', 'foto-suelta');
-    const csFoto = getComputedStyle(piezasEl.foto);
+    const csFoto = vista.getComputedStyle(piezasEl.foto);
     resultado.fotoSuelta = {
       x: numeroCss(csFoto.getPropertyValue('--sx'), 0),
       y: numeroCss(csFoto.getPropertyValue('--sy'), 0),
@@ -4170,7 +4277,7 @@ export function iniciar() {
 
   function visibleAhora() {
     const rect = escenario.getBoundingClientRect();
-    const alto = window.innerHeight || document.documentElement.clientHeight || 0;
+    const alto = Number(vista.innerHeight) || 0;
     if (rect.height <= 0 || alto <= 0) return true;
     const visible = Math.max(0, Math.min(rect.bottom, alto) - Math.max(rect.top, 0));
     return visible / rect.height >= 0.25;
@@ -4260,12 +4367,12 @@ export function iniciar() {
   let promocionIdle = null;
   let promocionTimer = 0;
   function cancelarLiberacionPromocion() {
-    if (promocionIdle !== null && typeof window.cancelIdleCallback === 'function') {
-      window.cancelIdleCallback(promocionIdle);
+    if (promocionIdle !== null && typeof vista.cancelIdleCallback === 'function') {
+      vista.cancelIdleCallback(promocionIdle);
     }
     promocionIdle = null;
     if (promocionTimer) {
-      window.clearTimeout(promocionTimer);
+      cancelar(promocionTimer);
       promocionTimer = 0;
     }
   }
@@ -4281,10 +4388,10 @@ export function iniciar() {
   }
   function programarLiberacionPromocion() {
     if (promocionIdle !== null || promocionTimer) return;
-    if (typeof window.requestIdleCallback === 'function') {
-      promocionIdle = window.requestIdleCallback(() => liberarPromocionSiCorresponde(), { timeout: 250 });
+    if (typeof vista.requestIdleCallback === 'function') {
+      promocionIdle = vista.requestIdleCallback(() => liberarPromocionSiCorresponde(), { timeout: 250 });
     } else {
-      promocionTimer = window.setTimeout(() => liberarPromocionSiCorresponde(), 0);
+      promocionTimer = programar(() => liberarPromocionSiCorresponde(), 0);
     }
   }
   function actualizarPromocionMovil() {
@@ -4474,7 +4581,7 @@ export function iniciar() {
         fijar(img, 'clipPath', 'none');
         continue;
       }
-      fijar(img, 'clipPath', `url(#hero-capas-clip-titulo-${grupo})`);
+      fijar(img, 'clipPath', `url(#${idsRaiz.ids.clipTitulo[grupo]})`);
       for (let li = 0; li < 2; li += 1) {
         const poly = clipTituloLinea(grupo, li, letras[li]);
         const target = tituloClipPolys[grupo][li];
@@ -4585,7 +4692,7 @@ export function iniciar() {
       fijar,
       quitar,
       marco: layoutEscritorio ? layoutEscritorio.marco : 600,
-      dpr: typeof window !== 'undefined' && window.devicePixelRatio ? window.devicePixelRatio : 1,
+      dpr: vista.devicePixelRatio ? vista.devicePixelRatio : 1,
       capaSel: capaSeleccionadaDeEstado(estado),
     });
   }
@@ -4639,7 +4746,7 @@ export function iniciar() {
       if (guia && guia.getAttribute('data-presionada') !== pressed) guia.setAttribute('data-presionada', pressed);
     }
     if (botonControl) {
-      const b = estadoControl({ modo: app.modo, pausado: app.pausado, terminado: app.terminado });
+      const b = estadoControl({ modo: app.modo, pausado: app.pausado, terminado: app.terminado }, etiquetasControl);
       const oculto = Boolean(b.oculto);
       if (ui.controlOculto !== oculto) {
         ui.controlOculto = oculto;
@@ -4685,6 +4792,7 @@ export function iniciar() {
   }
 
   function render() {
+    if (destruido) return;
     const estado = estadoActual();
     ultimoEstado = estado;
     actualizarPromocionMovil();
@@ -4702,10 +4810,10 @@ export function iniciar() {
   }
 
   function debeCorrer() {
-    if (app.congelado) return false;
+    if (destruido || app.congelado) return false;
     if (app.modo === 'reducido' || app.modo === 'fin' || app.modo === 'cargando') return false;
     if ((app.modo === 'auto' || app.modo === 'reinicio') && app.pausado) return false;
-    if (app.oculto || document.hidden) return false;
+    if (app.oculto || doc.hidden || doc.visibilityState === 'hidden') return false;
     if (app.restauracion) return true;
     if (app.modo === 'capas' && app.seleccion && app.seleccion.reposo) return false;
     if (modoTiempoUrl && retencionUrlTitulo && !tituloNuevoListo && !tituloNuevoFallido) return false;
@@ -4720,12 +4828,12 @@ export function iniciar() {
     corriendo = true;
     ultimoTs = null;
     app.atrasoReloj = 0;
-    rafId = window.requestAnimationFrame(tic);
+    rafId = vista.requestAnimationFrame(tic);
   }
 
   function detenerReloj() {
     if (rafId !== null) {
-      window.cancelAnimationFrame(rafId);
+      vista.cancelAnimationFrame(rafId);
       rafId = null;
     }
     ultimoTs = null;
@@ -4755,7 +4863,7 @@ export function iniciar() {
     esperaTituloMs = 0;
     tituloSaltado = false;
     if (timerCargaTitulo) {
-      window.clearTimeout(timerCargaTitulo);
+      cancelar(timerCargaTitulo);
       timerCargaTitulo = 0;
     }
     if (!tituloNuevoListo && !tituloNuevoCargando && !tituloNuevoFallido) programarCargaTitulo();
@@ -4889,7 +4997,7 @@ export function iniciar() {
     if (silenciarRender) silenciarAnimado = true;
     render();
     if (silenciarRender) silenciarAnimado = false;
-    if (debeCorrer()) rafId = window.requestAnimationFrame(tic);
+    if (debeCorrer()) rafId = vista.requestAnimationFrame(tic);
     else {
       corriendo = false;
       limpiarWillChange();
@@ -4901,10 +5009,15 @@ export function iniciar() {
   let anuncioTimer = 0;
   function anunciarCapa(destino) {
     if (!anuncio) return;
-    window.clearTimeout(anuncioTimer);
+    cancelar(anuncioTimer);
     anuncio.textContent = '';
-    const frase = `Capa ${NOMBRES_CAPA[destino]} seleccionada. La animación se detuvo.`;
-    anuncioTimer = window.setTimeout(() => { anuncio.textContent = frase; }, 40);
+    const btn = botonesCapa[destino];
+    const textoBtn = btn ? btn.querySelector('.hero-capas-capa__texto') : null;
+    const nombre = textoBtn
+      ? String(textoBtn.textContent || '').trim()
+      : (btn ? String(btn.textContent || '').trim() : '');
+    const frase = plantillaAnuncioCapa.replace(/\{capa\}/g, nombre);
+    anuncioTimer = programar(() => { anuncio.textContent = frase; }, 40);
   }
 
   // Toda imagen del escenario queda oculta por CSS hasta que exista, cargue y
@@ -4974,6 +5087,7 @@ export function iniciar() {
   }
 
   function avisarCambioImagen() {
+    if (destruido) return;
     // Cualquier cambio de imagen debe reflejarse también en los estados
     // estáticos (reducido, pausa, fin, ?t/?capa congelado, fuera de pantalla
     // y transición desde cargando). sincronizarReloj() no inicia bucle si el
@@ -4990,8 +5104,8 @@ export function iniciar() {
     descriptoresImagen.set(img, descriptor);
     const rec = crearRecuperadorImagen({
       imagen: img,
-      programar: (fn, ms) => window.setTimeout(fn, ms),
-      cancelar: (id) => window.clearTimeout(id),
+      programar: (fn, ms) => programar(fn, ms),
+      cancelar: (id) => cancelar(id),
       reintentar: () => reintentarFuentesImagen(img),
       alError: () => {
         delete img.dataset.lista;
@@ -5051,8 +5165,8 @@ export function iniciar() {
     };
     const rec = crearRecuperadorImagen({
       imagen: probe,
-      programar: (fn, ms) => window.setTimeout(fn, ms),
-      cancelar: (id) => window.clearTimeout(id),
+      programar: (fn, ms) => programar(fn, ms),
+      cancelar: (id) => cancelar(id),
       reintentar: () => {
         im.removeAttribute('href');
         delete im.dataset.lista;
@@ -5145,6 +5259,7 @@ export function iniciar() {
     if (gestosCargados) return;
     gestosCargados = true;
     soporteAvif().then((ok) => {
+      if (destruido) return;
       soporteAvifActual = Boolean(ok);
       asignarFuentesGesto();
       recalcularGestosListos();
@@ -5164,7 +5279,7 @@ export function iniciar() {
       if (rec) esperas.push(rec.cuandoTermine());
     }
     Promise.all(esperas).then(() => {
-      cargarImagenesGesto();
+      if (!destruido) cargarImagenesGesto();
     });
   }
 
@@ -5187,6 +5302,7 @@ export function iniciar() {
     if (fuente && !img.getAttribute('src')) img.src = fuente;
     marcarCuandoLista(img);
     decodificarLista([img]).then((ok) => {
+      if (destruido) return;
       tituloNuevoListo = Boolean(ok && img.naturalWidth > 0);
       tituloNuevoFallido = !tituloNuevoListo;
       retencionUrlTitulo = false;
@@ -5207,7 +5323,7 @@ export function iniciar() {
       cargarTituloNuevoAhora();
       return;
     }
-    timerCargaTitulo = window.setTimeout(() => {
+    timerCargaTitulo = programar(() => {
       timerCargaTitulo = 0;
       cargarTituloNuevoAhora();
     }, retraso);
@@ -5295,22 +5411,22 @@ export function iniciar() {
   // ---------- Controles ----------
   for (const capa of CAPAS) {
     const btn = botonesCapa[capa];
-    if (btn) btn.addEventListener('click', () => elegirCapa(capa, true));
+    if (btn) escuchar(btn, 'click', () => elegirCapa(capa, true));
   }
 
   // Primer intento de puntero o foco sobre una capa: adelanta la carga de los
   // gestos sin esperar a que termine el primer grupo.
   if (capasWrap) {
-    capasWrap.addEventListener('pointerover', cargarGestosPorIntencion, { passive: true });
-    capasWrap.addEventListener('focusin', cargarGestosPorIntencion);
+    escuchar(capasWrap, 'pointerover', cargarGestosPorIntencion, { passive: true });
+    escuchar(capasWrap, 'focusin', cargarGestosPorIntencion);
   }
   if (escenario) {
-    escenario.addEventListener('pointerover', cargarGestosPorIntencion, { passive: true });
-    escenario.addEventListener('pointerdown', cargarGestosPorIntencion, { passive: true });
+    escuchar(escenario, 'pointerover', cargarGestosPorIntencion, { passive: true });
+    escuchar(escenario, 'pointerdown', cargarGestosPorIntencion, { passive: true });
   }
 
   if (botonControl) {
-    botonControl.addEventListener('click', () => {
+    escuchar(botonControl, 'click', () => {
       if (app.modo === 'reducido') return;
       if (app.terminado || app.modo === 'fin') {
         iniciarRepeticion();
@@ -5338,7 +5454,7 @@ export function iniciar() {
   function mascaraPlano(plano) {
     const img = planosEl[plano] ? planosEl[plano].original : null;
     if (!img || !img.naturalWidth) return null;
-    if (!mascaras[plano]) mascaras[plano] = leerMascara(img);
+    if (!mascaras[plano]) mascaras[plano] = leerMascara(img, doc);
     return mascaras[plano];
   }
 
@@ -5355,23 +5471,25 @@ export function iniciar() {
   }
 
   const sobreRiel = (ev) => Boolean(ev.target && ev.target.closest && ev.target.closest('.hero-capas-capas'));
-  const mqlHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const mqlHover = vista.matchMedia('(hover: hover) and (pointer: fine)');
   if (mqlHover.matches) {
-    escenario.addEventListener('pointermove', (ev) => {
+    escuchar(escenario, 'pointermove', (ev) => {
       if (sobreRiel(ev)) { aplicarHover(null); return; }
       aplicarHover(capaBajoPuntero(ev));
     });
-    escenario.addEventListener('pointerleave', () => aplicarHover(null));
+    escuchar(escenario, 'pointerleave', () => aplicarHover(null));
   }
-  escenario.addEventListener('click', (ev) => {
+  escuchar(escenario, 'click', (ev) => {
     if (sobreRiel(ev)) return;
     const capa = capaBajoPuntero(ev);
     if (capa) elegirCapa(capa, true);
   });
 
   // ---------- Visibilidad, pestaña y breakpoint ----------
-  if ('IntersectionObserver' in window) {
-    const observador = new IntersectionObserver(
+  const ConstructorIO = vista.IntersectionObserver
+    || (typeof IntersectionObserver !== 'undefined' ? IntersectionObserver : null);
+  if (ConstructorIO) {
+    const observador = new ConstructorIO(
       (entradas) => {
         const entrada = entradas[entradas.length - 1];
         app.oculto = entrada.intersectionRatio < 0.25;
@@ -5379,14 +5497,17 @@ export function iniciar() {
       },
       { threshold: [0, 0.25, 0.5, 1] },
     );
+    observers.push(observador);
     observador.observe(escenario);
   }
 
-  document.addEventListener('visibilitychange', () => sincronizarReloj());
+  escuchar(doc, 'visibilitychange', () => sincronizarReloj());
 
   let eraCelular = esMovil;
-  if ('ResizeObserver' in window && marco) {
-    const observadorTamano = new ResizeObserver((entradas) => {
+  const ConstructorRO = vista.ResizeObserver
+    || (typeof ResizeObserver !== 'undefined' ? ResizeObserver : null);
+  if (ConstructorRO && marco) {
+    const observadorTamano = new ConstructorRO((entradas) => {
       const ancho = entradas[entradas.length - 1].contentRect.width;
       const ahoraCelular = esCelular(ancho);
       if (ahoraCelular === eraCelular) return;
@@ -5421,14 +5542,16 @@ export function iniciar() {
       }
       render();
     });
+    observers.push(observadorTamano);
     observadorTamano.observe(marco);
     // Cualquier cambio de ancho del marco mueve el centro de la tarjeta en cqw.
-    const observadorAncho = new ResizeObserver(() => {
+    const observadorAncho = new ConstructorRO(() => {
       const cambioLayout = medirLayoutMovil() || medirLayoutEscritorio();
       const cambioChip = medirChipMovil();
       const cambio = medirTarjeta();
       if ((cambio || cambioLayout || cambioChip) && !corriendo) render();
     });
+    observers.push(observadorAncho);
     observadorAncho.observe(marco);
     if (zonaEl) observadorAncho.observe(zonaEl);
     if (msgEl) observadorAncho.observe(msgEl);
@@ -5436,7 +5559,7 @@ export function iniciar() {
   }
 
   // ---------- Movimiento reducido ----------
-  const mqlReduccion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mqlReduccion = vista.matchMedia('(prefers-reduced-motion: reduce)');
 
   function aplicarReduccion() {
     if (mqlReduccion.matches) {
@@ -5454,7 +5577,7 @@ export function iniciar() {
       app.reinicio = null;
       app.restauracion = null;
       render();
-      tomarControlInicial();
+      tomarControlRaiz();
       return;
     }
     if (app.modo === 'reducido') {
@@ -5471,6 +5594,7 @@ export function iniciar() {
       app.reinicio = null;
       app.restauracion = null;
       render();
+      tomarControlRaiz();
       sincronizarReloj();
       programarCargaGestos();
       programarCargaTitulo();
@@ -5485,7 +5609,7 @@ export function iniciar() {
   }
 
   // ---------- Inicio y parámetros de URL ----------
-  const parametros = new URLSearchParams(window.location.search);
+  const parametros = new URLSearchParams(opcionesInicio && opcionesInicio.search ? String(opcionesInicio.search) : '');
   const valorT = parametros.get('t');
   const tiempoPedido = valorT !== null && valorT.trim() !== '' ? Number(valorT) : NaN;
   const capaParam = parametros.get('capa');
@@ -5499,7 +5623,7 @@ export function iniciar() {
     app.capaReducida = capaInicial;
     app.capaActual = capaInicial;
     render();
-    tomarControlInicial();
+    tomarControlRaiz();
   } else if (capaInicial) {
     const o = opciones();
     app.modo = 'capas';
@@ -5528,7 +5652,7 @@ export function iniciar() {
       };
     }
     render();
-    tomarControlInicial();
+    tomarControlRaiz();
     if (!congelarGesto) programarCargaGestos();
     programarCargaTitulo();
   } else if (Number.isFinite(tiempoPedido)) {
@@ -5546,7 +5670,7 @@ export function iniciar() {
       app.pausado = true;
     }
     render();
-    tomarControlInicial();
+    tomarControlRaiz();
     programarCargaGestos();
     programarCargaTitulo(0);
   } else {
@@ -5554,9 +5678,9 @@ export function iniciar() {
     // La marca de <head> sigue ocultando el arte mientras se decodifican las
     // imágenes; recién cuando están listas se escribe t = 0 y se retira la
     // marca en el mismo cuadro, arrancando la entrada directo en t = 0.
-    decodificar(todasLasImagenes, 1200).then(() => {
+    decodificar(todasLasImagenes, 1200, { programar, cancelar }).then(() => {
       try {
-        if (app.modo !== 'cargando') return;
+        if (destruido || app.modo !== 'cargando') return;
         if (mqlReduccion.matches) {
           aplicarReduccion();
           return;
@@ -5566,36 +5690,89 @@ export function iniciar() {
         app.tiempoBase = 0;
         app.pausado = false;
         render();
-        tomarControlInicial();
+        tomarControlRaiz();
         sincronizarReloj();
         programarCargaGestos();
         programarCargaTitulo();
       } catch {
-        restaurarArteCompleto();
+        destruirInstancia();
       }
     });
   }
 
   if (typeof mqlReduccion.addEventListener === 'function') {
-    mqlReduccion.addEventListener('change', aplicarReduccion);
+    escuchar(mqlReduccion, 'change', aplicarReduccion);
   } else if (typeof mqlReduccion.addListener === 'function') {
     mqlReduccion.addListener(aplicarReduccion);
+    limpiezas.push(() => {
+      if (typeof mqlReduccion.removeListener === 'function') mqlReduccion.removeListener(aplicarReduccion);
+    });
   }
+
+  function destruirInstancia() {
+    if (destruido) return;
+    destruido = true;
+    cancelar(timerCargaTitulo);
+    timerCargaTitulo = 0;
+    cancelar(anuncioTimer);
+    anuncioTimer = 0;
+    cancelar(promocionTimer);
+    promocionTimer = 0;
+    if (promocionIdle !== null && typeof vista.cancelIdleCallback === 'function') {
+      vista.cancelIdleCallback(promocionIdle);
+    }
+    promocionIdle = null;
+    for (const id of Array.from(timersActivos)) cancelar(id);
+    if (rafId !== null) {
+      if (typeof vista.cancelAnimationFrame === 'function') vista.cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    for (const off of limpiezas.splice(0)) {
+      try { off(); } catch { /* sin ruido al destruir */ }
+    }
+    for (const obs of observers.splice(0)) {
+      try { if (obs && typeof obs.disconnect === 'function') obs.disconnect(); } catch { /* sin ruido */ }
+    }
+    for (const img of imagenesRegistradas) {
+      const rec = registrosImagen.get(img);
+      if (rec && typeof rec.anular === 'function') rec.anular();
+    }
+    for (const im of imagenesSvgRegistradas) {
+      const rec = registrosSvg.get(im);
+      if (rec && typeof rec.anular === 'function') rec.anular();
+    }
+    for (const el of [raiz, ...Array.from(raiz.querySelectorAll('[style]'))]) {
+      if (el && typeof el.removeAttribute === 'function') el.removeAttribute('style');
+    }
+    for (const img of raiz.querySelectorAll('img')) {
+      delete img.dataset.lista;
+      delete img.dataset.error;
+      if (typeof img.hasAttribute === 'function' && img.hasAttribute('data-src')) img.removeAttribute('src');
+    }
+    for (const im of raiz.querySelectorAll('image[data-href]')) {
+      delete im.dataset.lista;
+      delete im.dataset.error;
+      im.removeAttribute('href');
+    }
+    if (escenario) {
+      escenario.removeAttribute('data-prototipo');
+      escenario.removeAttribute('data-pose');
+      escenario.removeAttribute('data-hover');
+      escenario.removeAttribute('data-etiqueta');
+      escenario.removeAttribute('data-promocion');
+      escenario.removeAttribute('data-quieto');
+      escenario.setAttribute('data-moment', 'rest');
+    }
+    if (capasWrap) capasWrap.hidden = true;
+    if (guiasEscritorio) guiasEscritorio.hidden = true;
+    if (botonControl) botonControl.hidden = true;
+    instanciasRaiz.delete(raiz);
+    idsRaiz.liberar();
+    raiz.removeAttribute('data-portada');
+    handle.destruir = () => {};
+  }
+
+  handle.destruir = destruirInstancia;
+  return { destruir: destruirInstancia };
 }
 
-if (typeof document !== 'undefined') {
-  const arrancar = () => {
-    try {
-      iniciar();
-    } catch {
-      // Ante cualquier fallo, el hero vuelve al arte original completo con los
-      // controles ocultos (el HTML ya trae data-moment="rest" y hidden).
-      restaurarArteCompleto();
-    }
-  };
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', arrancar, { once: true });
-  } else {
-    arrancar();
-  }
-}
