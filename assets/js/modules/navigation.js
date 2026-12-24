@@ -9,6 +9,7 @@ export function initNavigation() {
 
   if (!(toggle instanceof HTMLButtonElement) || !(navigation instanceof HTMLElement)) {
     // Mantiene el HTML funcional si esta variante del menú no está presente.
+    document.documentElement.removeAttribute('data-rw-nav-starting');
     return;
   }
 
@@ -36,6 +37,8 @@ export function initNavigation() {
   navigation.dataset.enhanced = 'true';
   setOpen(false);
   toggle.hidden = false;
+  // Recién con el panel en su estado cerrado se retira la marca temporal.
+  document.documentElement.removeAttribute('data-rw-nav-starting');
 
   toggle.addEventListener('click', () => {
     // Lee el estado actual del atributo para invertirlo sin estado duplicado.

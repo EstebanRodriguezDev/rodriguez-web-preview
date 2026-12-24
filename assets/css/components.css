@@ -177,6 +177,7 @@
 }
 
 .rw-browser__bar {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--rw-space-2);

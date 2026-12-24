@@ -66,6 +66,14 @@
   padding-block-end: var(--rw-space-4);
 }
 
+/* Antes de que el módulo cierre el panel, el menú móvil no ocupa lugar en el
+   flujo; sin JavaScript la marca no existe y el menú queda abierto y usable. */
+@media (max-width: 63.999rem) {
+  [data-rw-nav-starting] .rw-site-header .rw-nav {
+    display: none;
+  }
+}
+
 .rw-nav__list {
   display: grid;
   gap: var(--rw-space-1);
@@ -586,6 +594,16 @@
   outline-offset: 2px;
 }
 
+/* El enlace suma 44 px de alto con un área absoluta anclada a la barra, fuera
+   del overflow del dominio y entre las dos flechas con 1 px de separación. */
+.rw-browser__address-link::after {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 6.6rem;
+  block-size: 2.75rem;
+  content: "";
+}
+
 @media (hover: hover) and (pointer: fine) {
   .rw-browser__address-link:hover {
     color: var(--rw-color-action);
@@ -623,6 +641,7 @@
 
 /* Flechas del visor como los botones atrás/adelante del navegador. */
 .rw-browser__nav {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -634,6 +653,24 @@
   background: transparent;
   color: var(--rw-color-text-muted);
   cursor: pointer;
+}
+
+/* Área táctil de 44 × 44 px: el dibujo queda en 28 px y el pseudo baja hacia
+   la captura, donde no hay otro control, sin cambiar el alto de la barra. */
+.rw-browser__nav::after {
+  position: absolute;
+  inset-block-start: 0;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  content: "";
+}
+
+.rw-browser__nav--prev::after {
+  inset-inline-start: -0.5625rem;
+}
+
+.rw-browser__nav--next::after {
+  inset-inline-end: -0.5625rem;
 }
 
 /* El sprite trae un chevron hacia abajo; se gira hacia cada lado. */
