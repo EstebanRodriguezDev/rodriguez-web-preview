@@ -1,0 +1,202 @@
+/* Reservas locales con las métricas de las webfonts.
+   Google Fonts se pide recién después de la carga (assets/js/modules/fonts.js) y
+   hasta que responde el texto se pinta con la reserva. Para que el intercambio no
+   cambie el tamaño ni los cortes de línea, cada reserva usa Arial con el ancho de
+   avance (size-adjust) y las métricas verticales de Chivo y Host Grotesk. Los
+   valores se midieron en el sitio a 1280 px con las webfonts cargadas: ancho de
+   línea de cada texto y caja de texto del H1 (388,13 × 123,31 px). El peso 700 y
+   800 usan Arial Bold para no depender del bold sintético; si Arial no existe, la
+   pila sigue con las familias de siempre. */
+@font-face {
+  font-family: "Chivo Fallback";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 101.73%;
+  ascent-override: 92.4%;
+  descent-override: 24.58%;
+  line-gap-override: 0%;
+}
+
+/* El 800 se calibra sobre el H1 del hero de la portada: 26 caracteres a 54 px
+   con letter-spacing -0,035 em. Con 104,49% esa línea queda dentro de ±2 px de
+   Chivo. Ascent y descent quedan en 0,8996 y 0,2393 em, así que la altura no
+   cambia: la caja de línea sigue en 65 px para el H1 de 54 px. No redondear el
+   descent hacia abajo: un paso menos rompe la caja de línea. Son los mismos
+   valores de la migración a WordPress, así que las dos caras 800 coinciden. */
+@font-face {
+  font-family: "Chivo Fallback";
+  font-style: normal;
+  font-weight: 800;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 104.49%;
+  ascent-override: 89.96%;
+  descent-override: 23.93%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Host Grotesk Fallback";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 102.83%;
+  ascent-override: 98.71%;
+  descent-override: 30.63%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Host Grotesk Fallback";
+  font-style: normal;
+  font-weight: 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 102.95%;
+  ascent-override: 98.6%;
+  descent-override: 30.6%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Host Grotesk Fallback";
+  font-style: normal;
+  font-weight: 600;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 94.89%;
+  ascent-override: 106.97%;
+  descent-override: 33.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Host Grotesk Fallback";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 93.3%;
+  ascent-override: 108.79%;
+  descent-override: 33.76%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Primitives: only semantic tokens below may consume these values. */
+  --rw-ink-1000: #151419;
+  --rw-ink-950: #1b191d;
+  --rw-ink-900: #211e23;
+  --rw-ink-850: #242126;
+  --rw-ink-800: #2e292e;
+  --rw-ink-700: #393138;
+  --rw-ink-600: #4b4146;
+  --rw-ink-500: #62555c;
+  --rw-ink-400: #7e6f70;
+  --rw-ink-on-action: #241b1d;
+  --rw-cream-100: #ffebd2;
+  --rw-cream-300: #ffd0a8;
+  --rw-cream-500: #cbbba8;
+  --rw-cream-600: #a89b8e;
+  --rw-orange-400: #ffa364;
+  --rw-orange-500: #fc7643;
+  --rw-terracotta-400: #d98270;
+  --rw-navy-700: #273248;
+  --rw-green-400: #7ec79f;
+  --rw-red-400: #e88c83;
+  --rw-yellow-400: #e5c158;
+  --rw-lime-400: #75c46a;
+  --rw-white: #ffffff;
+
+  /* Semantic colors used by the production interface. */
+  --rw-color-page: var(--rw-ink-950);
+  --rw-color-surface: var(--rw-ink-850);
+  --rw-color-surface-muted: var(--rw-ink-800);
+  --rw-color-surface-raised: var(--rw-ink-700);
+  --rw-color-field: var(--rw-ink-900);
+  --rw-color-surface-deep: var(--rw-ink-1000);
+  --rw-color-section-accent: var(--rw-navy-700);
+  --rw-color-text: var(--rw-cream-100);
+  --rw-color-text-muted: var(--rw-cream-500);
+  --rw-color-text-subtle: var(--rw-cream-600);
+  --rw-color-action: var(--rw-orange-400);
+  --rw-color-action-hover: var(--rw-orange-500);
+  --rw-color-on-action: var(--rw-ink-on-action);
+  --rw-color-accent: var(--rw-terracotta-400);
+  --rw-color-accent-surface: #3a2924;
+  --rw-color-border-soft: var(--rw-ink-600);
+  --rw-color-border-card: var(--rw-ink-500);
+  --rw-color-border-control: var(--rw-ink-400);
+  --rw-color-focus: var(--rw-cream-300);
+  --rw-color-success: var(--rw-green-400);
+  --rw-color-error: var(--rw-red-400);
+  --rw-color-overlay-soft: rgb(255 235 210 / 5%);
+  --rw-color-overlay-border: rgb(255 235 210 / 12%);
+  --rw-color-shadow: rgb(0 0 0 / 22%);
+  --rw-color-header-backdrop: rgb(36 33 38 / 95%);
+  --rw-color-process-line-soft: rgb(255 163 100 / 30%);
+
+  /* Mockup-only semantic palettes. */
+  --rw-color-industrial-bg: #e9eef1;
+  --rw-color-industrial-surface: #f7f9fa;
+  --rw-color-industrial-card: var(--rw-white);
+  --rw-color-industrial-text: #22313f;
+  --rw-color-industrial-muted: #536571;
+  --rw-color-industrial-brand: #355f78;
+  --rw-color-industrial-border: #c5d0d6;
+  --rw-color-browser-red: var(--rw-red-400);
+  --rw-color-browser-yellow: var(--rw-yellow-400);
+  --rw-color-browser-green: var(--rw-lime-400);
+
+  --rw-font-title: "Chivo", "Chivo Fallback", Arial, sans-serif;
+  --rw-font-body: "Host Grotesk", "Host Grotesk Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --rw-font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+
+  --rw-text-xs: 0.75rem;
+  --rw-text-sm: 0.875rem;
+  --rw-text-base: 1rem;
+  --rw-text-lg: 1.125rem;
+  --rw-text-xl: 1.25rem;
+  --rw-text-2xl: clamp(1.5rem, 1.34rem + 0.7vw, 1.875rem);
+  --rw-text-3xl: clamp(1.875rem, 1.62rem + 1.1vw, 2.25rem);
+  --rw-text-hero: clamp(2.25rem, 1.72rem + 2.3vw, 3.375rem);
+  --rw-leading-tight: 1.08;
+  --rw-leading-heading: 1.2;
+  --rw-leading-body: 1.65;
+
+  --rw-space-1: 0.25rem;
+  --rw-space-2: 0.5rem;
+  --rw-space-3: 0.75rem;
+  --rw-space-4: 1rem;
+  --rw-space-5: 1.25rem;
+  --rw-space-6: 1.5rem;
+  --rw-space-8: 2rem;
+  --rw-space-10: 2.5rem;
+  --rw-space-12: 3rem;
+  --rw-space-16: 4rem;
+  --rw-space-20: 5rem;
+  --rw-space-24: 6rem;
+
+  --rw-radius-sm: 0.25rem;
+  --rw-radius-md: 0.5rem;
+  --rw-radius-lg: 0.75rem;
+  --rw-radius-xl: 1rem;
+  --rw-radius-pill: 999px;
+  --rw-border-thin: 1px;
+  --rw-shadow-sm: 0 1px 2px rgb(0 0 0 / 18%);
+  --rw-shadow-lg: 0 20px 45px rgb(0 0 0 / 28%);
+  --rw-shadow-action: 0 8px 20px var(--rw-color-shadow);
+  --rw-container: 75rem;
+  --rw-measure: 42rem;
+  --rw-header-height: 4.5rem;
+  --rw-z-header: 50;
+  --rw-z-skip: 100;
+
+  --rw-motion-duration-fast: 140ms;
+  --rw-motion-duration-base: 220ms;
+  --rw-motion-duration-slow: 600ms;
+  --rw-motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --rw-motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --rw-motion-distance-sm: 4px;
+  --rw-motion-distance-md: 10px;
+  --rw-motion-tilt-max: 0.8deg;
+}

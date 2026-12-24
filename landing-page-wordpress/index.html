@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="es-AR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1b191d">
+  <meta name="description"
+    content="Landing page en WordPress con precio fijo, textos trabajados juntos y entrega en 2 a 4 semanas. Alcance, exclusiones y garantía por escrito.">
+  <title>Landing Page WordPress en Argentina | Precio fijo y alcance por escrito</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta name="rw-font-stylesheet"
+    content="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800&amp;family=Host+Grotesk:wght@400;500;600&amp;display=swap">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800&amp;family=Host+Grotesk:wght@400;500;600&amp;display=swap">
+  </noscript>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/sections.css">
+  <link rel="stylesheet" href="../assets/css/utilities.css">
+  <link rel="stylesheet" href="../assets/css/motion.css">
+  <link rel="stylesheet" href="../assets/css/landing-page.css">
+  <script type="module" src="../assets/js/service.js"></script>
+</head>
+
+<body class="rw-page">
+  <a class="rw-skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="rw-site-header">
+    <div class="rw-container">
+      <div class="rw-site-header__inner">
+        <a class="rw-logo" href="../" aria-label="Rodríguez Web, inicio">
+          <img class="rw-logo__image" src="../assets/images/logo-RW-384.webp" width="384" height="56" alt="" />
+        </a>
+        <button class="rw-nav-toggle" type="button" aria-expanded="false" aria-controls="navegacion-principal" hidden>
+          <span class="rw-visually-hidden">Abrir menú</span>
+          <svg class="rw-icon rw-nav-toggle__menu" aria-hidden="true" focusable="false">
+            <use href="../assets/images/icons.svg#menu"></use>
+          </svg>
+          <svg class="rw-icon rw-nav-toggle__close" aria-hidden="true" focusable="false">
+            <use href="../assets/images/icons.svg#close"></use>
+          </svg>
+        </button>
+        <nav class="rw-nav" id="navegacion-principal" aria-label="Navegación principal" data-rw-scrollspy>
+          <ul class="rw-nav__list">
+            <li><a class="rw-nav__link" href="../#proyectos">Proyectos</a></li>
+            <li><a class="rw-nav__link" href="../#servicios">Servicios</a></li>
+            <li><a class="rw-nav__link" href="../#proceso">Proceso</a></li>
+            <li><a class="rw-nav__link" href="../#sobre-mi">Sobre mí</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="rw-lp" tabindex="-1">
+    <nav class="rw-container rw-lp-crumbs" aria-label="Migas de pan">
+      <ol>
+        <li><a href="../">Inicio</a></li>
+        <li><span aria-current="page">Landing Page WordPress</span></li>
+      </ol>
+    </nav>
+
+    <section class="rw-container rw-lp-block rw-lp-hero" aria-labelledby="lp-t01">
+      <div class="rw-lp-block__body">
+        <h1 class="rw-lp-title" id="lp-t01">Landing page en WordPress</h1>
+        <p class="rw-lp-lead">Una página para presentar tu servicio y recibir consultas</p>
+
+      </div>
+      <div class="rw-lp-block__body rw-lp-budget">
+        <dl class="rw-lp-spec">
+          <div>
+            <dt class="rw-lp-spec__price">ARS $320.000</dt>
+            <dd>Precio fijo, con alcance por escrito</dd>
+          </div>
+          <div>
+            <dt class="rw-lp-spec__term">2 a 4 semanas</dt>
+            <dd>Plazo desde el inicio acordado</dd>
+          </div>
+        </dl>
+
+        <p class="rw-lp-note">Todo entra en una sola página: si las aprobaciones llegan rápido, se publica antes de las 4 semanas.</p>
+        <p class="rw-lp-note">Dos pagos: uno al aceptar la propuesta y otro antes de publicar.</p>
+        <p class="rw-lp-action"><a class="rw-button rw-button--primary" href="#contacto-panel" data-rw-open-contact aria-controls="contacto-panel">Contame qué querés presentar<span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+    <section class="rw-container rw-lp-block rw-lp-contact" id="contacto-panel">
+      <div class="rw-lp-block__body">
+        <div class="rw-lp-contact__header">
+          <p class="rw-lp-contact__line">Contame qué necesitás. Te respondo yo.</p>
+          <button class="rw-lp-contact__close" type="button" data-rw-close-contact aria-label="Cerrar el formulario">
+                      <svg class="rw-icon rw-icon--small" aria-hidden="true" focusable="false">
+                        <use href="../assets/images/icons.svg#close"></use>
+                      </svg>
+                    </button>
+        </div>
+          <div class="rw-lp-contact__content">
+            <form class="rw-contact-form" action="#contacto-panel" method="post"
+              aria-describedby="formulario-instrucciones" data-contact-form>
+              <p class="rw-contact-form__instructions" id="formulario-instrucciones">Los campos marcados con * son obligatorios.</p>
+              <div class="rw-field"><label class="rw-field__label" for="nombre">Nombre completo <span
+                    aria-hidden="true">*</span></label><input class="rw-field__control" id="nombre" name="nombre"
+                  type="text" autocomplete="name" placeholder="Tu nombre" required>
+                <p class="rw-field__error" id="nombre-error" hidden>Ingresá tu nombre completo.</p>
+              </div>
+              <div class="rw-field"><label class="rw-field__label" for="contacto-medio">Correo electrónico <span
+                    aria-hidden="true">*</span></label><input class="rw-field__control" id="contacto-medio"
+                  name="contacto-medio" type="email" autocomplete="email" inputmode="email"
+                  placeholder="nombre@ejemplo.com" required aria-describedby="contacto-medio-ayuda">
+                <p class="rw-field__help" id="contacto-medio-ayuda">Ingresá un correo donde pueda responderte.</p>
+                <p class="rw-field__error" id="contacto-medio-error" hidden>Ingresá un correo electrónico válido.</p>
+              </div>
+              <div class="rw-field"><label class="rw-field__label" for="tipo-ayuda">Tipo de ayuda que
+                  necesitás</label><select class="rw-field__control" id="tipo-ayuda" name="tipo-ayuda">
+                  <option value="no-seguro">Todavía no estoy seguro</option>
+                  <option value="landing-page" selected>Landing Page WordPress</option>
+                  <option value="sitio-institucional">Sitio Institucional WordPress</option>
+                  <option value="wordpress-avanzado">Desarrollo WordPress Avanzado</option>
+                  <option value="proyecto-a-medida">Proyecto a Medida</option>
+                </select></div>
+              <div class="rw-field"><label class="rw-field__label" for="objetivo">Objetivo o problema principal <span
+                    aria-hidden="true">*</span></label><textarea class="rw-field__control" id="objetivo"
+                  name="objetivo" placeholder="¿Qué necesitás mejorar, crear o resolver?" rows="3" required></textarea>
+                <p class="rw-field__error" id="objetivo-error" hidden>Contame brevemente qué querés lograr.</p>
+              </div>
+              <button class="rw-button rw-button--primary rw-button--block" type="submit">Enviar consulta</button>
+              <p class="rw-form-status" role="status" aria-live="polite" data-form-status></p>
+            </form>
+          </div>
+      </div>
+    </section>
+
+    <section class="rw-section--surface rw-lp-fit" aria-labelledby="lp-t02">
+      <div class="rw-container rw-lp-block">
+        <p class="rw-lp-block__side" aria-hidden="true">
+          <span class="rw-lp-block__num">01</span>
+          <span>Encaje</span>
+        </p>
+        <div class="rw-lp-block__body">
+          <div class="rw-lp-criteria-grid">
+            <div>
+              <h2 id="lp-t02">Cuándo conviene una landing</h2>
+              <ul class="rw-lp-criteria">
+                <li>Necesitás explicar un servicio concreto y recibir consultas de gente que ya está buscando algo así.</li>
+                <li>La propuesta entra en una página: qué hacés, para quién, cómo trabajás y cómo te contactan.</li>
+                <li>Querés empezar por una página y, más adelante, evaluar un sitio más grande.</li>
+              </ul>
+              <p>Una landing de este tipo es la de Alejandra Giudice, todavía en desarrollo: el caso está en <a class="rw-text-link rw-text-link--underlined" href="../#proyectos">Proyectos</a>.</p>
+            </div>
+            <div>
+              <h2 class="rw-lp-criteria__title">Cuándo conviene un sitio institucional</h2>
+              <ul class="rw-lp-criteria">
+                <li>Cuando cada servicio necesita su propia página, o cuando el sitio tiene que explicar quién está detrás y cómo trabaja, una sola página se queda corta. Un blog con entradas se cotiza aparte.</li>
+              </ul>
+              <p><a class="rw-text-link rw-text-link--underlined rw-lp-link" href="../sitio-web-institucional/">Ver Sitio Institucional</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="rw-container rw-lp-block">
+      <p class="rw-lp-block__side" aria-hidden="true">
+        <span class="rw-lp-block__num">02</span>
+        <span>Alcance</span>
+      </p>
+      <div class="rw-lp-scope">
+        <section class="rw-lp-block__body" aria-labelledby="lp-t03">
+          <h2 id="lp-t03">Qué incluye</h2>
+          <div class="rw-lp-deliverables">
+            <h3>La página</h3>
+            <ul class="rw-lp-check">
+              <li>Una página comercial organizada por secciones.</li>
+              <li>Página editable en WordPress.</li>
+              <li>Página de política de privacidad.</li>
+              <li>Formulario de contacto o el canal que ya atendés.</li>
+            </ul>
+          </div>
+          <div class="rw-lp-deliverables">
+            <h3>El contenido</h3>
+            <ul class="rw-lp-check">
+              <li>Textos breves trabajados juntos.</li>
+              <li>Dos rondas de revisión antes de desarrollar.</li>
+              <li>Ajustes iniciales de rendimiento, seguridad y accesibilidad en esa página.</li>
+            </ul>
+          </div>
+          <div class="rw-lp-deliverables">
+            <h3>La entrega</h3>
+            <ul class="rw-lp-check">
+              <li>Preparación técnica inicial de la página y asistencia para dar el sitio de alta en Google.</li>
+              <li>Publicación y capacitación con un video corto o una guía con capturas para editar las secciones.</li>
+              <li>Respaldo del sitio antes de publicarlo, para poder volver atrás si algo falla.</li>
+              <li>Garantía técnica de 30 días calendario sobre la página entregada.</li>
+            </ul>
+          </div>
+        </section>
+        <section class="rw-lp-block__body" aria-labelledby="lp-t04">
+          <h2 id="lp-t04">Qué no incluye</h2>
+          <ul class="rw-lp-exclude">
+            <li><b>Dominio y alojamiento</b><span><span class="rw-lp-exclude__mark" aria-hidden="true">→</span> Los contratás vos; la página se publica en el servidor que elijas.</span></li>
+            <li><b>Mantenimiento mensual</b><span><span class="rw-lp-exclude__mark" aria-hidden="true">→</span> No está incluido en el precio.</span></li>
+            <li><b>Otra página comercial, un blog con entradas o un catálogo con cobro online</b><span><span class="rw-lp-exclude__mark" aria-hidden="true">→</span> Se evalúan como otro proyecto.</span></li>
+            <li><b>SEO recurrente</b><span><span class="rw-lp-exclude__mark" aria-hidden="true">→</span> La preparación inicial no incluye posicionamiento mes a mes.</span></li>
+            <li><b>Reservas, cobros online o conexiones con otras herramientas</b><span><span class="rw-lp-exclude__mark" aria-hidden="true">→</span> Se evalúan como otro proyecto.</span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <section class="rw-container rw-lp-block" aria-labelledby="lp-t05">
+      <p class="rw-lp-block__side" aria-hidden="true">
+        <span class="rw-lp-block__num">03</span>
+        <span>Proceso</span>
+      </p>
+      <div class="rw-lp-block__body">
+        <h2 id="lp-t05">Cómo trabajamos en esas 2 a 4 semanas</h2>
+        <ol class="rw-lp-steps">
+          <li>
+            <span class="rw-lp-steps__n" aria-hidden="true">01</span>
+            <h3>Definir</h3>
+            <p><strong>Yo</strong> propongo las secciones y ordeno los textos con vos, a partir de tu servicio y las consultas que querés recibir.</p>
+            <p><strong>Vos</strong> revisás la propuesta en dos rondas y aprobás la estructura y los textos por escrito antes de que empiece a desarrollar.</p>
+          </li>
+          <li>
+            <span class="rw-lp-steps__n" aria-hidden="true">02</span>
+            <h3>Construir</h3>
+            <p><strong>Yo</strong> armo la página en WordPress con la estructura y los textos aprobados.</p>
+            <p><strong>Vos</strong> Recorrés la página en el entorno de prueba y marcás los ajustes que falten antes de publicar.</p>
+          </li>
+          <li>
+            <span class="rw-lp-steps__n" aria-hidden="true">03</span>
+            <h3>Publicar</h3>
+            <p><strong>Yo</strong> Pruebo la página en móvil y escritorio, reviso el formulario, publico y te muestro cómo editar cada sección.</p>
+            <p><strong>Vos</strong> Recibís los accesos y una guía corta para editar la página. La garantía de 30 días corre desde la publicación.</p>
+          </li>
+        </ol>
+        <p class="rw-lp-note">El plazo de 2 a 4 semanas arranca con la propuesta aceptada, el anticipo acreditado, los materiales en mano y disponibilidad en la agenda. Con una sola página, lo que más mueve la fecha son las aprobaciones.</p>
+      </div>
+    </section>
+
+    <section class="rw-container rw-lp-block" aria-labelledby="lp-t07">
+      <p class="rw-lp-block__side" aria-hidden="true">
+        <span class="rw-lp-block__num">04</span>
+        <span>Requisitos</span>
+      </p>
+      <div class="rw-lp-block__body">
+        <h2 id="lp-t07">Qué necesitás tener</h2>
+        <ul class="rw-lp-requirements">
+          <li><span><b>Para escribirme alcanza con</b> qué hacés y a quién, en dos líneas. Si ya tenés sitio, pasame la dirección.</span></li>
+          <li><span><b>El logotipo</b>, en SVG o un PNG grande. Si no lo tenés, el nombre bien puesto resuelve el encabezado.</span></li>
+          <li><span><b>Una cuenta de correo</b> donde recibir las consultas, antes de publicar.</span></li>
+          <li><span><b>Fotos o imágenes</b> si tenés: las del celular sirven. Si no hay, se resuelve con lo que exista.</span></li>
+          <li><span><b>Dominio y alojamiento a tu nombre</b>: si no los tenés, te oriento para elegirlos.</span></li>
+          <li><span><b>Referencias</b> que te gusten, si hay. Si no, se define en el proceso.</span></li>
+        </ul>
+        <p class="rw-lp-reassurance">Si todavía no tenés textos ni fotos, no es un freno: se trabaja en conjunto.</p>
+      </div>
+    </section>
+
+    <section class="rw-container rw-lp-block" aria-labelledby="lp-t08">
+      <p class="rw-lp-block__side" aria-hidden="true">
+        <span class="rw-lp-block__num">05</span>
+        <span>Preguntas</span>
+      </p>
+      <div class="rw-lp-block__body">
+        <h2 id="lp-t08">Preguntas frecuentes</h2>
+        <div class="rw-lp-faq-list">
+          <details class="rw-faq">
+            <summary class="rw-faq__summary"><span class="rw-lp-faq-num" aria-hidden="true">01</span><span class="rw-lp-faq-label">¿Qué diferencia esta landing de una plantilla?</span><svg class="rw-icon rw-icon--small rw-faq__chevron" aria-hidden="true" focusable="false"><use href="../assets/images/icons.svg#chevron"></use></svg></summary>
+            <div class="rw-faq__answer"><p>La plantilla trae un diseño para completar. Acá las secciones, el orden y los textos se deciden según tu propuesta y las consultas que querés recibir.</p></div>
+          </details>
+          <details class="rw-faq">
+            <summary class="rw-faq__summary"><span class="rw-lp-faq-num" aria-hidden="true">02</span><span class="rw-lp-faq-label">¿Qué pasa si todavía no tengo los textos?</span><svg class="rw-icon rw-icon--small rw-faq__chevron" aria-hidden="true" focusable="false"><use href="../assets/images/icons.svg#chevron"></use></svg></summary>
+            <div class="rw-faq__answer"><p>Se trabajan juntos. Me contás qué hacés y a quién ayudás, y de ahí salen los textos breves de cada sección; si tenés borradores, sirven como punto de partida.</p></div>
+          </details>
+          <details class="rw-faq">
+            <summary class="rw-faq__summary"><span class="rw-lp-faq-num" aria-hidden="true">03</span><span class="rw-lp-faq-label">¿Qué son las dos rondas de revisión?</span><svg class="rw-icon rw-icon--small rw-faq__chevron" aria-hidden="true" focusable="false"><use href="../assets/images/icons.svg#chevron"></use></svg></summary>
+            <div class="rw-faq__answer"><p>Dos instancias donde dejás tus comentarios y ajustamos estructura, diseño y textos. Con los ajustes acordados aprobás la versión que voy a construir. Las correcciones de defectos de implementación no consumen rondas.</p></div>
+          </details>
+          <details class="rw-faq">
+            <summary class="rw-faq__summary"><span class="rw-lp-faq-num" aria-hidden="true">04</span><span class="rw-lp-faq-label">¿Quién es dueño del sitio y de las cuentas?</span><svg class="rw-icon rw-icon--small rw-faq__chevron" aria-hidden="true" focusable="false"><use href="../assets/images/icons.svg#chevron"></use></svg></summary>
+            <div class="rw-faq__answer"><p>Vos. Las cuentas de WordPress, el alojamiento y el dominio quedan a tu nombre, y los derechos sobre el trabajo original se acuerdan por escrito; las licencias de terceros siguen como están.</p></div>
+          </details>
+          <details class="rw-faq">
+            <summary class="rw-faq__summary"><span class="rw-lp-faq-num" aria-hidden="true">05</span><span class="rw-lp-faq-label">¿Qué cubre la garantía de 30 días?</span><svg class="rw-icon rw-icon--small rw-faq__chevron" aria-hidden="true" focusable="false"><use href="../assets/images/icons.svg#chevron"></use></svg></summary>
+            <div class="rw-faq__answer"><p>Cubre defectos de la página entregada y de su formulario, desde la publicación y por 30 días calendario. Cualquier incidencia se avisa por correo, a estebanrodriguezdev@gmail.com.</p></div>
+          </details>
+          <details class="rw-faq">
+            <summary class="rw-faq__summary"><span class="rw-lp-faq-num" aria-hidden="true">06</span><span class="rw-lp-faq-label">¿Quién contrata el alojamiento?</span><svg class="rw-icon rw-icon--small rw-faq__chevron" aria-hidden="true" focusable="false"><use href="../assets/images/icons.svg#chevron"></use></svg></summary>
+            <div class="rw-faq__answer"><p>Lo contratás vos. Te oriento sobre qué necesita el sitio y cómo dejarlo configurado.</p></div>
+          </details>
+          <details class="rw-faq">
+            <summary class="rw-faq__summary"><span class="rw-lp-faq-num" aria-hidden="true">07</span><span class="rw-lp-faq-label">¿Qué no promete el servicio?</span><svg class="rw-icon rw-icon--small rw-faq__chevron" aria-hidden="true" focusable="false"><use href="../assets/images/icons.svg#chevron"></use></svg></summary>
+            <div class="rw-faq__answer"><p>Ni ventas, ni posiciones en Google, ni una cantidad de consultas. Lo que queda por escrito es el alcance, el plazo y la garantía.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rw-site-footer">
+    <div class="rw-container rw-site-footer__inner">
+      <div class="rw-site-footer__grid">
+        <div class="rw-site-footer__brand">
+          <a class="rw-site-footer__logo" href="../" aria-label="Rodríguez Web, inicio">
+            <img class="rw-site-footer__logo-image" src="../assets/images/logo-RW-384.webp" width="384" height="56" alt="">
+          </a>
+          <p class="rw-site-footer__positioning">Precio publicado. Alcance por escrito. El sitio, a tu nombre.</p>
+          <p class="rw-site-footer__location">Buenos Aires, Argentina.</p>
+        </div>
+
+        <nav class="rw-site-footer__nav" aria-label="Navegación del pie de página">
+          <p class="rw-site-footer__nav-title">Explorar</p>
+          <ul>
+            <li><a href="../#proyectos">Proyectos</a></li>
+            <li>
+              <details class="rw-site-footer__sub">
+                <summary>Servicios</summary>
+                <ul>
+                  <li><a href="../landing-page-wordpress/">Landing Page WordPress</a></li>
+                  <li><a href="../sitio-web-institucional/">Sitio Institucional WordPress</a></li>
+                  <li><a href="../desarrollo-wordpress-avanzado/">Desarrollo WordPress Avanzado</a></li>
+                </ul>
+              </details>
+            </li>
+            <li><a href="../#proceso">Proceso</a></li>
+            <li><a href="../#sobre-mi">Sobre mí</a></li>
+          </ul>
+        </nav>
+        <div class="rw-site-footer__closing">
+          <h2>¿Empezamos por tu landing?</h2>
+          <p>Precio fijo, alcance por escrito y entrega en 2 a 4 semanas.</p>
+          <a class="rw-button rw-button--primary" href="#contacto-panel">Consultar por Landing</a>
+        </div>
+
+      </div>
+      <div class="rw-site-footer__bottom">
+        <p>© <time datetime="2026">2026</time> Rodríguez Web · Diseño y desarrollo WordPress · <a class="rw-site-footer__legal-link" href="mailto:estebanrodriguezdev@gmail.com">estebanrodriguezdev@gmail.com</a> · <a class="rw-site-footer__legal-link" href="../privacidad.html">Política de privacidad</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="rw-back-to-top" href="#contenido" aria-label="Volver al principio de la página" data-rw-back-to-top>
+    <svg class="rw-icon" aria-hidden="true" focusable="false">
+      <use href="../assets/images/icons.svg#chevron"></use>
+    </svg>
+  </a>
+</body>
+
+</html>

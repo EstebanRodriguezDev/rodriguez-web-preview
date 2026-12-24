@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="es-AR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      const raiz = document.documentElement;
+      const inicial = { pendiente: true, expirado: false, timer: 0 };
+      window.__heroCapasInicial = inicial;
+      raiz.setAttribute('data-hero-capas', 'inicial');
+      inicial.timer = window.setTimeout(() => {
+        if (!inicial.pendiente) return;
+        inicial.pendiente = false;
+        inicial.expirado = true;
+        inicial.timer = 0;
+        raiz.removeAttribute('data-hero-capas');
+      }, 3000);
+      window.__heroCapasCancelarInicial = () => {
+        if (inicial.timer) {
+          window.clearTimeout(inicial.timer);
+          inicial.timer = 0;
+        }
+        inicial.pendiente = false;
+        raiz.removeAttribute('data-hero-capas');
+      };
+    })();
+  </script>
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1b191d">
+  <meta name="description"
+    content="Sitios en WordPress para profesionales y negocios chicos. Landing page, sitio institucional o desarrollo a medida, con precio y alcance por escrito.">
+  <title>Diseño y desarrollo web WordPress | Rodríguez Web</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta name="rw-font-stylesheet"
+    content="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800&amp;family=Host+Grotesk:wght@400;500;600&amp;display=swap">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800&amp;family=Host+Grotesk:wght@400;500;600&amp;display=swap">
+  </noscript>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/utilities.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <link rel="stylesheet" href="assets/hero-capas/hero-capas.css">
+  <script type="module" src="assets/hero-capas/hero-capas.js"
+    onerror="(() => { const raiz = document.documentElement; if (window.__heroCapasCancelarInicial) window.__heroCapasCancelarInicial(); else raiz.removeAttribute('data-hero-capas'); const restaurar = () => { const escenario = document.querySelector('.hero-capas'); if (escenario) { escenario.removeAttribute('data-prototipo'); escenario.removeAttribute('data-pose'); escenario.setAttribute('data-moment', 'rest'); } document.querySelectorAll('.hero-capas-capas, .hero-capas-controles, .hero-capas-guias-escritorio').forEach((nodo) => { nodo.hidden = true; }); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restaurar, { once: true }); else restaurar(); })()"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+
+<body class="rw-page hero-capas-prototipo">
+  <a class="rw-skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="rw-site-header">
+    <div class="rw-container">
+      <div class="rw-site-header__inner">
+        <a class="rw-logo" href="#inicio" aria-label="Rodríguez Web, inicio">
+          <img class="rw-logo__image" src="assets/images/logo-RW-384.webp" width="384" height="56" alt="" />
+        </a>
+        <button class="rw-nav-toggle" type="button" aria-expanded="false" aria-controls="navegacion-principal" hidden>
+          <span class="rw-visually-hidden">Abrir menú</span>
+          <svg class="rw-icon rw-nav-toggle__menu" aria-hidden="true" focusable="false">
+            <use href="assets/images/icons.svg#menu"></use>
+          </svg>
+          <svg class="rw-icon rw-nav-toggle__close" aria-hidden="true" focusable="false">
+            <use href="assets/images/icons.svg#close"></use>
+          </svg>
+        </button>
+        <nav class="rw-nav" id="navegacion-principal" aria-label="Navegación principal" data-rw-scrollspy>
+          <ul class="rw-nav__list">
+            <li><a class="rw-nav__link" href="#proyectos">Proyectos</a></li>
+            <li><a class="rw-nav__link" href="#servicios">Servicios</a></li>
+            <li><a class="rw-nav__link" href="#proceso">Proceso</a></li>
+            <li><a class="rw-nav__link" href="#sobre-mi">Sobre mí</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section class="rw-hero" id="inicio" aria-labelledby="titulo-principal" data-rw-motion="hero">
+      <div class="rw-container rw-hero__grid">
+        <div class="rw-hero__copy">
+          <p class="rw-hero__audience">Para profesionales y negocios chicos de Argentina</p>
+          <h1 id="titulo-principal">Desarrollo Web en WordPress</h1>
+          <p class="rw-hero__intro">Sitios en WordPress que ordenan lo que ofrecés y explican cómo contactarte. Te los entrego autoadministrables: los contenidos acordados los cambiás cuando querés.</p>
+          <div class="rw-hero__actions"><a class="rw-button rw-button--primary" href="#contacto">Contame tu
+              proyecto</a><a class="rw-button rw-button--secondary" href="#proyectos">Ver ejemplos</a></div>
+          <p class="rw-hero__note"><svg class="rw-icon rw-icon--small" aria-hidden="true">
+              <use href="assets/images/icons.svg#clock"></use>
+            </svg><span>Podés contarme tu caso por escrito. Si hace falta hablar, coordinamos una charla breve.</span></p>
+        </div>
+        <div class="rw-hero__visual">
+          <div class="hero-capas-marco">
+            <div class="hero-capas-zona">
+              <div class="hero-capas" data-moment="rest">
+                <picture aria-hidden="true"><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/diseno-visual-plano-sombra.webp"><img class="hero-capas-original__sombra" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1600" height="1600" alt="" loading="eager" decoding="async"></picture>
+                <picture aria-hidden="true"><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/diseno-visual.webp"><img class="hero-capas-original" src="assets/hero-capas/img/diseno-visual.webp" width="1600" height="1600" alt="" loading="eager" decoding="async"></picture>
+<div class="hero-capas-plano hero-capas-plano--estructura" aria-hidden="true">
+              <div class="hero-capas-gesto hero-capas-gesto--estructura" aria-hidden="true">
+                <img class="hero-capas-gesto__placa" data-src="assets/hero-capas/img/estructura-placa.webp" data-src-m="assets/hero-capas/img/m/estructura-placa.webp" width="1600" height="1600" alt="" decoding="async">
+                <svg class="hero-capas-gesto__trazos" viewBox="0 0 1600 1600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <defs>
+                    <mask id="hero-capas-mascara-estructura" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1600">
+                      <rect x="0" y="0" width="1600" height="1600" fill="#000"></rect>
+            <path data-trazo="encabezado-logo" data-grupo="encabezado" d="M 285.84 952.87 L 331.26 933.55 L 361.41 957.98 L 316.44 977.02 Z" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1.001" visibility="hidden"></path>
+            <path data-trazo="encabezado-guion-1" data-grupo="encabezado" d="M 786.59 765.13 L 839.39 742.81" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1.001" visibility="hidden"></path>
+            <path data-trazo="encabezado-guion-2" data-grupo="encabezado" d="M 868.66 730.31 L 920.18 708.31" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1.001" visibility="hidden"></path>
+            <path data-trazo="encabezado-guion-3" data-grupo="encabezado" d="M 951.08 695.28 L 1002.15 673.26" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1.001" visibility="hidden"></path>
+            <path data-trazo="encabezado-regla" data-grupo="encabezado" d="M 278.76 1013.54 L 1041.60 690.31" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1.001" visibility="hidden"></path>
+            <path data-trazo="titulo-caja" data-grupo="titulo" d="M 364.60 1036.95 L 711.33 887.66 L 751.39 920.00 L 404.11 1068.89 Z" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1.001" visibility="hidden"></path>
+            <path data-trazo="titulo-renglon-1" data-grupo="titulo" d="M 439.72 1094.44 L 758.58 958.26" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1.001" visibility="hidden"></path>
+            <path data-trazo="titulo-renglon-2" data-grupo="titulo" d="M 466.70 1115.40 L 752.04 992.99" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1.001" visibility="hidden"></path>
+            <path data-trazo="foto-caja" data-grupo="foto" d="M 769.58 853.90 L 1062.34 730.00 L 1202.08 843.00 L 908.79 966.72 Z" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1.001" visibility="hidden"></path>
+            <path data-trazo="foto-diagonal-1" data-grupo="foto" d="M 769.58 853.90 L 1202.08 843.00" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1.001" visibility="hidden"></path>
+            <path data-trazo="foto-diagonal-2" data-grupo="foto" d="M 1062.34 730.00 L 908.79 966.72" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1.001" visibility="hidden"></path>
+            <path data-trazo="tarjeta-1" data-grupo="tarjetas" d="M 532.71 1164.65 L 749.82 1070.70 L 841.44 1145.24 L 626.00 1239.41 Z" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1.001" visibility="hidden"></path>
+            <path data-trazo="tarjeta-2" data-grupo="tarjetas" d="M 789.84 1057.12 L 991.62 972.22 L 1079.85 1043.66 L 880.12 1130.26 Z" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1.001" visibility="hidden"></path>
+            <path data-trazo="tarjeta-3" data-grupo="tarjetas" d="M 1030.37 960.70 L 1231.78 874.57 L 1317.18 943.77 L 1118.07 1030.99 Z" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1.001" visibility="hidden"></path>
+            <path data-trazo="cierre-regla" data-grupo="cierre" d="M 633.91 1284.87 L 1353.01 967.94" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1.001" visibility="hidden"></path>
+                    </mask>
+                  </defs>
+                  <image data-href="assets/hero-capas/img/estructura-lineas.webp" data-href-m="assets/hero-capas/img/m/estructura-lineas.webp" x="0" y="0" width="1600" height="1600" mask="url(#hero-capas-mascara-estructura)"></image>
+                </svg>
+              </div>
+              <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/estructura-plano-sombra.webp"><img class="hero-capas-plano__sombra" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1600" height="1600" alt="" loading="eager" decoding="async"></picture>
+              <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/estructura.webp"><img class="hero-capas-plano__original" src="assets/hero-capas/img/estructura.webp" width="1600" height="1600" alt="" loading="eager" decoding="async"></picture>
+            </div>
+<div class="hero-capas-plano hero-capas-plano--contenido" aria-hidden="true">
+              <div class="hero-capas-gesto hero-capas-gesto--contenido" aria-hidden="true">
+                <img class="hero-capas-gesto__placa" data-src="assets/hero-capas/img/contenido-placa.webp" data-src-m="assets/hero-capas/img/m/contenido-placa.webp" width="1600" height="1600" alt="" decoding="async">
+                <div class="hero-capas-gpieza hero-capas-gpieza--c-foto">
+                  <img class="hero-capas-pieza__sombra" data-src="assets/hero-capas/img/contenido-foto-suelta.webp" data-src-m="assets/hero-capas/img/m/contenido-foto-suelta-sombra.webp" width="513" height="305" alt="" decoding="async">
+                  <img class="hero-capas-pieza__casa" data-src="assets/hero-capas/img/contenido-foto.webp" data-src-m="assets/hero-capas/img/m/contenido-foto.webp" width="513" height="305" alt="" decoding="async">
+                  <img class="hero-capas-pieza__suelta" data-src="assets/hero-capas/img/contenido-foto-suelta.webp" data-src-m="assets/hero-capas/img/m/contenido-foto-suelta.webp" width="513" height="305" alt="" decoding="async">
+                </div>
+                <div class="hero-capas-gpieza hero-capas-gpieza--c-tarjeta-1">
+                  <img class="hero-capas-pieza__sombra" data-src="assets/hero-capas/img/contenido-tarjeta-1-suelta.webp" data-src-m="assets/hero-capas/img/m/contenido-tarjeta-1-suelta-sombra.webp" width="365" height="223" alt="" decoding="async">
+                  <img class="hero-capas-pieza__casa" data-src="assets/hero-capas/img/contenido-tarjeta-1.webp" data-src-m="assets/hero-capas/img/m/contenido-tarjeta-1.webp" width="365" height="223" alt="" decoding="async">
+                  <img class="hero-capas-pieza__suelta" data-src="assets/hero-capas/img/contenido-tarjeta-1-suelta.webp" data-src-m="assets/hero-capas/img/m/contenido-tarjeta-1-suelta.webp" width="365" height="223" alt="" decoding="async">
+                </div>
+                <div class="hero-capas-gpieza hero-capas-gpieza--c-tarjeta-2">
+                  <img class="hero-capas-pieza__sombra" data-src="assets/hero-capas/img/contenido-tarjeta-2-suelta.webp" data-src-m="assets/hero-capas/img/m/contenido-tarjeta-2-suelta-sombra.webp" width="360" height="222" alt="" decoding="async">
+                  <img class="hero-capas-pieza__casa" data-src="assets/hero-capas/img/contenido-tarjeta-2.webp" data-src-m="assets/hero-capas/img/m/contenido-tarjeta-2.webp" width="360" height="222" alt="" decoding="async">
+                  <img class="hero-capas-pieza__suelta" data-src="assets/hero-capas/img/contenido-tarjeta-2-suelta.webp" data-src-m="assets/hero-capas/img/m/contenido-tarjeta-2-suelta.webp" width="360" height="222" alt="" decoding="async">
+                </div>
+                <div class="hero-capas-gpieza hero-capas-gpieza--c-tarjeta-3">
+                  <img class="hero-capas-pieza__sombra" data-src="assets/hero-capas/img/contenido-tarjeta-3-suelta.webp" data-src-m="assets/hero-capas/img/m/contenido-tarjeta-3-suelta-sombra.webp" width="368" height="226" alt="" decoding="async">
+                  <img class="hero-capas-pieza__casa" data-src="assets/hero-capas/img/contenido-tarjeta-3.webp" data-src-m="assets/hero-capas/img/m/contenido-tarjeta-3.webp" width="368" height="226" alt="" decoding="async">
+                  <img class="hero-capas-pieza__suelta" data-src="assets/hero-capas/img/contenido-tarjeta-3-suelta.webp" data-src-m="assets/hero-capas/img/m/contenido-tarjeta-3-suelta.webp" width="368" height="226" alt="" decoding="async">
+                </div>
+                <img class="hero-capas-gtexto hero-capas-gtexto--c-titulo" data-src="assets/hero-capas/img/contenido-titulo.webp" data-src-m="assets/hero-capas/img/m/contenido-titulo.webp" width="408" height="206" alt="" decoding="async">
+                <img class="hero-capas-gtexto hero-capas-gtexto--c-renglon-1" data-src="assets/hero-capas/img/contenido-renglon-1.webp" data-src-m="assets/hero-capas/img/m/contenido-renglon-1.webp" width="377" height="185" alt="" decoding="async">
+                <img class="hero-capas-gtexto hero-capas-gtexto--c-renglon-2" data-src="assets/hero-capas/img/contenido-renglon-2.webp" data-src-m="assets/hero-capas/img/m/contenido-renglon-2.webp" width="340" height="165" alt="" decoding="async">
+                <img class="hero-capas-gtexto hero-capas-gtexto--c-renglon-3" data-src="assets/hero-capas/img/contenido-renglon-3.webp" data-src-m="assets/hero-capas/img/m/contenido-renglon-3.webp" width="275" height="135" alt="" decoding="async">
+              </div>
+              <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/contenido-plano-sombra.webp"><img class="hero-capas-plano__sombra" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1600" height="1600" alt="" loading="eager" decoding="async"></picture>
+              <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/contenido.webp"><img class="hero-capas-plano__original" src="assets/hero-capas/img/contenido.webp" width="1600" height="1600" alt="" loading="eager" decoding="async"></picture>
+            </div>
+                <div class="hero-capas-plano hero-capas-plano--placa" aria-hidden="true"><picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/placa-diseno-plano-sombra.webp"><img class="hero-capas-plano__sombra" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1600" height="1600" alt="" loading="eager" decoding="async"></picture>
+              <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/placa-diseno.webp"><img class="hero-capas-plano__original" src="assets/hero-capas/img/placa-diseno.webp" width="1600" height="1600" alt="" loading="eager" decoding="async"></picture></div>
+                <div class="hero-capas-piezas" aria-hidden="true">
+                  <div class="hero-capas-pieza hero-capas-pieza--foto">
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/foto-suelta-sombra.webp"><img class="hero-capas-pieza__sombra hero-capas-pieza__sombra--vieja" src="assets/hero-capas/img/foto-suelta.webp" width="482" height="291" alt="" loading="eager" decoding="async"></picture>
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/foto-nueva-suelta-sombra.webp?v=46e5c9b1"><img class="hero-capas-pieza__sombra hero-capas-pieza__sombra--nueva" src="assets/hero-capas/img/foto-nueva-suelta.webp?v=46e5c9b1" width="482" height="291" alt="" loading="eager" decoding="async"></picture>
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/foto-nueva.webp?v=46e5c9b1"><img class="hero-capas-foto hero-capas-foto--nueva" src="assets/hero-capas/img/foto-nueva.webp?v=46e5c9b1" width="482" height="291" alt="" loading="eager" decoding="async"></picture>
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/foto-nueva-suelta.webp?v=46e5c9b1"><img class="hero-capas-foto hero-capas-foto--nueva-suelta" src="assets/hero-capas/img/foto-nueva-suelta.webp?v=46e5c9b1" width="482" height="291" alt="" loading="eager" decoding="async"></picture>
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/foto.webp"><img class="hero-capas-foto hero-capas-foto--casa" src="assets/hero-capas/img/foto.webp" width="482" height="291" alt="" loading="eager" decoding="async"></picture>
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/foto-suelta.webp"><img class="hero-capas-foto hero-capas-foto--suelta" src="assets/hero-capas/img/foto-suelta.webp" width="482" height="291" alt="" loading="eager" decoding="async"></picture>
+                  </div>
+                  <div class="hero-capas-pieza hero-capas-pieza--tarjeta-montana">
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/tarjeta-montana-suelta-sombra.webp"><img class="hero-capas-pieza__sombra" src="assets/hero-capas/img/tarjeta-montana-suelta.webp" width="351" height="218" alt="" loading="eager" decoding="async"></picture>
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/tarjeta-montana.webp"><img class="hero-capas-pieza__casa" src="assets/hero-capas/img/tarjeta-montana.webp" width="351" height="218" alt="" loading="eager" decoding="async"></picture>
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/tarjeta-montana-suelta.webp"><img class="hero-capas-pieza__suelta" src="assets/hero-capas/img/tarjeta-montana-suelta.webp" width="351" height="218" alt="" loading="eager" decoding="async"></picture>
+                  </div>
+                  <div class="hero-capas-pieza hero-capas-pieza--tarjeta-lago">
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/tarjeta-lago-suelta-sombra.webp"><img class="hero-capas-pieza__sombra" src="assets/hero-capas/img/tarjeta-lago-suelta.webp" width="335" height="213" alt="" loading="eager" decoding="async"></picture>
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/tarjeta-lago.webp"><img class="hero-capas-pieza__casa" src="assets/hero-capas/img/tarjeta-lago.webp" width="335" height="213" alt="" loading="eager" decoding="async"></picture>
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/tarjeta-lago-suelta.webp"><img class="hero-capas-pieza__suelta" src="assets/hero-capas/img/tarjeta-lago-suelta.webp" width="335" height="213" alt="" loading="eager" decoding="async"></picture>
+                  </div>
+                  <div class="hero-capas-pieza hero-capas-pieza--tarjeta-bosque">
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/tarjeta-bosque-suelta-sombra.webp"><img class="hero-capas-pieza__sombra" src="assets/hero-capas/img/tarjeta-bosque-suelta.webp" width="349" height="217" alt="" loading="eager" decoding="async"></picture>
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/tarjeta-bosque.webp"><img class="hero-capas-pieza__casa" src="assets/hero-capas/img/tarjeta-bosque.webp" width="349" height="217" alt="" loading="eager" decoding="async"></picture>
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/tarjeta-bosque-suelta.webp"><img class="hero-capas-pieza__suelta" src="assets/hero-capas/img/tarjeta-bosque-suelta.webp" width="349" height="217" alt="" loading="eager" decoding="async"></picture>
+                  </div>
+                  <div class="hero-capas-pieza hero-capas-pieza--boton">
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/boton-suelta-sombra.webp"><img class="hero-capas-pieza__sombra" src="assets/hero-capas/img/boton-suelta.webp" width="302" height="174" alt="" loading="eager" decoding="async"></picture>
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/boton.webp"><img class="hero-capas-pieza__casa" src="assets/hero-capas/img/boton.webp" width="302" height="174" alt="" loading="eager" decoding="async"></picture>
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/boton-suelta.webp"><img class="hero-capas-pieza__suelta" src="assets/hero-capas/img/boton-suelta.webp" width="302" height="174" alt="" loading="eager" decoding="async"></picture>
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/boton-tenue.webp"><img class="hero-capas-pieza__tenue" src="assets/hero-capas/img/boton.webp" width="302" height="174" alt="" loading="eager" decoding="async"></picture>
+                  </div>
+                  <div class="hero-capas-pieza hero-capas-pieza--encabezado">
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/encabezado-sombra.webp"><img class="hero-capas-pieza__sombra" src="assets/hero-capas/img/encabezado.webp" width="734" height="359" alt="" loading="eager" decoding="async"></picture>
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/encabezado.webp"><img class="hero-capas-pieza__casa" src="assets/hero-capas/img/encabezado.webp" width="734" height="359" alt="" loading="eager" decoding="async"></picture>
+                  </div>
+                  <div class="hero-capas-pieza hero-capas-pieza--titulo">
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/titulo-sombra.webp"><img class="hero-capas-pieza__sombra" src="assets/hero-capas/img/titulo.webp" width="434" height="241" alt="" loading="eager" decoding="async"></picture>
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/titulo.webp"><img class="hero-capas-titulo-imagen hero-capas-titulo-imagen--vieja" src="assets/hero-capas/img/titulo.webp" width="434" height="241" alt="" loading="eager" decoding="async"></picture>
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/titulo-nuevo.webp"><img class="hero-capas-titulo-imagen hero-capas-titulo-imagen--nueva" data-src="assets/hero-capas/img/titulo-nuevo.webp" width="350" height="193" alt="" decoding="async"></picture>
+                    <svg class="hero-capas-titulo-clips" width="0" height="0" aria-hidden="true" focusable="false">
+                      <defs>
+                        <clipPath id="hero-capas-clip-titulo-viejo" clipPathUnits="objectBoundingBox">
+                          <polygon class="hero-capas-titulo-clip" data-grupo="viejo" data-linea="0"></polygon>
+                          <polygon class="hero-capas-titulo-clip" data-grupo="viejo" data-linea="1"></polygon>
+                        </clipPath>
+                        <clipPath id="hero-capas-clip-titulo-nuevo" clipPathUnits="objectBoundingBox">
+                          <polygon class="hero-capas-titulo-clip" data-grupo="nuevo" data-linea="0"></polygon>
+                          <polygon class="hero-capas-titulo-clip" data-grupo="nuevo" data-linea="1"></polygon>
+                        </clipPath>
+                      </defs>
+                    </svg>
+                    <svg class="hero-capas-careta" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="hero-capas-careta__linea" x1="0" y1="0" x2="0" y2="0"></line></svg>
+                  </div>
+                  <div class="hero-capas-pieza hero-capas-pieza--texto">
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/texto-sombra.webp"><img class="hero-capas-pieza__sombra" src="assets/hero-capas/img/texto.webp" width="379" height="184" alt="" loading="eager" decoding="async"></picture>
+                    <picture><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/texto.webp"><img class="hero-capas-pieza__casa" src="assets/hero-capas/img/texto.webp" width="379" height="184" alt="" loading="eager" decoding="async"></picture>
+                  </div>
+                </div>
+                <svg class="hero-capas-guia-movil" aria-hidden="true" focusable="false"><path data-guia-capa="diseno"></path><path data-guia-capa="contenido"></path><path data-guia-capa="estructura"></path></svg>
+                <svg class="hero-capas-quad" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <polygon class="hero-capas-quad__area" points="59.949,15.407 69.307,23.319 49.894,31.798 40.672,23.907" vector-effect="non-scaling-stroke"></polygon>
+                  <line class="hero-capas-quad__guia" x1="69.307" y1="23.319" x2="79.2" y2="24" vector-effect="non-scaling-stroke"></line>
+                </svg>
+                <svg class="hero-capas-etiqueta-linea" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="hero-capas-etiqueta-linea__trazo" x1="0" y1="0" x2="0" y2="0"></line></svg>
+                <span class="hero-capas-chip hero-capas-chip--foto-nueva" aria-hidden="true">Lo cambiás vos</span>
+                <div class="hero-capas-mensaje" aria-hidden="true">
+                  <div class="hero-capas-mensaje__cabecera"><span class="hero-capas-mensaje__chip">Ejemplo</span><span class="hero-capas-mensaje__titulo">Consulta por un destino</span></div>
+                  <p class="hero-capas-mensaje__texto">«Hola, vi los destinos y me gustó el Lago. ¿Tienen lugar para dos?»</p>
+                </div>
+                <div class="hero-capas-guias-escritorio" aria-hidden="true" hidden>
+                  <svg class="hero-capas-guias-svg" viewBox="0 0 100 90" preserveAspectRatio="none" focusable="false">
+                    <line class="hero-capas-capa__guia hero-capas-guia--diseno" x1="77.6667" y1="27.8333" x2="70.0917" y2="27.8333"></line>
+                    <line class="hero-capas-capa__guia hero-capas-guia--contenido" x1="77.6667" y1="42.3333" x2="72.2854" y2="42.3333"></line>
+                    <line class="hero-capas-capa__guia hero-capas-guia--estructura" x1="77.6667" y1="54.8333" x2="75.2667" y2="54.8333"></line>
+                  </svg>
+                </div>
+                <div class="hero-capas-capas" role="group" aria-label="Capas" hidden>
+                  <button class="hero-capas-capa hero-capas-capa--diseno" type="button" aria-pressed="false">Diseño visual</button>
+                  <button class="hero-capas-capa hero-capas-capa--contenido" type="button" aria-pressed="false">Contenido</button>
+                  <button class="hero-capas-capa hero-capas-capa--estructura" type="button" aria-pressed="false">Estructura</button>
+                </div>
+              </div>
+            </div>
+            <div class="hero-capas-controles" hidden>
+              <button class="hero-capas-pausa" type="button" data-control data-estado="pausar">
+                <svg class="hero-capas-pausa__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <g data-icono="pausar"><rect x="6.5" y="5" width="4" height="14" rx="1"></rect><rect x="13.5" y="5" width="4" height="14" rx="1"></rect></g>
+                  <g data-icono="reanudar"><path d="M8 5.2 19 12 8 18.8Z"></path></g>
+                </svg>
+                <span class="hero-capas-pausa__texto">Pausar</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="rw-visually-hidden" data-descripcion>Ilustración en capas de una página de ejemplo: primero aparece la estructura con su nombre, después el contenido y al final el diseño visual, que se arma con sus piezas, primero edita el título y después cambia la foto —el título y la foto los puede cambiar el dueño del sitio— y, al final, el título original y la foto original vuelven a su lugar. Al pulsar el botón «Ver destinos», las tarjetas Montaña y Lago se levantan una por una: Montaña vuelve a su lugar y Lago queda levantada mientras sale una consulta por un destino: «Hola, vi los destinos y me gustó el Lago. ¿Tienen lugar para dos?». Cada capa se puede elegir por su nombre o tocando la ilustración y hace su propio gesto: Estructura dibuja sus líneas; Contenido escribe primero sus textos y después baja sus fotos y tarjetas; Diseño visual levanta sus piezas. La animación se puede pausar mientras dura y está oculta para tecnologías de asistencia; los botones de capa y de pausa sí son accesibles.</p>
+          <p class="rw-visually-hidden" role="status" aria-live="polite" data-anuncio></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rw-section rw-problem rw-section--surface" aria-labelledby="problema-titulo">
+      <div class="rw-container rw-problem__grid">
+        <header class="rw-problem__intro">
+          <h2 id="problema-titulo">Cuando todo el negocio pasa por el celular</h2>
+          <p>¿Te pasa alguna de estas?</p>
+        </header>
+        <ul class="rw-problem__cards" data-rw-problems>
+          <li class="rw-problem-card" data-rw-problem-card>
+            <div class="rw-problem-card__content"><span class="rw-icon-box"><svg class="rw-icon" aria-hidden="true">
+                  <use href="assets/images/icons.svg#services"></use>
+                </svg></span>
+              <h3>Contestás el mismo precio todas las semanas</h3>
+              <p>Zona, horarios, formas de pago: la misma respuesta, escrita de nuevo cada vez.</p>
+            </div>
+          </li>
+          <li class="rw-problem-card" data-rw-problem-card>
+            <div class="rw-problem-card__content"><span class="rw-icon-box"><svg class="rw-icon" aria-hidden="true">
+                  <use href="assets/images/icons.svg#user"></use>
+                </svg></span>
+              <h3>No hay dónde ver los trabajos</h3>
+              <p>En redes se ve lo último que subiste, no todo lo que sabés hacer.</p>
+            </div>
+          </li>
+          <li class="rw-problem-card" data-rw-problem-card>
+            <div class="rw-problem-card__content"><span class="rw-icon-box"><svg class="rw-icon" aria-hidden="true">
+                  <use href="assets/images/icons.svg#question"></use>
+                </svg></span>
+              <h3>La información está repartida</h3>
+              <p>Un horario en las historias, un precio por WhatsApp, la dirección en un comentario.</p>
+            </div>
+          </li>
+          <li class="rw-problem-card" data-rw-problem-card>
+            <div class="rw-problem-card__content"><span class="rw-icon-box"><svg class="rw-icon" aria-hidden="true">
+                  <use href="assets/images/icons.svg#message"></use>
+                </svg></span>
+              <h3>El sitio quedó en otra época</h3>
+              <p>No lo podés editar sin llamar a alguien y ya no muestra lo que hacés hoy.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="rw-section" id="proyectos" aria-labelledby="proyectos-titulo">
+      <div class="rw-container rw-projects">
+        <header class="rw-section-header rw-section-header--center">
+          <h2 id="proyectos-titulo">Proyectos</h2>
+          <p class="rw-section-header__text">Un sitio publicado con su sistema de reservas y un sitio de servicios a
+            domicilio, hoy en desarrollo.</p>
+        </header>
+        <article class="rw-project">
+          <div class="rw-project__copy">
+            <p><span class="rw-eyebrow">Sitio publicado</span></p>
+            <h3>Dulce Esmalte</h3>
+            <p>Manicura y pedicura en San Justo. El sitio y el sistema de reservas, con un panel para manejar la agenda.</p>
+            <p class="rw-project__service">Servicio: <a class="rw-text-link" href="./desarrollo-wordpress-avanzado/">Desarrollo WordPress Avanzado</a></p>
+            <dl class="rw-project__details">
+              <div><dt>El punto de partida</dt><dd>Publicaba sus horarios por WhatsApp y anotaba las citas a mano, igual que sus registros. Llegó un punto en que la organización empezó a fallar.</dd></div>
+              <div><dt>Lo que hicimos</dt><dd>Un sistema de reservas propio, con tema y plugin hechos a medida. La clienta elige servicio y adicionales, día y horario, y ve el detalle de su cita antes de confirmar, para evitar confusiones.</dd></div>
+              <div><dt>El panel</dt><dd>Agenda, citas manuales, horarios y días excepcionales, catálogo y reglas del negocio. Y un aviso al navegador cuando entra una reserva.</dd></div>
+            </dl>
+          </div>
+          <div class="rw-project__visual">
+            <div class="rw-browser rw-project-mockup rw-project-mockup--screenshot" data-rw-tilt>
+              <div class="rw-browser__bar">
+                <div class="rw-browser__lights"><span class="rw-browser__light"></span><span
+                    class="rw-browser__light"></span><span class="rw-browser__light"></span></div>
+                <button class="rw-browser__nav rw-browser__nav--prev" type="button" data-rw-gallery-prev aria-label="Imagen anterior" hidden>
+                  <svg class="rw-icon rw-icon--small" aria-hidden="true" focusable="false">
+                    <use href="assets/images/icons.svg#chevron"></use>
+                  </svg>
+                </button>
+                <div class="rw-browser__address"><a class="rw-browser__address-link" href="https://dulceesmalte.com.ar" target="_blank" rel="noopener noreferrer">dulceesmalte.com.ar<span class="rw-visually-hidden"> (se abre en una pestaña nueva)</span></a></div>
+                <button class="rw-browser__nav rw-browser__nav--next" type="button" data-rw-gallery-next aria-label="Imagen siguiente" hidden>
+                  <svg class="rw-icon rw-icon--small" aria-hidden="true" focusable="false">
+                    <use href="assets/images/icons.svg#chevron"></use>
+                  </svg>
+                </button>
+                <span class="rw-browser__spacer" aria-hidden="true"></span>
+              </div>
+              <div class="rw-project-mockup__canvas">
+                <div class="rw-gallery" data-rw-gallery role="group" aria-label="Capturas del proyecto Dulce Esmalte">
+                  <img class="rw-project-mockup__shot" data-rw-gallery-item src="assets/images/projects/dulce-esmalte.webp" width="1200" height="750" alt="Portada del sitio de Dulce Esmalte" loading="lazy" decoding="async">
+                  <img class="rw-project-mockup__shot" data-rw-gallery-item src="assets/images/projects/dulce-esmalte-reservas.webp" width="1200" height="750" alt="Página de reservas de turnos de Dulce Esmalte" loading="lazy" decoding="async" hidden>
+                </div>
+              </div>
+            </div>
+            <p class="rw-gallery__count" data-rw-gallery-count aria-hidden="true">1 / 2</p>
+            <p class="rw-visually-hidden" data-rw-gallery-status aria-live="polite"></p>
+          </div>
+        </article>
+        <article class="rw-project rw-project--visual-first">
+          <div class="rw-project__copy">
+            <p><span class="rw-eyebrow">En desarrollo</span></p>
+            <h3>Alejandra Giudice</h3>
+            <p>Maquillaje a domicilio para casamientos, fiestas de 15 y producciones en CABA y Gran Buenos Aires.</p>
+            <p class="rw-project__service">Servicio: <a class="rw-text-link" href="./landing-page-wordpress/">Landing Page</a></p>
+            <dl class="rw-project__details">
+              <div><dt>El punto de partida</dt><dd>Recibía las consultas por Instagram y respondía presupuesto, disponibilidad y traslado una por una, sin un lugar donde ver los trabajos y las condiciones antes de escribir.</dd></div>
+              <div><dt>Lo que hicimos</dt><dd>Un sitio que ordena la propuesta por ocasión, muestra los trabajos con filtros por novias, quinceañeras y producciones, y explica la cobertura y la forma de reserva.</dd></div>
+              <div><dt>La consulta</dt><dd>El formulario arma el mensaje con fecha, ocasión y zona, y lo deja listo para enviar: no guarda datos ni envía nada por su cuenta.</dd></div>
+            </dl>
+          </div>
+          <div class="rw-project__visual">
+            <div class="rw-browser rw-project-mockup rw-project-mockup--screenshot" data-rw-tilt>
+              <div class="rw-browser__bar">
+                <div class="rw-browser__lights"><span class="rw-browser__light"></span><span
+                    class="rw-browser__light"></span><span class="rw-browser__light"></span></div>
+                <button class="rw-browser__nav rw-browser__nav--prev" type="button" data-rw-gallery-prev aria-label="Imagen anterior" hidden>
+                  <svg class="rw-icon rw-icon--small" aria-hidden="true" focusable="false">
+                    <use href="assets/images/icons.svg#chevron"></use>
+                  </svg>
+                </button>
+                <div class="rw-browser__address"><a class="rw-browser__address-link" href="https://alejandragiudice.netlify.app" target="_blank" rel="noopener noreferrer">alejandragiudice.netlify.app<span class="rw-visually-hidden"> (se abre en una pestaña nueva)</span></a></div>
+                <button class="rw-browser__nav rw-browser__nav--next" type="button" data-rw-gallery-next aria-label="Imagen siguiente" hidden>
+                  <svg class="rw-icon rw-icon--small" aria-hidden="true" focusable="false">
+                    <use href="assets/images/icons.svg#chevron"></use>
+                  </svg>
+                </button>
+                <span class="rw-browser__spacer" aria-hidden="true"></span>
+              </div>
+              <div class="rw-project-mockup__canvas">
+                <div class="rw-gallery" data-rw-gallery role="group" aria-label="Capturas del proyecto Alejandra Giudice">
+                  <img class="rw-project-mockup__shot" data-rw-gallery-item src="assets/images/projects/alejandra-giudice.webp" width="1200" height="750" alt="Portada del sitio de Alejandra Giudice" loading="lazy" decoding="async">
+                  <img class="rw-project-mockup__shot" data-rw-gallery-item src="assets/images/projects/alejandra-giudice-trabajos.webp" width="1200" height="750" alt="Galería de trabajos de maquillaje de Alejandra Giudice" loading="lazy" decoding="async" hidden>
+                </div>
+              </div>
+            </div>
+            <p class="rw-gallery__count" data-rw-gallery-count aria-hidden="true">1 / 2</p>
+            <p class="rw-visually-hidden" data-rw-gallery-status aria-live="polite"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="rw-section rw-section--surface" id="servicios" aria-labelledby="servicios-titulo">
+      <span id="precios" aria-hidden="true"></span>
+      <div class="rw-container">
+        <header class="rw-section-header rw-section-header--center">
+          <h2 id="servicios-titulo">Elegí el punto de partida</h2>
+          <p class="rw-section-header__text">Tres servicios según lo que tengas que resolver. El detalle completo está en la página de cada uno.</p>
+        </header>
+        <div class="rw-card rw-card--warm rw-services">
+          <article class="rw-service-card"><div class="rw-service-card__body"><h3>Landing Page WordPress</h3><p class="rw-price-card__price">ARS $320.000</p><p>Precio fijo · 2 a 4 semanas calendario desde el inicio acordado</p><p>Si tenés una sola cosa para mostrar o vender.</p><ul class="rw-service-card__list"><li>Una página, organizada por secciones.</li><li>Tu negocio, un servicio o una oferta como foco.</li><li>Todo termina en un formulario de contacto, sin desvíos.</li></ul></div><a class="rw-text-link" href="./landing-page-wordpress/" aria-label="Ver qué incluye Landing Page WordPress">Ver qué incluye <span aria-hidden="true">→</span></a></article>
+          <article class="rw-service-card"><div class="rw-service-card__body"><h3>Sitio Institucional WordPress</h3><p class="rw-price-card__price">ARS $480.000</p><p>Precio fijo · 4 a 6 semanas calendario desde el inicio acordado</p><p>Si tenés varios servicios y cada uno necesita su página.</p><ul class="rw-service-card__list"><li>Hasta cinco páginas principales, más la de privacidad.</li><li>Un menú para llegar a cada tema sin pasar por el resto.</li><li>Cada servicio con su espacio para explicarse.</li></ul></div><a class="rw-text-link" href="./sitio-web-institucional/" aria-label="Ver qué incluye Sitio Institucional WordPress">Ver qué incluye <span aria-hidden="true">→</span></a></article>
+          <article class="rw-service-card"><div class="rw-service-card__body"><h3>Desarrollo WordPress Avanzado</h3><p class="rw-price-card__price">Presupuesto según proyecto</p><p>La evaluación inicial no tiene costo</p><p>Si necesitás funciones que WordPress no trae de fábrica.</p><ul class="rw-service-card__list"><li>Catálogos de servicios, proyectos o profesionales.</li><li>Búsquedas y filtros, si el proyecto los necesita.</li><li>Sitio nuevo o ampliación de uno que ya existe.</li></ul></div><a class="rw-text-link" href="./desarrollo-wordpress-avanzado/" aria-label="Ver cómo se cotiza el Desarrollo WordPress Avanzado">Ver cómo se cotiza <span aria-hidden="true">→</span></a></article>
+        </div>
+        <p class="rw-pricing__note">Los tres incluyen 30 días de garantía técnica. El dominio y el alojamiento se contratan aparte y quedan a tu nombre.</p>
+        <aside class="rw-services__alternative" aria-labelledby="alternativa-titulo"><div><h3 id="alternativa-titulo">Proyecto a Medida</h3><p>Si tu caso no es ninguno de los tres: rediseños, mejoras de rendimiento, correcciones técnicas o migraciones, sobre todo en sitios WordPress que ya existen.</p></div><a class="rw-text-link" href="#contacto">Consultar otra necesidad <span aria-hidden="true">→</span></a></aside>
+      </div>
+    </section>
+
+    <section class="rw-section rw-section--navy" id="proceso" aria-labelledby="proceso-titulo">
+      <div class="rw-container rw-process">
+        <header class="rw-section-header rw-section-header--center rw-section-header--wide">
+          <h2 id="proceso-titulo">Tres etapas, y en cada una sabés qué recibís</h2>
+            <p class="rw-section-header__text">Del primer mensaje a la publicación. Cada etapa termina con algo concreto que revisás o recibís.</p>
+        </header>
+        <ol class="rw-process__steps" data-rw-process>
+          <li class="rw-process-step" data-rw-process-step="1">
+            <div class="rw-process-step__head"><span class="rw-eyebrow rw-eyebrow--compact">Fase 01</span><span
+                class="rw-process-step__line"></span></div>
+            <h3>Definir</h3>
+            <p class="rw-process-step__flow"><span>Tu negocio y tus objetivos</span><span class="rw-process-step__arrow"
+                aria-hidden="true">→</span><span>Propuesta y alcance</span></p>
+            <p>Me contás qué ofrecés, a quién te dirigís y qué necesitás de la web. Con esa información, te propongo qué incluir y dejamos por escrito el alcance del proyecto.</p>
+          </li>
+          <li class="rw-process-step" data-rw-process-step="2">
+            <div class="rw-process-step__head"><span class="rw-eyebrow rw-eyebrow--compact">Fase 02</span><span
+                class="rw-process-step__line"></span></div>
+            <h3>Construir</h3>
+            <p class="rw-process-step__flow"><span>La propuesta aprobada</span><span class="rw-process-step__arrow"
+                aria-hidden="true">→</span><span>Sitio para revisar</span></p>
+            <p>Primero revisamos la estructura, los textos y el diseño. Con tu aprobación, desarrollo el sitio y compruebo que funcione según lo acordado antes de publicarlo.</p>
+          </li>
+          <li class="rw-process-step" data-rw-process-step="3">
+            <div class="rw-process-step__head"><span class="rw-eyebrow rw-eyebrow--compact">Fase 03</span><span
+                class="rw-process-step__line"></span></div>
+            <h3>Publicar</h3>
+            <p class="rw-process-step__flow"><span>Tu visto bueno</span><span class="rw-process-step__arrow"
+                aria-hidden="true">→</span><span>Sitio publicado y accesos</span></p>
+            <p>La revisión final la hacemos juntos y la publicación la hago yo. Después recibís los accesos, los materiales de entrega acordados y la orientación para administrar los contenidos, con la garantía correspondiente.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="rw-section rw-section--surface rw-about" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
+      <div class="rw-container rw-about__grid">
+        <div class="rw-about__profile">
+          <div class="rw-about__portrait"><span class="rw-about__portrait-icon" aria-hidden="true">ER</span>
+            <div class="rw-about__portrait-text"><strong class="rw-about__portrait-title">Esteban Rodríguez</strong>
+              <p class="rw-about__portrait-copy">Diseño y desarrollo WordPress</p>
+            </div>
+          </div>
+          <div class="rw-about__copy">
+            <h2 id="sobre-mi-titulo">Quién hace tu sitio</h2>
+            <p>Me dedico a hacer sitios en WordPress para profesionales y negocios chicos que ya tienen clientes y
+              quieren crecer, pero no tienen dónde mandarlos.</p>
+            <p>No tengo equipo ni agencia: el diseño, el desarrollo y la publicación pasan por mí.</p>
+            <p>Los dos proyectos de arriba los hice de punta a punta: el de Dulce Esmalte, con su sistema de reservas,
+              y el de Alejandra Giudice, que todavía está en desarrollo.</p>
+            <p>Un sitio no te llena la agenda solo. Lo que hace es ordenar lo que ya tenés, para que quien llegue
+              entienda qué hacés y cómo contactarte.</p>
+            <p>Si buscás mantenimiento mensual, posicionamiento continuo o una tienda completa, no soy el indicado. Lo
+              digo antes y no después.</p>
+            <p class="rw-availability"><span class="rw-availability__dot" aria-hidden="true"></span><span>Trabajo de forma
+                remota con clientes de Argentina y la región.</span></p>
+          </div>
+        </div>
+        <div class="rw-faq-list" aria-labelledby="faq-titulo">
+          <h2 class="rw-faq-list__title" id="faq-titulo">Preguntas frecuentes</h2>
+          <details class="rw-faq">
+            <summary class="rw-faq__summary"><span>¿Qué materiales necesito para empezar?</span><svg
+                class="rw-icon rw-icon--small rw-faq__chevron" aria-hidden="true">
+                <use href="assets/images/icons.svg#chevron"></use>
+              </svg></summary>
+            <div class="rw-faq__answer">
+              <p>Principalmente tu logotipo, la lista de servicios y los datos de contacto. Si no tenés los contenidos
+                definitivos o las fotos, te oriento sobre cómo estructurarlos o redactarlos.</p>
+            </div>
+          </details>
+          <details class="rw-faq">
+            <summary class="rw-faq__summary"><span>¿Cómo se realizan los pagos?</span><svg
+                class="rw-icon rw-icon--small rw-faq__chevron" aria-hidden="true">
+                <use href="assets/images/icons.svg#chevron"></use>
+              </svg></summary>
+            <div class="rw-faq__answer">
+              <p>En dos pagos: uno al comenzar y otro cuando el trabajo está aprobado en el entorno de prueba, antes de publicar. Los importes y las condiciones figuran en la propuesta.</p>
+            </div>
+          </details>
+          <details class="rw-faq">
+            <summary class="rw-faq__summary"><span>¿El sitio queda a mi nombre?</span><svg
+                class="rw-icon rw-icon--small rw-faq__chevron" aria-hidden="true">
+                <use href="assets/images/icons.svg#chevron"></use>
+              </svg></summary>
+            <div class="rw-faq__answer">
+              <p>Sí. El dominio, el alojamiento y las cuentas quedan a tu nombre. Si algún día querés cambiar de proveedor o de desarrollador, no necesitás mi permiso.</p>
+            </div>
+          </details>
+          <details class="rw-faq">
+            <summary class="rw-faq__summary"><span>¿Hacés tiendas online?</span><svg
+                class="rw-icon rw-icon--small rw-faq__chevron" aria-hidden="true">
+                <use href="assets/images/icons.svg#chevron"></use>
+              </svg></summary>
+            <div class="rw-faq__answer">
+              <p>Tiendas completas, no. Sí puedo hacer un catálogo con precios y carrito o cobro online, con un medio de pago y sin stock, envíos ni variantes. Se cotiza como desarrollo avanzado.</p>
+            </div>
+          </details>
+          <details class="rw-faq">
+            <summary class="rw-faq__summary"><span>¿Mi sitio va a aparecer en Google?</span><svg
+                class="rw-icon rw-icon--small rw-faq__chevron" aria-hidden="true">
+                <use href="assets/images/icons.svg#chevron"></use>
+              </svg></summary>
+            <div class="rw-faq__answer">
+              <p>La Landing Page y el Sitio Institucional salen preparados para buscadores, y te ayudo a darlos de alta en Google. Lo que no puedo prometerte es una posición.</p>
+            </div>
+          </details>
+          <details class="rw-faq">
+            <summary class="rw-faq__summary"><span>¿Qué incluye la garantía?</span><svg
+                class="rw-icon rw-icon--small rw-faq__chevron" aria-hidden="true">
+                <use href="assets/images/icons.svg#chevron"></use>
+              </svg></summary>
+            <div class="rw-faq__answer">
+              <p>Cubre errores técnicos durante 30 días calendario, contados desde la publicación, en Landing Page, Sitio Institucional, desarrollo avanzado aprobado y rediseños completos. Las intervenciones puntuales tienen 15 días.</p>
+              <p>En sitios existentes, la cobertura se limita a lo que se intervino. Las migraciones tienen la garantía establecida en su propuesta.</p>
+            </div>
+          </details>
+          <details class="rw-faq">
+            <summary class="rw-faq__summary"><span>¿Ofrecés mantenimiento mensual?</span><svg
+                class="rw-icon rw-icon--small rw-faq__chevron" aria-hidden="true">
+                <use href="assets/images/icons.svg#chevron"></use>
+              </svg></summary>
+            <div class="rw-faq__answer">
+              <p>Actualmente no ofrezco mantenimiento mensual, alojamiento gestionado, soporte recurrente ni SEO recurrente. La preparación inicial para buscadores sí está incluida en el sitio: lo que no hago es trabajarla después, mes a mes. La garantía técnica cubre el trabajo entregado y no equivale a un mantenimiento.</p>
+            </div>
+          </details>
+          <details class="rw-faq">
+            <summary class="rw-faq__summary"><span>¿Y si después necesito un cambio?</span><svg
+                class="rw-icon rw-icon--small rw-faq__chevron" aria-hidden="true">
+                <use href="assets/images/icons.svg#chevron"></use>
+              </svg></summary>
+            <div class="rw-faq__answer">
+              <p>Los cambios posteriores a la publicación se presupuestan como trabajo puntual, con 15 días de garantía sobre lo realizado. No hay abono mensual.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="rw-section" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="rw-container">
+        <div class="rw-card rw-contact rw-contact--split">
+          <div class="rw-contact__info">
+            <header class="rw-contact__intro">
+              <h2 id="contacto-titulo">Contame qué necesitás resolver</h2>
+              <p>Contame lo que tengas: si ya tenés un sitio y no te convence, si empezás de cero, o si solo querés saber cuánto sale. Te contesto yo.</p>
+            </header>
+            <div class="rw-contact__channels">
+              <p class="rw-contact__channel"><span class="rw-icon-box"><svg class="rw-icon rw-icon--small"
+                    aria-hidden="true">
+                  <use href="assets/images/icons.svg#message"></use>
+                  </svg></span><span>O escribime directo a <a class="rw-text-link" href="mailto:estebanrodriguezdev@gmail.com?subject=Consulta%20por%20un%20sitio%20web">estebanrodriguezdev@gmail.com</a>.</span></p>
+            </div>
+          </div>
+          <form class="rw-contact-form" action="#contacto" method="post"
+            aria-describedby="formulario-instrucciones" data-contact-form>
+            <p class="rw-contact-form__intro">No necesitás tener todo definido. Con una breve descripción alcanza para
+              empezar.</p>
+            <p class="rw-contact-form__instructions" id="formulario-instrucciones">Los campos marcados con * son
+              obligatorios.</p>
+            <div class="rw-field"><label class="rw-field__label" for="nombre">Nombre completo <span
+                  aria-hidden="true">*</span></label><input class="rw-field__control" id="nombre" name="nombre"
+                type="text" autocomplete="name" placeholder="Tu nombre" required>
+              <p class="rw-field__error" id="nombre-error" hidden>Ingresá tu nombre completo.</p>
+            </div>
+            <div class="rw-field"><label class="rw-field__label" for="contacto-medio">Correo electrónico <span
+                  aria-hidden="true">*</span></label><input class="rw-field__control" id="contacto-medio"
+                name="contacto-medio" type="email" autocomplete="email" inputmode="email" placeholder="nombre@ejemplo.com"
+                required aria-describedby="contacto-medio-ayuda">
+              <p class="rw-field__help" id="contacto-medio-ayuda">Ingresá un correo donde pueda responderte.</p>
+              <p class="rw-field__error" id="contacto-medio-error" hidden>Ingresá un correo electrónico válido.</p>
+            </div>
+            <div class="rw-field"><label class="rw-field__label" for="tipo-ayuda">Tipo de ayuda que
+                necesitás</label><select class="rw-field__control" id="tipo-ayuda" name="tipo-ayuda">
+                <option value="no-seguro" selected>Todavía no estoy seguro</option>
+                <option value="landing-page">Landing Page WordPress</option>
+                <option value="sitio-institucional">Sitio Institucional WordPress</option>
+                <option value="wordpress-avanzado">Desarrollo WordPress Avanzado</option>
+                <option value="proyecto-a-medida">Proyecto a Medida</option>
+              </select></div>
+            <div class="rw-field"><label class="rw-field__label" for="objetivo">Objetivo o problema principal <span
+                  aria-hidden="true">*</span></label><textarea class="rw-field__control" id="objetivo" name="objetivo"
+                placeholder="¿Qué necesitás mejorar, crear o resolver?" rows="3" required></textarea>
+              <p class="rw-field__error" id="objetivo-error" hidden>Contame brevemente qué querés lograr.</p>
+            </div>
+            <button class="rw-button rw-button--primary rw-button--block" type="submit">Enviar consulta</button>
+            <p class="rw-form-status" role="status" aria-live="polite" data-form-status></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rw-site-footer">
+    <div class="rw-container rw-site-footer__inner">
+      <div class="rw-site-footer__grid">
+        <div class="rw-site-footer__brand">
+          <a class="rw-site-footer__logo" href="#inicio" aria-label="Rodríguez Web, inicio">
+            <img class="rw-site-footer__logo-image" src="assets/images/logo-RW-384.webp" width="384" height="56" alt="">
+          </a>
+          <p class="rw-site-footer__positioning">Precio publicado. Alcance por escrito. El sitio, a tu nombre.</p>
+          <p class="rw-site-footer__location">Buenos Aires, Argentina.</p>
+        </div>
+
+        <nav class="rw-site-footer__nav" aria-label="Navegación del pie de página">
+          <p class="rw-site-footer__nav-title">Explorar</p>
+          <ul>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li>
+              <details class="rw-site-footer__sub">
+                <summary>Servicios</summary>
+                <ul>
+                  <li><a href="./landing-page-wordpress/">Landing Page WordPress</a></li>
+                  <li><a href="./sitio-web-institucional/">Sitio Institucional WordPress</a></li>
+                  <li><a href="./desarrollo-wordpress-avanzado/">Desarrollo WordPress Avanzado</a></li>
+                </ul>
+              </details>
+            </li>
+            <li><a href="#proceso">Proceso</a></li>
+            <li><a href="#sobre-mi">Sobre mí</a></li>
+          </ul>
+        </nav>
+        <div class="rw-site-footer__closing">
+          <h2>¿Empezamos por tu web?</h2>
+          <p>Contame qué necesitás y te respondo personalmente.</p>
+          <a class="rw-button rw-button--primary" href="#contacto">Contame qué necesitás</a>
+        </div>
+      </div>
+      <div class="rw-site-footer__bottom">
+        <p>© <time datetime="2026">2026</time> Rodríguez Web · Diseño y desarrollo WordPress · <a class="rw-site-footer__legal-link" href="mailto:estebanrodriguezdev@gmail.com">estebanrodriguezdev@gmail.com</a> · <a class="rw-site-footer__legal-link" href="privacidad.html">Política de privacidad</a></p>
+      </div>
+    </div>
+  </footer>
+  <a class="rw-back-to-top" href="#inicio" aria-label="Volver al inicio" data-rw-back-to-top>
+    <svg class="rw-icon" aria-hidden="true" focusable="false">
+      <use href="assets/images/icons.svg#chevron"></use>
+    </svg>
+  </a>
+</body>
+
+</html>

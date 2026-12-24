@@ -1,0 +1,584 @@
+/* Composición de la página de la propuesta Landing Page WordPress.
+   Consume los tokens de assets/css/tokens.css y no repite reset ni raíz. */
+
+.rw-lp {
+  padding-block-end: var(--rw-space-16);
+}
+
+/* Migas de pan: datos en mono, regla inferior implícita. */
+.rw-lp-crumbs {
+  padding-block: var(--rw-space-5) var(--rw-space-6);
+}
+
+.rw-lp-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rw-space-2);
+  color: var(--rw-color-text-subtle);
+  font-family: var(--rw-font-mono);
+  font-size: var(--rw-text-xs);
+  letter-spacing: 0.1em;
+  list-style: none;
+  text-transform: uppercase;
+}
+
+.rw-lp-crumbs li {
+  list-style: none;
+}
+
+.rw-lp-crumbs li + li::before {
+  content: "/";
+  margin-inline-end: var(--rw-space-2);
+  color: var(--rw-color-border-control);
+}
+
+.rw-lp-crumbs a {
+  display: inline-flex;
+  min-block-size: 1.5rem;
+  align-items: center;
+  border-block-end: var(--rw-border-thin) solid transparent;
+  color: var(--rw-color-text-muted);
+  text-decoration: none;
+}
+
+/* Bloques separados por reglas de 1 px, con anotación de margen. */
+.rw-lp-block {
+  display: grid;
+  gap: var(--rw-space-5);
+  padding-block: var(--rw-space-12);
+  border-block-start: var(--rw-border-thin) solid var(--rw-color-border-soft);
+}
+
+.rw-lp-block__side {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rw-space-1) var(--rw-space-4);
+  align-items: baseline;
+  color: var(--rw-color-text-subtle);
+  font-family: var(--rw-font-mono);
+  font-size: var(--rw-text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rw-lp-block__num {
+  color: var(--rw-color-accent);
+  font-size: var(--rw-text-sm);
+  letter-spacing: 0.08em;
+}
+
+.rw-lp-block__body {
+  display: grid;
+  gap: var(--rw-space-6);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.rw-lp-block__body h2 {
+  font-size: var(--rw-text-3xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.rw-lp-block__body h3 {
+  font-size: var(--rw-text-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* El encaje compara dos alternativas al mismo nivel; el segundo titular
+   conserva el tamaño de H3 que tenía antes de subir a H2. */
+.rw-lp-block__body .rw-lp-criteria__title {
+  font-size: var(--rw-text-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.rw-lp-title {
+  max-inline-size: 24ch;
+}
+
+.rw-lp-hero.rw-lp-block {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.rw-lp-fit > .rw-lp-block {
+  border-block-start: 0;
+}
+
+.rw-lp-lead {
+  max-inline-size: var(--rw-measure);
+  color: var(--rw-color-text-muted);
+  font-size: var(--rw-text-lg);
+}
+
+/* Precio y plazo comparten la primera línea cuando el ancho lo permite. */
+.rw-lp-spec {
+  display: grid;
+  border-block: var(--rw-border-thin) solid var(--rw-color-border-soft);
+}
+
+.rw-lp-spec > div {
+  padding-block: var(--rw-space-4);
+}
+
+.rw-lp-spec > div + div {
+  border-block-start: var(--rw-border-thin) solid var(--rw-color-border-soft);
+}
+
+.rw-lp-spec dt {
+  font-family: var(--rw-font-title);
+  font-size: var(--rw-text-lg);
+  letter-spacing: -0.01em;
+  font-weight: 700;
+  line-height: var(--rw-leading-heading);
+  color: var(--rw-color-text);
+}
+
+.rw-lp-spec .rw-lp-spec__price {
+  font-size: var(--rw-text-2xl);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.rw-lp-spec .rw-lp-spec__term {
+  font-size: var(--rw-text-2xl);
+}
+
+.rw-lp-spec dd {
+  margin-block-start: var(--rw-space-2);
+  font-size: var(--rw-text-sm);
+  color: var(--rw-color-text-muted);
+}
+
+/* Notas al margen del cuerpo, con la etiqueta «nota /» en mono. */
+.rw-lp-note {
+  display: flex;
+  gap: var(--rw-space-2);
+  align-items: baseline;
+  color: var(--rw-color-text-subtle);
+  font-family: var(--rw-font-mono);
+  font-size: var(--rw-text-sm);
+  letter-spacing: 0.02em;
+}
+
+.rw-lp-note::before {
+  content: "nota /";
+  color: var(--rw-color-accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rw-lp-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rw-space-4);
+  align-items: center;
+}
+
+/* Dos criterios separados por una línea vertical. */
+.rw-lp-criteria-grid {
+  display: grid;
+  gap: var(--rw-space-8);
+}
+
+.rw-lp-criteria-grid > div {
+  display: grid;
+  gap: var(--rw-space-4);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.rw-lp-criteria {
+  list-style: none;
+}
+
+.rw-lp-criteria li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: var(--rw-space-3);
+  align-items: baseline;
+  padding-block: var(--rw-space-3);
+  border-block-start: var(--rw-border-thin) solid var(--rw-color-border-soft);
+  color: var(--rw-color-text-muted);
+  font-size: var(--rw-text-sm);
+}
+
+.rw-lp-criteria li::before {
+  content: "—";
+  color: var(--rw-color-accent);
+  font-family: var(--rw-font-mono);
+}
+
+.rw-lp-link {
+  font-family: var(--rw-font-mono);
+}
+
+/* El alcance se lee por familias de entregables, sin ocultar los límites. */
+.rw-lp-scope,
+.rw-lp-deliverables {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.rw-lp-scope {
+  align-items: start;
+  gap: var(--rw-space-10);
+}
+
+.rw-lp-deliverables {
+  gap: var(--rw-space-2);
+}
+
+.rw-lp-check {
+  display: grid;
+  gap: var(--rw-space-1);
+  padding-inline-start: var(--rw-space-5);
+  list-style: disc;
+}
+
+.rw-lp-check li::marker {
+  color: var(--rw-color-accent);
+}
+
+/* Exclusiones: concepto y motivo enfrentados por una línea. */
+.rw-lp-exclude {
+  display: grid;
+  list-style: none;
+}
+
+.rw-lp-exclude li {
+  display: grid;
+  gap: var(--rw-space-1);
+  padding-block: var(--rw-space-3);
+  border-block-start: var(--rw-border-thin) solid var(--rw-color-border-soft);
+  color: var(--rw-color-text-muted);
+  font-size: var(--rw-text-sm);
+}
+
+.rw-lp-exclude b {
+  color: var(--rw-color-text);
+  font-weight: 600;
+}
+
+.rw-lp-exclude__mark {
+  color: var(--rw-color-accent);
+  font-family: var(--rw-font-mono);
+  font-size: var(--rw-text-xs);
+}
+
+/* Situaciones típicas: filas de definición con el patrón visual de las exclusiones. */
+.rw-lp-cases {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  list-style: none;
+}
+
+.rw-lp-cases > div {
+  display: grid;
+  gap: var(--rw-space-1);
+  padding-block: var(--rw-space-3);
+  border-block-start: var(--rw-border-thin) solid var(--rw-color-border-soft);
+}
+
+.rw-lp-cases dt {
+  color: var(--rw-color-text);
+  font-weight: 600;
+}
+
+.rw-lp-cases dd {
+  color: var(--rw-color-text-muted);
+  font-size: var(--rw-text-sm);
+}
+
+/* Cronograma de tres tramos. */
+.rw-lp-steps {
+  display: grid;
+  list-style: none;
+  border-block: var(--rw-border-thin) solid var(--rw-color-border-soft);
+}
+
+.rw-lp-steps > li {
+  padding-block: var(--rw-space-5);
+}
+
+.rw-lp-steps > li + li {
+  border-block-start: var(--rw-border-thin) solid var(--rw-color-border-soft);
+}
+
+.rw-lp-steps__n {
+  display: block;
+  margin-block-end: var(--rw-space-4);
+  color: var(--rw-color-accent);
+  font-family: var(--rw-font-mono);
+  font-size: var(--rw-text-2xl);
+  line-height: 1;
+}
+
+.rw-lp-steps h3 {
+  margin-block-end: var(--rw-space-2);
+  font-size: var(--rw-text-base);
+}
+
+.rw-lp-steps p {
+  color: var(--rw-color-text-muted);
+  font-size: var(--rw-text-sm);
+}
+
+.rw-lp-steps p + p {
+  margin-block-start: var(--rw-space-3);
+}
+
+.rw-lp-steps strong {
+  color: var(--rw-color-text);
+}
+
+/* Requisitos: lista breve con marca en mono. */
+.rw-lp-requirements {
+  display: grid;
+  gap: var(--rw-space-2);
+  max-inline-size: var(--rw-measure);
+  list-style: none;
+}
+
+.rw-lp-requirements li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: var(--rw-space-3);
+  color: var(--rw-color-text-muted);
+  font-size: var(--rw-text-base);
+}
+
+.rw-lp-requirements li::before {
+  content: "·";
+  color: var(--rw-color-accent);
+  font-family: var(--rw-font-mono);
+}
+
+.rw-lp-reassurance {
+  max-inline-size: var(--rw-measure);
+  color: var(--rw-color-text-subtle);
+  font-size: var(--rw-text-sm);
+}
+
+/* Preguntas: se reutiliza rw-faq; solo se numeran las filas. */
+.rw-lp-faq-list {
+  display: grid;
+  gap: var(--rw-space-3);
+}
+
+.rw-lp-faq-num {
+  align-self: flex-start;
+  padding-block-start: 0.35em;
+  color: var(--rw-color-text-subtle);
+  font-family: var(--rw-font-mono);
+  font-size: var(--rw-text-xs);
+}
+
+.rw-lp-faq-label {
+  flex: 1 1 auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rw-lp-crumbs a:hover {
+    border-block-end-color: var(--rw-color-action);
+  }
+}
+
+@media (min-width: 24rem) {
+  .rw-lp-spec {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--rw-space-4);
+  }
+
+  .rw-lp-spec > div + div {
+    border-block-start: 0;
+  }
+}
+
+@media (min-width: 48rem) {
+  .rw-lp-criteria-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rw-lp-criteria-grid > div + div {
+    padding-inline-start: var(--rw-space-8);
+    border-inline-start: var(--rw-border-thin) solid var(--rw-color-border-soft);
+  }
+
+  .rw-lp-scope {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  .rw-lp-scope > section + section {
+    padding-inline-start: var(--rw-space-8);
+    border-inline-start: var(--rw-border-thin) solid var(--rw-color-border-soft);
+  }
+
+  .rw-lp-spec {
+    max-inline-size: var(--rw-measure);
+    column-gap: 0;
+  }
+
+  .rw-lp-spec > div + div {
+    padding-inline-start: var(--rw-space-5);
+    border-inline-start: var(--rw-border-thin) solid var(--rw-color-border-soft);
+  }
+}
+
+@media (min-width: 64rem) {
+  .rw-lp-block {
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    gap: var(--rw-space-6) var(--rw-space-10);
+    padding-block: var(--rw-space-16);
+  }
+
+  .rw-lp-block__side {
+    display: grid;
+    gap: var(--rw-space-1);
+    align-content: start;
+  }
+
+  .rw-lp-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rw-lp-steps > li {
+    padding: var(--rw-space-5) var(--rw-space-6) var(--rw-space-6) 0;
+  }
+
+  .rw-lp-steps > li + li {
+    padding-inline-start: var(--rw-space-6);
+    border-block-start: 0;
+    border-inline-start: var(--rw-border-thin) solid var(--rw-color-border-soft);
+  }
+
+  .rw-lp-hero.rw-lp-block {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: var(--rw-space-16);
+    align-items: start;
+  }
+}
+
+/* Proceso en filas: las cuatro etapas se apilan en todos los anchos.
+   Va después del tramo de tres columnas para anularlo solo con el modificador. */
+@media (min-width: 48rem) {
+  .rw-lp-steps.rw-lp-steps--rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rw-lp-steps.rw-lp-steps--rows > li {
+    padding: var(--rw-space-5) 0;
+  }
+
+  .rw-lp-steps.rw-lp-steps--rows > li + li {
+    padding-inline-start: 0;
+    border-block-start: var(--rw-border-thin) solid var(--rw-color-border-soft);
+    border-inline-start: 0;
+  }
+}
+
+/* En escritorio, las cuatro etapas pasan a una grilla de dos por dos: mantiene el
+   lenguaje de columnas con divisores y evita el cuarto paso huérfano de una grilla de tres. */
+@media (min-width: 64rem) {
+  .rw-lp-steps.rw-lp-steps--rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rw-lp-steps.rw-lp-steps--rows > li {
+    padding: var(--rw-space-5) var(--rw-space-6) var(--rw-space-6) 0;
+    border-block-start: 0;
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+
+  .rw-lp-steps.rw-lp-steps--rows > li:nth-child(even) {
+    padding-inline-start: var(--rw-space-6);
+    border-block-start: 0;
+    border-inline-start: var(--rw-border-thin) solid var(--rw-color-border-soft);
+  }
+
+  .rw-lp-steps.rw-lp-steps--rows > li:nth-child(n + 3) {
+    padding-block-start: var(--rw-space-6);
+    border-block-start: var(--rw-border-thin) solid var(--rw-color-border-soft);
+  }
+}
+
+/* Contacto de las fichas: el CTA del hero es el único disparador y el formulario vive
+   en el bloque. Sin JavaScript el formulario queda a la vista; el módulo lo pliega. */
+.rw-lp-block.rw-lp-contact {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* El estado plegado lo declara el atributo: la grilla del bloque no lo pisa. */
+.rw-lp-contact[hidden] {
+  display: none;
+}
+
+/* La X del panel vive en su propia fila: queda a la derecha sin mover
+   la línea de entrada ni el formulario. */
+/* La cabecera fija no debe tapar la primera fila del panel al abrirlo ni el CTA
+   del hero cuando el cierre le devuelve el foco: comparten el mismo margen, así
+   que la altura de la cabecera no se escribe a mano en ningún lado. */
+.rw-lp-contact,
+[data-rw-open-contact] {
+  scroll-margin-block-start: calc(var(--rw-header-height) + var(--rw-space-4));
+}
+
+.rw-lp-contact__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--rw-space-4);
+}
+
+.rw-lp-contact__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  flex: 0 0 auto;
+  padding: 0;
+  border: var(--rw-border-thin) solid var(--rw-color-border-soft);
+  border-radius: var(--rw-radius-md);
+  background: transparent;
+  color: var(--rw-color-text-muted);
+  cursor: pointer;
+}
+
+.rw-lp-contact__close:focus-visible {
+  outline: 2px solid var(--rw-color-focus);
+  outline-offset: 2px;
+}
+
+/* Solo con puntero real: en pantallas táctiles el hover queda pegado. */
+@media (hover: hover) and (pointer: fine) {
+  .rw-lp-contact__close:hover {
+    color: var(--rw-color-text);
+  }
+}
+
+.rw-lp-contact__line {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  max-inline-size: var(--rw-measure);
+  color: var(--rw-color-text-muted);
+  font-size: var(--rw-text-sm);
+}
+
+/* El bloque ocupa el ancho de la página y el formulario conserva su medida de lectura. */
+.rw-lp-contact .rw-lp-block__body {
+  max-inline-size: var(--rw-measure);
+}
+
+.rw-lp-contact__content {
+  padding: var(--rw-space-6) var(--rw-space-5) var(--rw-space-8);
+}
+
+/* La grilla y los campos vienen del formulario del inicio: acá solo se retira
+   el relleno y el fondo que tenía dentro de la tarjeta de la portada. */
+.rw-lp-contact__content .rw-contact-form {
+  padding: 0;
+  background: transparent;
+}
