@@ -3723,6 +3723,7 @@ export function crearRecuperadorImagen({
   let listo = false;
   let fallido = false;
   let iniciado = false;
+  let anulado = false;
   let generacion = 0;
   const pendientes = [];
   const limpiarTimer = () => {
@@ -3736,7 +3737,7 @@ export function crearRecuperadorImagen({
     for (const resolver of lista) resolver(ok);
   };
   const marcarListo = () => {
-    if (listo) return;
+    if (anulado || listo) return;
     listo = true;
     fallido = false;
     limpiarTimer();
@@ -3754,7 +3755,7 @@ export function crearRecuperadorImagen({
     else fallar();
   };
   const intentarDecode = () => {
-    if (listo || fallido) return;
+    if (anulado || listo || fallido) return;
     if (!imagen || typeof imagen.decode !== 'function') {
       evaluar(true);
       return;
@@ -3767,15 +3768,15 @@ export function crearRecuperadorImagen({
       promesa = Promise.reject(error);
     }
     Promise.resolve(promesa).then(() => {
-      if (g !== generacion || listo || fallido) return;
+      if (anulado || g !== generacion || listo || fallido) return;
       evaluar(true);
     }, () => {
-      if (g !== generacion || listo || fallido) return;
+      if (anulado || g !== generacion || listo || fallido) return;
       evaluar(false);
     });
   };
   function fallar() {
-    if (listo) return false;
+    if (anulado || listo) return false;
     limpiarTimer();
     if (intentos >= maxReintentos) {
       if (!fallido) {
@@ -3804,16 +3805,17 @@ export function crearRecuperadorImagen({
     return true;
   }
   const onLoad = () => {
-    if (listo || fallido) return;
+    if (anulado || listo || fallido) return;
     limpiarTimer();
     intentarDecode();
   };
   const onError = () => {
-    if (listo || fallido) return;
+    if (anulado || listo || fallido) return;
     generacion += 1;
     fallar();
   };
   function iniciar() {
+    if (anulado) return;
     if (!iniciado) {
       iniciado = true;
       if (imagen && typeof imagen.addEventListener === 'function') {
@@ -3827,6 +3829,7 @@ export function crearRecuperadorImagen({
     }
   }
   function cuandoTermine() {
+    if (anulado) return Promise.resolve(false);
     if (listo) return Promise.resolve(true);
     if (fallido) return Promise.resolve(false);
     return new Promise((resolver) => pendientes.push(resolver));
@@ -3837,7 +3840,18 @@ export function crearRecuperadorImagen({
   function cancelarPendiente() {
     limpiarTimer();
   }
-  return { iniciar, estado, cuandoTermine, cancelarPendiente };
+  function anular() {
+    if (anulado) return;
+    anulado = true;
+    limpiarTimer();
+    generacion += 1;
+    if (imagen && typeof imagen.removeEventListener === 'function') {
+      imagen.removeEventListener('load', onLoad);
+      imagen.removeEventListener('error', onError);
+    }
+    resolverTodos(false);
+  }
+  return { iniciar, estado, cuandoTermine, cancelarPendiente, anular };
 }
 
 // Reparte la cobertura de un par casa/suelta: si uno no está disponible, el
@@ -3849,7 +3863,10 @@ export function opacidadesParCortes(disponibleA, disponibleB, oA, oB) {
   const cobertura = 1 - (1 - a) * (1 - b);
   if (disponibleA) return [cobertura, 0];
   if (disponibleB) return [0, cobertura];
-  return [0, 0];
+  // Ninguno disponible aún: conservar las opacidades pedidas. La CSS oculta
+  // las imágenes sin data-lista; al llegar la primera se muestra con la
+  // opacidad ya pedida y el siguiente render reparte la cobertura.
+  return [a, b];
 }
 
 // Retira la marca de espera de <head> y cancela su timeout de seguridad en el
@@ -3877,7 +3894,7 @@ function restaurarArteCompleto() {
   });
 }
 
-function iniciar() {
+export function iniciar() {
   const escenario = document.querySelector('.hero-capas');
   if (!escenario) {
     tomarControlInicial();
@@ -4957,7 +4974,10 @@ function iniciar() {
   }
 
   function avisarCambioImagen() {
-    if (app.modo === 'cargando' || app.modo === 'reducido') return;
+    // Cualquier cambio de imagen debe reflejarse también en los estados
+    // estáticos (reducido, pausa, fin, ?t/?capa congelado, fuera de pantalla
+    // y transición desde cargando). sincronizarReloj() no inicia bucle si el
+    // estado no debe correr.
     render();
     sincronizarReloj();
   }
@@ -4965,6 +4985,7 @@ function iniciar() {
   function marcarCuandoLista(img) {
     if (!img) return null;
     if (registrosImagen.has(img)) return registrosImagen.get(img);
+    if (!imagenesRegistradas.includes(img)) imagenesRegistradas.push(img);
     const descriptor = descriptorFuentesImagen(img);
     descriptoresImagen.set(img, descriptor);
     const rec = crearRecuperadorImagen({
@@ -4998,10 +5019,21 @@ function iniciar() {
   // Carga diferida de las imágenes de los gestos (después del primer pintado).
   let gestosCargados = false;
   let lineasSvgEl = null;
+  const imagenesRegistradas = [];
+  const imagenesSvgRegistradas = [];
 
-  function registrarImagenSvg(im) {
+  function registrarImagenSvg(im, forzar = false) {
     if (!im) return null;
-    if (registrosSvg.has(im)) return registrosSvg.get(im);
+    if (registrosSvg.has(im) && !forzar) return registrosSvg.get(im);
+    if (forzar) {
+      const old = registrosSvg.get(im);
+      if (old && typeof old.anular === 'function') old.anular();
+      im.removeAttribute('href');
+      delete im.dataset.lista;
+      delete im.dataset.error;
+    } else if (!imagenesSvgRegistradas.includes(im)) {
+      imagenesSvgRegistradas.push(im);
+    }
     const descriptor = {
       href: im.getAttribute('href'),
       dataHref: im.getAttribute('data-href'),
@@ -5051,6 +5083,22 @@ function iniciar() {
     cargarProbe();
     rec.iniciar();
     return rec;
+  }
+
+  function rearmarImagenesPorLayout() {
+    for (const img of imagenesRegistradas) {
+      if (!descriptoresImagen.has(img)) continue;
+      const old = registrosImagen.get(img);
+      if (old && typeof old.anular === 'function') old.anular();
+      delete img.dataset.lista;
+      delete img.dataset.error;
+      reintentarFuentesImagen(img);
+      registrosImagen.delete(img);
+      marcarCuandoLista(img);
+    }
+    for (const im of imagenesSvgRegistradas) {
+      if (registrosSvg.has(im)) registrarImagenSvg(im, true);
+    }
   }
 
   function recalcularGestosListos() {
@@ -5350,6 +5398,7 @@ function iniciar() {
       medirChipMovil();
       poses = leerPoses();
       medirTarjeta();
+      rearmarImagenesPorLayout();
       if (app.modo === 'capas' && app.seleccion && !app.seleccion.reposo) {
         const destino = app.seleccion.destino;
         app.seleccion = {
