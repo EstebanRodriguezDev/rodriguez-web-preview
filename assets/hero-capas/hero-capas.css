@@ -656,10 +656,22 @@ html[data-hero-capas="inicial"] .hero-capas-prototipo .hero-capas-control[hidden
     drop-shadow(0 20px 45px rgb(0 0 0 / 28%));
 }
 
-/* Reposo sin JS (data-moment="rest"): el original es el plano de Diseño visual
-   (placa + piezas); Estructura y Contenido quedan visibles debajo. */
-.hero-capas-prototipo .hero-capas[data-moment="rest"] .hero-capas-plano--estructura,
-.hero-capas-prototipo .hero-capas[data-moment="rest"] .hero-capas-plano--contenido { display: block; }
+/* Reposo sin JS / error de módulo / timeout / fallo de inicio: la composición
+   completa (tres planos + piezas en casa) sustituye a diseno-visual.webp.
+   Los !important también neutralizan estilos inline a medio escribir. */
+.hero-capas-prototipo .hero-capas[data-moment="rest"] .hero-capas-plano,
+.hero-capas-prototipo .hero-capas[data-moment="rest"] .hero-capas-piezas { display: block; }
+.hero-capas-prototipo .hero-capas[data-moment="rest"] .hero-capas-pieza { opacity: 1 !important; transform: none !important; }
+.hero-capas-prototipo .hero-capas[data-moment="rest"] .hero-capas-pieza__casa,
+.hero-capas-prototipo .hero-capas[data-moment="rest"] .hero-capas-foto--casa { opacity: 1 !important; }
+.hero-capas-prototipo .hero-capas[data-moment="rest"] .hero-capas-pieza__suelta,
+.hero-capas-prototipo .hero-capas[data-moment="rest"] .hero-capas-foto--suelta,
+.hero-capas-prototipo .hero-capas[data-moment="rest"] .hero-capas-foto--nueva,
+.hero-capas-prototipo .hero-capas[data-moment="rest"] .hero-capas-titulo-imagen--nueva,
+.hero-capas-prototipo .hero-capas[data-moment="rest"] .hero-capas-pieza__sombra,
+.hero-capas-prototipo .hero-capas[data-moment="rest"] .hero-capas-pieza__tenue { opacity: 0 !important; }
+.hero-capas-prototipo .hero-capas[data-moment="rest"] .hero-capas-plano { opacity: 1 !important; }
+.hero-capas-prototipo .hero-capas[data-moment="rest"] .hero-capas-plano img { opacity: 1 !important; }
 .hero-capas-prototipo .hero-capas-quad { display: block; z-index: 3; }
 .hero-capas-prototipo .hero-capas-chip {
   display: inline-flex;

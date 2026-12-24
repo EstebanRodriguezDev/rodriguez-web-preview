@@ -1707,15 +1707,16 @@ function asignarPieza(destino, origen) {
   for (const k of CAMPOS_PIEZA) destino[k] = origen[k];
 }
 
-// Reposo sin animación (arte original completo: reducido, carga previa; sin JS
-// no aplica porque el HTML ya trae data-moment="rest").
+// Reposo sin animación: la composición completa (planos + piezas en casa),
+// usada por movimiento reducido y la carga previa. Sin JS no aplica porque el
+// HTML ya trae data-moment="rest" con la misma composición.
 export function estadoReposo(poses, opciones = {}) {
   const est = armarBase(poses, opciones, false);
   est.fase = 'reposo';
   est.reposo = true;
   est.pila = false;
-  est.original = 1;
-  est.comp = 0;
+  est.original = 0;
+  est.comp = 1;
   return est;
 }
 
@@ -3637,28 +3638,66 @@ export function resultadoDecodeImagen({ completa = false, naturalWidth = 0, rech
   return 'error';
 }
 
+export const AVIF_DETECCION = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAAGGbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAACxpbG9jAAAAAEQAAAIAAQAAAAEAAAHCAAAAIQACAAAAAQAAAa4AAAAUAAAAQmlpbmYAAAAAAAIAAAAaaW5mZQIAAAAAAQAAYXYwMUNvbG9yAAAAABppbmZlAgAAAAACAABhdjAxQWxwaGEAAAAAGmlyZWYAAAAAAAAADmF1eGwAAgABAAEAAADDaXBycAAAAJ1pcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAAA5waXhpAAAAAAEIAAAADGF2MUOBABwAAAAAOGF1eEMAAAAAdXJuOm1wZWc6bXBlZ0I6Y2ljcDpzeXN0ZW1zOmF1eGlsaWFyeTphbHBoYQAAAAAeaXBtYQAAAAAAAAACAAEEAQKDBAACBAEFhgcAAAA9bWRhdBIACgQYAAYVMgoYACihAAIhHctgEgAKCBgABogIaDQgMhMZR4eGIYeeeeaCQACQQMkcYUK+';
+
+// Detección de AVIF para imágenes perezosas (las <picture> usan type=image/avif
+// y el navegador decide solo). Acepta una fábrica de imágenes para pruebas.
+export function probarSoporteAvif(crearImagen) {
+  return new Promise((resolver) => {
+    let resuelto = false;
+    const fin = (ok) => {
+      if (resuelto) return;
+      resuelto = true;
+      resolver(Boolean(ok));
+    };
+    try {
+      const img = typeof crearImagen === 'function' ? crearImagen() : new Image();
+      img.onload = () => fin(true);
+      img.onerror = () => fin(false);
+      img.src = AVIF_DETECCION;
+      if (img.complete) fin(Number(img.naturalWidth) > 0);
+    } catch {
+      fin(false);
+    }
+  });
+}
+
 // Plan de atributos para reintentar una imagen. En <picture> se conserva el
-// srcset de las fuentes (y su media) y el src de respaldo; en gestos perezosos
-// sin <picture> se elige data-src-m en móvil; en SVG se elige data-href-m.
-export function planReintentoImagen(descriptor = {}, esMovil = false) {
+// srcset de todas las fuentes (AVIF/WebP y su media) y el src de respaldo; en
+// gestos perezosos sin <picture> se elige data-src-m / data-src-avif según
+// layout y soporte; en SVG se elige data-href-m / data-href-m-avif.
+export function planReintentoImagen(descriptor = {}, esMovil = false, avif = false) {
   const d = descriptor || {};
   const sources = Array.isArray(d.sources)
     ? d.sources.map((s) => ({ srcset: s && s.srcset !== undefined ? s.srcset : null }))
     : [];
   if (d.href !== undefined || d.dataHref !== undefined) {
-    const href = esMovil && d.dataHrefM
-      ? d.dataHrefM
-      : (d.dataHref != null ? d.dataHref : (d.href != null ? d.href : null));
+    let href = null;
+    if (avif) {
+      if (esMovil && d.dataHrefMAvif) href = d.dataHrefMAvif;
+      else if (!esMovil && d.dataHrefAvif) href = d.dataHrefAvif;
+    }
+    if (href == null) {
+      href = esMovil && d.dataHrefM
+        ? d.dataHrefM
+        : (d.dataHref != null ? d.dataHref : (d.href != null ? d.href : null));
+    }
     return { tipo: 'svg', href, limpiar: ['href'] };
   }
   const hayPicture = sources.length > 0;
   let src = null;
-  if (d.dataSrc != null) {
-    src = (!hayPicture && esMovil && d.dataSrcM) ? d.dataSrcM : d.dataSrc;
-  } else if (esMovil && !hayPicture && d.dataSrcM) {
-    src = d.dataSrcM;
-  } else if (d.src != null) {
-    src = d.src;
+  if (!hayPicture && avif) {
+    if (esMovil && d.dataSrcMAvif) src = d.dataSrcMAvif;
+    else if (!esMovil && d.dataSrcAvif) src = d.dataSrcAvif;
+  }
+  if (src == null) {
+    if (d.dataSrc != null) {
+      src = (!hayPicture && esMovil && d.dataSrcM) ? d.dataSrcM : d.dataSrc;
+    } else if (esMovil && !hayPicture && d.dataSrcM) {
+      src = d.dataSrcM;
+    } else if (d.src != null) {
+      src = d.src;
+    }
   }
   return { tipo: 'img', src, srcset: d.srcset != null ? d.srcset : null, sources };
 }
@@ -3830,6 +3869,8 @@ function restaurarArteCompleto() {
     escenario.removeAttribute('data-pose');
     escenario.setAttribute('data-moment', 'rest');
     escenario.style.removeProperty('opacity');
+    // La composición de reposo no debe heredar estilos inline a medio escribir.
+    escenario.querySelectorAll('[style]').forEach((el) => el.removeAttribute('style'));
   }
   document.querySelectorAll('.hero-capas-capas, .hero-capas-control, .hero-capas-guias-escritorio').forEach((n) => {
     n.hidden = true;
@@ -4863,14 +4904,23 @@ function iniciar() {
       srcset: img.getAttribute('srcset'),
       dataSrc: img.getAttribute('data-src'),
       dataSrcM: img.getAttribute('data-src-m'),
+      dataSrcAvif: img.getAttribute('data-src-avif'),
+      dataSrcMAvif: img.getAttribute('data-src-m-avif'),
       sources: sources.map((el) => ({ el, srcset: el.getAttribute('srcset') })),
     };
+  }
+
+  let soporteAvifActual = false;
+  let soporteAvifPromesa = null;
+  function soporteAvif() {
+    if (!soporteAvifPromesa) soporteAvifPromesa = probarSoporteAvif();
+    return soporteAvifPromesa;
   }
 
   function reintentarFuentesImagen(img) {
     const descriptor = descriptoresImagen.get(img);
     if (!descriptor) return;
-    const plan = planReintentoImagen(descriptor, esMovil);
+    const plan = planReintentoImagen(descriptor, esMovil, soporteAvifActual);
     img.removeAttribute('src');
     img.removeAttribute('srcset');
     for (const s of descriptor.sources) {
@@ -4947,7 +4997,6 @@ function iniciar() {
 
   // Carga diferida de las imágenes de los gestos (después del primer pintado).
   let gestosCargados = false;
-  let timerCargaGestos = 0;
   let lineasSvgEl = null;
 
   function registrarImagenSvg(im) {
@@ -4957,11 +5006,13 @@ function iniciar() {
       href: im.getAttribute('href'),
       dataHref: im.getAttribute('data-href'),
       dataHrefM: im.getAttribute('data-href-m'),
+      dataHrefAvif: im.getAttribute('data-href-avif'),
+      dataHrefMAvif: im.getAttribute('data-href-m-avif'),
     };
     const probe = new Image();
     let urlCargada = null;
     const cargarProbe = () => {
-      const plan = planReintentoImagen(descriptor, esMovil);
+      const plan = planReintentoImagen(descriptor, esMovil, soporteAvifActual);
       urlCargada = plan.href;
       probe.removeAttribute('src');
       if (urlCargada !== null && urlCargada !== undefined) probe.src = urlCargada;
@@ -5019,7 +5070,11 @@ function iniciar() {
 
   function asignarFuentesGesto() {
     for (const el of escenario.querySelectorAll('.hero-capas-gesto img[data-src]')) {
-      const fuente = esMovil && el.dataset.srcM ? el.dataset.srcM : el.dataset.src;
+      let fuente = esMovil && el.dataset.srcM ? el.dataset.srcM : el.dataset.src;
+      if (soporteAvifActual) {
+        if (esMovil && el.dataset.srcMAvif) fuente = el.dataset.srcMAvif;
+        else if (!esMovil && el.dataset.srcAvif) fuente = el.dataset.srcAvif;
+      }
       if (!el.getAttribute('src')) el.src = fuente;
       marcarCuandoLista(el);
     }
@@ -5041,16 +5096,28 @@ function iniciar() {
   function cargarImagenesGesto() {
     if (gestosCargados) return;
     gestosCargados = true;
-    asignarFuentesGesto();
-    recalcularGestosListos();
+    soporteAvif().then((ok) => {
+      soporteAvifActual = Boolean(ok);
+      asignarFuentesGesto();
+      recalcularGestosListos();
+    });
   }
 
+  let gestosProgramados = false;
   function programarCargaGestos() {
-    if (gestosCargados || timerCargaGestos) return;
-    timerCargaGestos = window.setTimeout(() => {
-      timerCargaGestos = 0;
+    if (gestosCargados || gestosProgramados) return;
+    gestosProgramados = true;
+    // Primer grupo: todas las imágenes eager del escenario (las del pasillo
+    // automático). Recién cuando cada una queda lista o falla definitivamente
+    // arrancan las imágenes perezosas de los gestos.
+    const esperas = [];
+    for (const img of escenario.querySelectorAll('img[src]')) {
+      const rec = registrosImagen.get(img);
+      if (rec) esperas.push(rec.cuandoTermine());
+    }
+    Promise.all(esperas).then(() => {
       cargarImagenesGesto();
-    }, 600);
+    });
   }
 
   // Carga perezosa y priorizada del título nuevo: debe estar decodificado antes
@@ -5107,8 +5174,14 @@ function iniciar() {
     escenario.style.cursor = hoverCapa ? 'pointer' : '';
   }
 
+  function cargarGestosPorIntencion() {
+    if (mqlReduccion.matches) return;
+    cargarImagenesGesto();
+  }
+
   function elegirCapa(destino, manual = true) {
     if (!CAPAS.includes(destino)) return;
+    if (manual) cargarGestosPorIntencion();
     aplicarHover(null);
     if (app.modo === 'reducido') {
       app.capaReducida = destino;
@@ -5175,6 +5248,17 @@ function iniciar() {
   for (const capa of CAPAS) {
     const btn = botonesCapa[capa];
     if (btn) btn.addEventListener('click', () => elegirCapa(capa, true));
+  }
+
+  // Primer intento de puntero o foco sobre una capa: adelanta la carga de los
+  // gestos sin esperar a que termine el primer grupo.
+  if (capasWrap) {
+    capasWrap.addEventListener('pointerover', cargarGestosPorIntencion, { passive: true });
+    capasWrap.addEventListener('focusin', cargarGestosPorIntencion);
+  }
+  if (escenario) {
+    escenario.addEventListener('pointerover', cargarGestosPorIntencion, { passive: true });
+    escenario.addEventListener('pointerdown', cargarGestosPorIntencion, { passive: true });
   }
 
   if (botonControl) {
