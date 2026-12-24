@@ -76,7 +76,7 @@
 
 .rw-lp-block__body h2 {
   font-size: var(--rw-text-3xl);
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.02em;
 }
 
@@ -90,7 +90,6 @@
    conserva el tamaño de H3 que tenía antes de subir a H2. */
 .rw-lp-block__body .rw-lp-criteria__title {
   font-size: var(--rw-text-lg);
-  font-weight: 700;
   letter-spacing: -0.01em;
 }
 
@@ -115,10 +114,16 @@
 /* Precio y plazo comparten la primera línea cuando el ancho lo permite. */
 .rw-lp-spec {
   display: grid;
+  grid-template-rows: auto auto;
   border-block: var(--rw-border-thin) solid var(--rw-color-border-soft);
 }
 
+/* Las dos columnas comparten fila de titular y fila de etiqueta: aunque el plazo
+   sea más chico que el precio, las etiquetas de abajo quedan alineadas. */
 .rw-lp-spec > div {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
   padding-block: var(--rw-space-4);
 }
 
@@ -142,7 +147,7 @@
 }
 
 .rw-lp-spec .rw-lp-spec__term {
-  font-size: var(--rw-text-2xl);
+  font-size: var(--rw-text-lg);
 }
 
 .rw-lp-spec dd {
@@ -167,6 +172,17 @@
   color: var(--rw-color-accent);
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+/* La nota del presupuesto se lee como parte del cuerpo, sin la etiqueta «nota /». */
+.rw-lp-budget .rw-lp-note {
+  color: var(--rw-color-text);
+  font-family: var(--rw-font-body);
+  font-size: var(--rw-text-base);
+}
+
+.rw-lp-budget .rw-lp-note::before {
+  content: none;
 }
 
 .rw-lp-action {
@@ -311,13 +327,13 @@
   margin-block-end: var(--rw-space-4);
   color: var(--rw-color-accent);
   font-family: var(--rw-font-mono);
-  font-size: var(--rw-text-2xl);
+  font-size: var(--rw-text-xl);
   line-height: 1;
 }
 
 .rw-lp-steps h3 {
   margin-block-end: var(--rw-space-2);
-  font-size: var(--rw-text-base);
+  font-size: var(--rw-text-xl);
 }
 
 .rw-lp-steps p {

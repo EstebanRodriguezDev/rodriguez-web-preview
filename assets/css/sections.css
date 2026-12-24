@@ -404,13 +404,24 @@
   font-size: var(--rw-text-base);
 }
 
+/* La línea que dice si el servicio encaja destaca sobre el plazo y la lista. */
+.rw-service-card__body .rw-service-card__fit {
+  color: var(--rw-color-text);
+  font-weight: 600;
+}
+
 .rw-service-card .rw-text-link {
   margin-block-start: auto;
 }
 
 .rw-projects {
   display: grid;
-  gap: var(--rw-space-20);
+  gap: 0;
+}
+
+/* El encabezado ya aporta 48 px de margen; entre proyectos quedan los 80 px. */
+.rw-projects .rw-project + .rw-project {
+  margin-block-start: var(--rw-space-20);
 }
 
 .rw-project {
@@ -422,6 +433,11 @@
 .rw-project__copy {
   display: grid;
   gap: var(--rw-space-5);
+}
+
+.rw-project__copy h3 {
+  font-size: var(--rw-text-2xl);
+  margin-block-start: var(--rw-space-2);
 }
 
 .rw-project__visual {
@@ -1396,6 +1412,6 @@
 .rw-services__alternative > div { display: grid; gap: var(--rw-space-3); min-inline-size: 0; }
 .rw-services__alternative h3 { font-size: var(--rw-text-xl); }
 .rw-services__alternative p, .rw-pricing__note { color: var(--rw-color-text-muted); font-size: var(--rw-text-sm); line-height: 1.65; }
-.rw-pricing__note { margin-block: var(--rw-space-6); }
+.rw-pricing__note { margin-block: var(--rw-space-6); font-size: var(--rw-text-base); }
 @media (min-width: 62rem) { .rw-services__alternative { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .rw-services__alternative > .rw-text-link { max-inline-size: 15rem; } }
 
