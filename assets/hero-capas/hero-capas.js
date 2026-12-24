@@ -157,6 +157,7 @@ export const TITULO_RETORNO_MOVIL = { borrado: 368, escritura: 667, total: 1035,
 export function timingsTituloEdit(opciones = {}) { return opciones && opciones.movil ? TITULO_EDIT_MOVIL : TITULO_EDIT_DESKTOP; }
 export function timingsTituloRetorno(opciones = {}) { return opciones && opciones.movil ? TITULO_RETORNO_MOVIL : TITULO_RETORNO; }
 export function tituloDisponible(opciones = {}) { return !(opciones && opciones.tituloNuevoDisponible === false); }
+export function fotoDisponible(opciones = {}) { return !(opciones && opciones.fotoNuevaDisponible === false); }
 
 // Espera pura del título nuevo al llegar su beat: si no está decodificado se
 // espera dentro del descanso hasta 600 ms; si se decodifica antes sigue, y al
@@ -627,6 +628,85 @@ export function promocionMovil(modo, seleccionReposo, esMovil) {
   if (modo === 'capas' && !seleccionReposo) return 'seleccion';
   if (modo === 'retorno') return 'seleccion';
   return '';
+}
+
+// ---------- Control único (pausar / reanudar / repetir) y repetición ----------
+export const NOMBRES_CONTROL = {
+  pausar: 'Pausar animación',
+  reanudar: 'Reanudar animación',
+  repetir: 'Repetir animación',
+};
+
+export const DURACION_REINICIO = 320;
+
+// Estado accesible del único botón: sin texto visible, sin aria-pressed.
+export function estadoControl(opciones = {}) {
+  const modo = opciones && opciones.modo ? opciones.modo : 'auto';
+  const pausado = Boolean(opciones && opciones.pausado);
+  const terminado = Boolean(opciones && opciones.terminado);
+  if (modo === 'reducido' || modo === 'cargando') {
+    return { oculto: true, estado: null, icono: null, etiqueta: '' };
+  }
+  if (terminado || modo === 'fin') {
+    return { oculto: false, estado: 'repetir', icono: 'repetir', etiqueta: NOMBRES_CONTROL.repetir };
+  }
+  if ((modo === 'auto' || modo === 'reinicio') && !pausado) {
+    return { oculto: false, estado: 'pausar', icono: 'pausar', etiqueta: NOMBRES_CONTROL.pausar };
+  }
+  return { oculto: false, estado: 'reanudar', icono: 'reanudar', etiqueta: NOMBRES_CONTROL.reanudar };
+}
+
+// Velo de salida (1 → 0) y de restauración (desde → 1) de la repetición.
+export function opacidadReinicio(ms, duracion = DURACION_REINICIO, desde = 1) {
+  const total = Number.isFinite(duracion) && duracion > 0 ? duracion : DURACION_REINICIO;
+  const u = clamp01((Number(ms) || 0) / total);
+  const inicio = Number.isFinite(desde) ? clamp01(desde) : 1;
+  return inicio * (1 - suave(u));
+}
+
+export function opacidadRestauracion(desde, ms, duracion = DURACION_REINICIO) {
+  const total = Number.isFinite(duracion) && duracion > 0 ? duracion : DURACION_REINICIO;
+  const u = clamp01((Number(ms) || 0) / total);
+  const inicio = Number.isFinite(desde) ? clamp01(desde) : 1;
+  return inicio + (1 - inicio) * suave(u);
+}
+
+// Geometría del control en móvil. El objetivo 44 × 44 apoya su borde inferior
+// en el borde superior del marco (inset-block-end:100%) y su borde derecho en
+// la columna de texto (24 px de margen). La caja visible 36 × 36 va centrada
+// 4 px; el texto de la nota llega al borde inferior de la copia, separado por
+// los 48 px del gap de la grilla: 48 − 44 + 4 = 8 px mínimos.
+export const CONTROL_MOVIL = {
+  objetivo: 44,
+  visible: 36,
+  inset: 4,
+  gutter: 24,
+  gapGrilla: 48,
+  gapNotaMin: 8,
+};
+
+export function geometriaControlMovil(viewport) {
+  const ancho = Number.isFinite(Number(viewport)) ? Number(viewport) : 0;
+  const derecha = ancho - CONTROL_MOVIL.gutter;
+  const target = {
+    x: derecha - CONTROL_MOVIL.objetivo,
+    y: CONTROL_MOVIL.gapGrilla - CONTROL_MOVIL.objetivo,
+    w: CONTROL_MOVIL.objetivo,
+    h: CONTROL_MOVIL.objetivo,
+  };
+  const visible = {
+    x: target.x + CONTROL_MOVIL.inset,
+    y: target.y + CONTROL_MOVIL.inset,
+    w: CONTROL_MOVIL.visible,
+    h: CONTROL_MOVIL.visible,
+  };
+  return {
+    target,
+    visible,
+    derechaColumna: derecha,
+    gapNotaVisible: visible.y,
+    gapNotaObjetivo: target.y,
+  };
 }
 
 // ---------- Layout móvil (container marco < 560px, sin tocar escritorio) ----------
@@ -1550,7 +1630,7 @@ function actualizarNombresMovil(est, inicio, objetivo, tiempo, cambiaOrden, retr
 // `conNueva`: la foto vigente es la nueva (desde el primer contacto hasta el
 // contacto de vuelta); en el resto manda la original.
 function armarBase(poses, opciones, conNueva, conTituloNuevo = false) {
-  const nueva = Boolean(conNueva);
+  const nueva = Boolean(conNueva) && fotoDisponible(opciones);
   const tituloNuevoActual = Boolean(conTituloNuevo);
   const piezas = {};
   for (const p of PIEZAS) piezas[p] = piezaHomeFoto(poses, p, nueva);
@@ -1918,6 +1998,10 @@ function estadoCambioMovil(c, poses, opciones) {
   est.fotoNueva = enContacto;
   est.original = 0;
   est.comp = 1;
+  if (!fotoDisponible(opciones)) {
+    est.fotoNueva = false;
+    return est;
+  }
   const q = est.piezas.foto;
   const m2 = poses.fotoSuelta || { x: 22, y: -11, s: 0.85, r: 3 };
 
@@ -2006,6 +2090,10 @@ function estadoCambio(c, poses, opciones) {
   // cambio de foto se ve sobre la placa, nunca contra el arte original.
   est.original = 0;
   est.comp = 1;
+  if (!fotoDisponible(opciones)) {
+    est.fotoNueva = false;
+    return est;
+  }
 
   const q = est.piezas.foto;
   const m2 = poses.fotoSuelta || { x: 22, y: -11, s: 0.85, r: 3 };
@@ -2222,6 +2310,10 @@ function estadoRetornoFotoMovil(r, poses, opciones) {
   const tRet = estadoTituloRetornoEn(m, opciones);
   est.tituloNuevo = tRet.tituloNuevo;
   est.titulo = tRet.titulo;
+  if (!fotoDisponible(opciones)) {
+    est.fotoNueva = false;
+    return est;
+  }
   if (m <= 0) return est;
   if (m >= RETORNO_FOTO_MOVIL.finMovimiento) {
     const fin = estadoFinal(poses, opciones);
@@ -2307,6 +2399,10 @@ function estadoRetornoFoto(r, poses, opciones) {
   const tRet = estadoTituloRetornoEn(m, opciones);
   est.tituloNuevo = tRet.tituloNuevo;
   est.titulo = tRet.titulo;
+  if (!fotoDisponible(opciones)) {
+    est.fotoNueva = false;
+    return est;
+  }
   if (m <= 0) return est;
   if (m >= VUELTA_DURACION) {
     const fin = estadoFinal(poses, opciones);
@@ -3136,13 +3232,14 @@ export function estadoRetorno(ms, inicio, poses, opciones = {}) {
 // - original devuelta → reposo final (sin botón).
 export function reanudarEn(fotoNueva, tiempoBase, opciones = {}) {
   const tp = tiemposDe(opciones);
+  const nueva = Boolean(fotoNueva) && fotoDisponible(opciones);
   const tiempo = Number(tiempoBase) || 0;
   const cfg = timingsTituloEdit(opciones);
   const ret = timingsTituloRetorno(opciones);
   const tituloEditado = tituloDisponible(opciones)
     && tiempo >= tp.titulo + cfg.completo - 1e-6
     && tiempo < tp.vueltaFoto + ret.total - 1e-6;
-  if (!fotoNueva) {
+  if (!nueva) {
     if (tituloEditado) {
       // Editado pero la foto todavía no cambió → directo al cambio de foto.
       if (tiempo < tp.mensaje) return { beat: tp.cambio, fin: false };
@@ -3482,10 +3579,213 @@ function golpeaImagen(img, mascara, ev) {
 
 function decodificar(imagenes, tiempoMax) {
   const lista = imagenes.map((img) => (img && typeof img.decode === 'function' ? img.decode().catch(() => {}) : Promise.resolve()));
-  return Promise.race([
-    Promise.all(lista),
-    new Promise((resolver) => window.setTimeout(resolver, tiempoMax)),
-  ]);
+  return new Promise((resolver) => {
+    let resuelto = false;
+    let timer = 0;
+    const terminar = () => {
+      if (resuelto) return;
+      resuelto = true;
+      if (timer) {
+        window.clearTimeout(timer);
+        timer = 0;
+      }
+      resolver();
+    };
+    timer = window.setTimeout(terminar, tiempoMax);
+    Promise.all(lista).then(terminar, terminar);
+  });
+}
+
+// ---------- Recuperación acotada de imágenes (red débil) ----------
+export const REINTENTOS_IMAGEN = { max: 2, demoras: [600, 2000] };
+
+export function demoraReintentoImagen(intento) {
+  const i = Number(intento);
+  if (!Number.isInteger(i) || i < 1 || i > REINTENTOS_IMAGEN.max) return null;
+  return REINTENTOS_IMAGEN.demoras[i - 1];
+}
+
+// Un decode() rechazado con la imagen completa y naturalWidth > 0 no es error.
+export function resultadoDecodeImagen({ completa = false, naturalWidth = 0, rechazo = false } = {}) {
+  const ancho = Number(naturalWidth) || 0;
+  if (ancho > 0 && (!rechazo || Boolean(completa))) return 'lista';
+  return 'error';
+}
+
+// Plan de atributos para reintentar una imagen. En <picture> se conserva el
+// srcset de las fuentes (y su media) y el src de respaldo; en gestos perezosos
+// sin <picture> se elige data-src-m en móvil; en SVG se elige data-href-m.
+export function planReintentoImagen(descriptor = {}, esMovil = false) {
+  const d = descriptor || {};
+  const sources = Array.isArray(d.sources)
+    ? d.sources.map((s) => ({ srcset: s && s.srcset !== undefined ? s.srcset : null }))
+    : [];
+  if (d.href !== undefined || d.dataHref !== undefined) {
+    const href = esMovil && d.dataHrefM
+      ? d.dataHrefM
+      : (d.dataHref != null ? d.dataHref : (d.href != null ? d.href : null));
+    return { tipo: 'svg', href, limpiar: ['href'] };
+  }
+  const hayPicture = sources.length > 0;
+  let src = null;
+  if (d.dataSrc != null) {
+    src = (!hayPicture && esMovil && d.dataSrcM) ? d.dataSrcM : d.dataSrc;
+  } else if (esMovil && !hayPicture && d.dataSrcM) {
+    src = d.dataSrcM;
+  } else if (d.src != null) {
+    src = d.src;
+  }
+  return { tipo: 'img', src, srcset: d.srcset != null ? d.srcset : null, sources };
+}
+
+// Recuperador puro de una imagen: no toca DOM; el renderer inyecta reloj,
+// reintento y callbacks. Máximo 2 reintentos (600 y 2000 ms), sin timers
+// colgados tras éxito o fallo definitivo.
+export function crearRecuperadorImagen({
+  imagen,
+  programar,
+  cancelar,
+  reintentar,
+  alLista,
+  alError,
+  alFallo,
+  max = REINTENTOS_IMAGEN.max,
+} = {}) {
+  const prog = typeof programar === 'function' ? programar : (fn, ms) => setTimeout(fn, ms);
+  const canc = typeof cancelar === 'function' ? cancelar : (id) => clearTimeout(id);
+  const maxReintentos = Number.isFinite(max) && max >= 0 ? Math.floor(max) : REINTENTOS_IMAGEN.max;
+  let intentos = 0;
+  let timer = null;
+  let listo = false;
+  let fallido = false;
+  let iniciado = false;
+  let generacion = 0;
+  const pendientes = [];
+  const limpiarTimer = () => {
+    if (timer !== null) {
+      canc(timer);
+      timer = null;
+    }
+  };
+  const resolverTodos = (ok) => {
+    const lista = pendientes.splice(0);
+    for (const resolver of lista) resolver(ok);
+  };
+  const marcarListo = () => {
+    if (listo) return;
+    listo = true;
+    fallido = false;
+    limpiarTimer();
+    generacion += 1;
+    if (typeof alLista === 'function') alLista();
+    resolverTodos(true);
+  };
+  const evaluar = (ok) => {
+    const resultado = resultadoDecodeImagen({
+      completa: Boolean(imagen && imagen.complete),
+      naturalWidth: Number(imagen && imagen.naturalWidth) || 0,
+      rechazo: !ok,
+    });
+    if (resultado === 'lista') marcarListo();
+    else fallar();
+  };
+  const intentarDecode = () => {
+    if (listo || fallido) return;
+    if (!imagen || typeof imagen.decode !== 'function') {
+      evaluar(true);
+      return;
+    }
+    const g = ++generacion;
+    let promesa;
+    try {
+      promesa = imagen.decode();
+    } catch (error) {
+      promesa = Promise.reject(error);
+    }
+    Promise.resolve(promesa).then(() => {
+      if (g !== generacion || listo || fallido) return;
+      evaluar(true);
+    }, () => {
+      if (g !== generacion || listo || fallido) return;
+      evaluar(false);
+    });
+  };
+  function fallar() {
+    if (listo) return false;
+    limpiarTimer();
+    if (intentos >= maxReintentos) {
+      if (!fallido) {
+        fallido = true;
+        generacion += 1;
+        if (typeof alError === 'function') alError({ intento: intentos, definitivo: true });
+        if (typeof alFallo === 'function') alFallo();
+        resolverTodos(false);
+      }
+      return false;
+    }
+    intentos += 1;
+    if (typeof alError === 'function') alError({ intento: intentos, definitivo: false });
+    const demora = demoraReintentoImagen(intentos);
+    if (demora === null) {
+      fallido = true;
+      if (typeof alFallo === 'function') alFallo();
+      resolverTodos(false);
+      return false;
+    }
+    timer = prog(() => {
+      timer = null;
+      if (listo || fallido) return;
+      if (typeof reintentar === 'function') reintentar(intentos);
+    }, demora);
+    return true;
+  }
+  const onLoad = () => {
+    if (listo || fallido) return;
+    limpiarTimer();
+    intentarDecode();
+  };
+  const onError = () => {
+    if (listo || fallido) return;
+    generacion += 1;
+    fallar();
+  };
+  function iniciar() {
+    if (!iniciado) {
+      iniciado = true;
+      if (imagen && typeof imagen.addEventListener === 'function') {
+        imagen.addEventListener('load', onLoad);
+        imagen.addEventListener('error', onError);
+      }
+    }
+    if (!listo && !fallido && imagen && imagen.complete) {
+      if (Number(imagen.naturalWidth) > 0) intentarDecode();
+      else fallar();
+    }
+  }
+  function cuandoTermine() {
+    if (listo) return Promise.resolve(true);
+    if (fallido) return Promise.resolve(false);
+    return new Promise((resolver) => pendientes.push(resolver));
+  }
+  function estado() {
+    return { intentos, pendiente: timer !== null, listo, fallido };
+  }
+  function cancelarPendiente() {
+    limpiarTimer();
+  }
+  return { iniciar, estado, cuandoTermine, cancelarPendiente };
+}
+
+// Reparte la cobertura de un par casa/suelta: si uno no está disponible, el
+// corte disponible recibe la opacidad combinada (nunca queda un hueco).
+export function opacidadesParCortes(disponibleA, disponibleB, oA, oB) {
+  const a = clamp01(Number.isFinite(Number(oA)) ? Number(oA) : 0);
+  const b = clamp01(Number.isFinite(Number(oB)) ? Number(oB) : 0);
+  if (disponibleA && disponibleB) return [a, b];
+  const cobertura = 1 - (1 - a) * (1 - b);
+  if (disponibleA) return [cobertura, 0];
+  if (disponibleB) return [0, cobertura];
+  return [0, 0];
 }
 
 // Retira la marca de espera de <head> y cancela su timeout de seguridad en el
@@ -3504,8 +3804,9 @@ function restaurarArteCompleto() {
     escenario.removeAttribute('data-prototipo');
     escenario.removeAttribute('data-pose');
     escenario.setAttribute('data-moment', 'rest');
+    escenario.style.removeProperty('opacity');
   }
-  document.querySelectorAll('.hero-capas-capas, .hero-capas-controles, .hero-capas-guias-escritorio').forEach((n) => {
+  document.querySelectorAll('.hero-capas-capas, .hero-capas-control, .hero-capas-guias-escritorio').forEach((n) => {
     n.hidden = true;
   });
 }
@@ -3531,7 +3832,7 @@ function iniciar() {
   const zonaEl = escenario.parentElement;
   const capasWrap = document.querySelector('.hero-capas-capas');
   const guiasEscritorio = document.querySelector('.hero-capas-guias-escritorio');
-  const controles = document.querySelector('.hero-capas-controles');
+  const botonControl = document.querySelector('.hero-capas-control');
   const guiaMovilSvg = escenario.querySelector('.hero-capas-guia-movil');
   const guiasMoviles = {};
   if (guiaMovilSvg) {
@@ -3539,8 +3840,6 @@ function iniciar() {
       guiasMoviles[c] = guiaMovilSvg.querySelector('path[data-guia-capa="' + c + '"]');
     }
   }
-  const botonPausa = document.querySelector('.hero-capas-pausa');
-  const textoPausa = botonPausa ? botonPausa.querySelector('.hero-capas-pausa__texto') : null;
   const anuncio = document.querySelector('[data-anuncio]');
   const originalEl = escenario.querySelector('.hero-capas-original');
   const originalSombraEl = escenario.querySelector('.hero-capas-original__sombra');
@@ -3656,6 +3955,9 @@ function iniciar() {
   }
 
   let esMovil = false;
+  const registrosImagen = new WeakMap();
+  const registrosSvg = new WeakMap();
+  const descriptoresImagen = new WeakMap();
   let tarjetaDelta = { x: 0, y: 0 };
   let layoutEscritorio = { W: 540, left: -29, top: 0, marco: 600 };
   let tituloNuevoListo = false;
@@ -3670,6 +3972,7 @@ function iniciar() {
     movil: esMovil,
     tarjeta: tarjetaDelta,
     tituloNuevoDisponible: tituloNuevoListo && !tituloSaltado,
+    fotoNuevaDisponible: fotoNuevaDisponibleAhora(),
   });
 
   // ---------- Lectura de poses desde la CSS ----------
@@ -3775,18 +4078,12 @@ function iniciar() {
   escenario.setAttribute('data-prototipo', '');
   if (capasWrap) capasWrap.hidden = false;
   if (guiasEscritorio) guiasEscritorio.hidden = false;
-  if (controles) controles.hidden = false;
   esMovil = esCelular(marco ? marco.getBoundingClientRect().width : Infinity);
   medirLayoutMovil();
   medirLayoutEscritorio();
   medirChipMovil();
   let poses = leerPoses();
   medirTarjeta();
-
-  const todasLasImagenes = Array.from(escenario.querySelectorAll('img'));
-  for (const img of todasLasImagenes) {
-    if (img.getAttribute('src')) marcarCuandoLista(img);
-  }
 
   function visibleAhora() {
     const rect = escenario.getBoundingClientRect();
@@ -3810,6 +4107,8 @@ function iniciar() {
     gestosListos: { estructura: false, contenido: false, diseno: true },
     oculto: 'IntersectionObserver' in window ? !visibleAhora() : false,
     atrasoReloj: 0,
+    reinicio: null,
+    restauracion: null,
   };
 
   let ultimoEstado = null;
@@ -3820,9 +4119,11 @@ function iniciar() {
   const animando = new Map();
   let ahora = 0;
   let corriendo = false;
+  let silenciarAnimado = false;
 
   function marcarAnimado(el, tipo) {
     if (!corriendo || esMovil) return;
+    if (silenciarAnimado) return;
     animando.set(el, ahora + 280);
     const actual = el.style.willChange;
     let destino = actual;
@@ -3839,6 +4140,37 @@ function iniciar() {
   function limpiarWillChange() {
     for (const el of animando.keys()) el.style.willChange = '';
     animando.clear();
+  }
+
+  // Deja los nodos transitorios (textos de gesto, trazos, clip del título,
+  // caret y guía de etiqueta) como en el HTML inicial antes de repetir.
+  function limpiarResiduosVisuales() {
+    for (const k of CONTENIDO_GEOM.textosOrden) {
+      const el = gtextos[k];
+      if (!el) continue;
+      quitar(el, 'clipPath');
+      quitar(el, 'visibility');
+      quitar(el, 'opacity');
+    }
+    for (const camino of caminosEst) {
+      quitar(camino.el, 'strokeDashoffset');
+      quitar(camino.el, 'visibility');
+    }
+    for (const grupo of ['viejo', 'nuevo']) {
+      for (let li = 0; li < 2; li += 1) {
+        const poly = tituloClipPolys[grupo][li];
+        if (poly) quitar(poly, 'points');
+      }
+    }
+    const reiniciarLinea = (linea) => {
+      if (!linea) return;
+      for (const k of ['x1', 'y1', 'x2', 'y2']) {
+        quitar(linea, k);
+        if (typeof linea.setAttribute === 'function') linea.setAttribute(k, '0');
+      }
+    };
+    reiniciarLinea(caretaLinea);
+    reiniciarLinea(etiquetaGuiaLinea);
   }
 
   let promocionActual = '';
@@ -3958,9 +4290,12 @@ function iniciar() {
       fijar(pe.el, 'transform', `translate(${cqwCss(q.x)}, ${cqwCss(q.y)}) scale(${redondear(q.s, 4)}) rotate(${redondear(q.r, 4)}deg)`);
       fijar(pe.el, 'z', String(zGesto[k] !== undefined ? zGesto[k] : 1));
       fijar(pe.el, 'opacity', opacidadCss(q.o));
-      fijar(pe.casa, 'opacity', opacidadCss(q.casa));
+      const [opGCasa, opGSuelta] = pe.casa && pe.suelta
+        ? opacidadesParCortes(imagenListaPara(pe.casa), imagenListaPara(pe.suelta), q.casa, q.suelta)
+        : [q.casa, q.suelta];
+      fijar(pe.casa, 'opacity', opacidadCss(opGCasa));
       fijar(pe.casa, 'transform', cssTransformCorte('casa', q));
-      fijar(pe.suelta, 'opacity', opacidadCss(q.suelta));
+      fijar(pe.suelta, 'opacity', opacidadCss(opGSuelta));
       fijar(pe.suelta, 'transform', cssTransformCorte('suelta', q));
       fijar(pe.sombra, 'opacity', opacidadCss(q.sombra * SOMBRA_ALFA));
       fijar(pe.sombra, 'transform', `translate(0cqw, ${cqwCss(SOMBRA_DY)}) scale(${redondear(q.sombraEscala, 4)})`);
@@ -3999,20 +4334,26 @@ function iniciar() {
       // Los cortes de casa y suelto de la misma foto/pieza usan la misma
       // transformación (transformCorte): viajan juntos durante el cruce y no
       // queda ninguna copia quieta en la caja.
+      const [opCasa, opSuelta] = e.casa && e.suelta
+        ? opacidadesParCortes(imagenListaPara(e.casa), imagenListaPara(e.suelta), v.casa, v.suelta)
+        : [v.casa, v.suelta];
+      const [opNueva, opNuevaSuelta] = e.nueva && e.nuevaSuelta
+        ? opacidadesParCortes(imagenListaPara(e.nueva), imagenListaPara(e.nuevaSuelta), v.nueva, v.nuevaSuelta)
+        : [v.nueva, v.nuevaSuelta];
       if (e.casa) {
-        fijar(e.casa, 'opacity', opacidadCss(v.casa));
+        fijar(e.casa, 'opacity', opacidadCss(opCasa));
         fijar(e.casa, 'transform', cssTransformCorte('casa', v));
       }
       if (e.suelta) {
-        fijar(e.suelta, 'opacity', opacidadCss(v.suelta));
+        fijar(e.suelta, 'opacity', opacidadCss(opSuelta));
         fijar(e.suelta, 'transform', cssTransformCorte('suelta', v));
       }
       if (e.nueva) {
-        fijar(e.nueva, 'opacity', opacidadCss(v.nueva));
+        fijar(e.nueva, 'opacity', opacidadCss(opNueva));
         fijar(e.nueva, 'transform', cssTransformCorte('nueva', v));
       }
       if (e.nuevaSuelta) {
-        fijar(e.nuevaSuelta, 'opacity', opacidadCss(v.nuevaSuelta));
+        fijar(e.nuevaSuelta, 'opacity', opacidadCss(opNuevaSuelta));
         fijar(e.nuevaSuelta, 'transform', cssTransformCorte('nuevaSuelta', v));
       }
       // Sombras: siempre debajo de todos los cortes (DOM + z-index). La de la
@@ -4181,17 +4522,8 @@ function iniciar() {
   // ---------- Estado actual y reloj ----------
   function capaSeleccionada() {
     if (app.modo === 'reducido') return app.capaReducida;
-    if (app.modo === 'capas') return app.capaActual;
+    if (app.modo === 'capas' || app.modo === 'reinicio') return app.capaActual;
     return null;
-  }
-
-  function estadoBoton() {
-    if (app.modo === 'reducido') return { oculto: true };
-    if (app.modo === 'fin') return { oculto: true };
-    if (app.terminado) return { oculto: true }; // después del reposo final no hay «Reanudar»
-    if (app.modo === 'capas' || app.modo === 'retorno') return { texto: 'Reanudar', icono: 'reanudar' };
-    if (app.modo === 'auto' && app.pausado) return { texto: 'Reanudar', icono: 'reanudar' };
-    return { texto: 'Pausar', icono: 'pausar' };
   }
 
   function estadoActual() {
@@ -4201,6 +4533,8 @@ function iniciar() {
         return app.capaReducida ? estadoObjetivoCapa(poses, app.capaReducida, o) : estadoReposo(poses, o);
       case 'cargando':
         return estadoEn(0, poses, o);
+      case 'reinicio':
+        return app.reinicio && app.reinicio.estado ? app.reinicio.estado : estadoFinal(poses, o);
       case 'capas': {
         const s = app.seleccion;
         if (!s) return estadoReposo(poses, o);
@@ -4215,8 +4549,7 @@ function iniciar() {
     }
   }
 
-  const ui = { quieto: null, botonTexto: null, botonIcono: null, botonOculto: null };
-  let timerPausa = 0;
+  const ui = { quieto: null, controlEstado: null, controlEtiqueta: null, controlOculto: null };
 
   function actualizarUI() {
     const capaSel = capaSeleccionada();
@@ -4228,43 +4561,28 @@ function iniciar() {
       const guia = guiasCapa[capa];
       if (guia && guia.getAttribute('data-presionada') !== pressed) guia.setAttribute('data-presionada', pressed);
     }
-    if (controles) controles.hidden = app.modo === 'reducido';
-    if (botonPausa) {
-      const b = estadoBoton();
+    if (botonControl) {
+      const b = estadoControl({ modo: app.modo, pausado: app.pausado, terminado: app.terminado });
       const oculto = Boolean(b.oculto);
-      if (ui.botonOculto !== oculto) {
-        ui.botonOculto = oculto;
-        window.clearTimeout(timerPausa);
-        if (oculto) {
-          // Se desvanece y recién después se oculta; el espacio de la fila se
-          // conserva (min-block-size en CSS). Si tenía el foco, pasa a Diseño visual.
-          if (document.activeElement === botonPausa && botonesCapa.diseno) {
-            botonesCapa.diseno.focus({ preventScroll: true });
-          }
-          botonPausa.style.opacity = '0';
-          timerPausa = window.setTimeout(() => {
-            if (ui.botonOculto) botonPausa.hidden = true;
-          }, 170);
-        } else {
-          botonPausa.hidden = false;
-          botonPausa.style.opacity = '';
-        }
+      if (ui.controlOculto !== oculto) {
+        ui.controlOculto = oculto;
+        botonControl.hidden = oculto;
       }
       if (!oculto) {
-        if (ui.botonTexto !== b.texto && textoPausa) {
-          ui.botonTexto = b.texto;
-          textoPausa.textContent = b.texto;
+        if (ui.controlEstado !== b.estado) {
+          ui.controlEstado = b.estado;
+          botonControl.dataset.estado = b.estado;
         }
-        if (ui.botonIcono !== b.icono) {
-          ui.botonIcono = b.icono;
-          botonPausa.dataset.estado = b.icono;
+        if (ui.controlEtiqueta !== b.etiqueta) {
+          ui.controlEtiqueta = b.etiqueta;
+          botonControl.setAttribute('aria-label', b.etiqueta);
         }
       }
     }
   }
 
   function esQuieto(estado) {
-    if (app.modo === 'fin') return true;
+    if (app.modo === 'fin' || app.modo === 'reinicio') return true;
     if (app.modo === 'capas') {
       if (app.seleccion && app.seleccion.reposo) return true;
       if (estado && estado.quieto === true) return true;
@@ -4273,11 +4591,28 @@ function iniciar() {
     return false;
   }
 
+  function opacidadArte() {
+    if (app.modo === 'reinicio' && app.reinicio) {
+      return opacidadReinicio(app.reinicio.ms, app.reinicio.duracion, app.reinicio.opacidadInicial);
+    }
+    if (app.restauracion) {
+      return opacidadRestauracion(app.restauracion.desde, app.restauracion.ms, app.restauracion.duracion);
+    }
+    return 1;
+  }
+
+  function aplicarOpacidadArte() {
+    const v = opacidadArte();
+    if (v >= 1) escenario.style.removeProperty('opacity');
+    else escenario.style.setProperty('opacity', opacidadCss(v));
+  }
+
   function render() {
     const estado = estadoActual();
     ultimoEstado = estado;
     actualizarPromocionMovil();
     aplicarEstado(estado);
+    aplicarOpacidadArte();
     actualizarUI();
     const quieto = esQuieto(estado);
     if (ui.quieto !== quieto) {
@@ -4292,10 +4627,11 @@ function iniciar() {
   function debeCorrer() {
     if (app.congelado) return false;
     if (app.modo === 'reducido' || app.modo === 'fin' || app.modo === 'cargando') return false;
-    if (app.modo === 'auto' && app.pausado) return false;
+    if ((app.modo === 'auto' || app.modo === 'reinicio') && app.pausado) return false;
+    if (app.oculto || document.hidden) return false;
+    if (app.restauracion) return true;
     if (app.modo === 'capas' && app.seleccion && app.seleccion.reposo) return false;
     if (modoTiempoUrl && retencionUrlTitulo && !tituloNuevoListo && !tituloNuevoFallido) return false;
-    if (app.oculto || document.hidden) return false;
     return true;
   }
 
@@ -4326,6 +4662,71 @@ function iniciar() {
     else detenerReloj();
   }
 
+  // Reset completo para la repetición: vuelve a t = 0 desde la entrada y limpia
+  // selección, orden/z, mensaje, título, foto, chip, gestos, hover, promoción de
+  // will-change y banderas de retención de URL/título. No toca el foco.
+  function reiniciarPasada() {
+    limpiarWillChange();
+    cancelarLiberacionPromocion();
+    if (promocionActual) {
+      escenario.removeAttribute('data-promocion');
+      promocionActual = '';
+    }
+    aplicarHover(null);
+    modoTiempoUrl = false;
+    retencionUrlTitulo = false;
+    esperaTituloMs = 0;
+    tituloSaltado = false;
+    if (timerCargaTitulo) {
+      window.clearTimeout(timerCargaTitulo);
+      timerCargaTitulo = 0;
+    }
+    if (!tituloNuevoListo && !tituloNuevoCargando && !tituloNuevoFallido) programarCargaTitulo();
+    app.modo = 'auto';
+    app.tiempo = 0;
+    app.tiempoBase = 0;
+    app.pausado = false;
+    app.seleccion = null;
+    app.retorno = null;
+    app.terminado = false;
+    app.capaActual = null;
+    app.capaReducida = null;
+    app.congelado = false;
+    app.reinicio = null;
+    app.restauracion = null;
+    app.atrasoReloj = 0;
+    limpiarResiduosVisuales();
+    escenario.style.removeProperty('opacity');
+  }
+
+  // Repetir: congela el estado final como instantánea y lo desvanece 320 ms;
+  // el reset y el reordenamiento ocurren recién al terminar el velo.
+  function iniciarRepeticion() {
+    const estado = ultimoEstado || estadoActual();
+    const opacidad = opacidadArte();
+    const tp = tiemposDe(opciones());
+    detenerReloj();
+    cancelarLiberacionPromocion();
+    if (promocionActual) {
+      escenario.removeAttribute('data-promocion');
+      promocionActual = '';
+    }
+    limpiarWillChange();
+    aplicarHover(null);
+    app.modo = 'reinicio';
+    app.reinicio = { ms: 0, duracion: DURACION_REINICIO, estado, opacidadInicial: opacidad };
+    app.restauracion = null;
+    app.pausado = false;
+    app.seleccion = null;
+    app.retorno = null;
+    app.congelado = false;
+    app.terminado = false;
+    app.tiempoBase = tp.finCiclo;
+    app.tiempo = tp.finCiclo;
+    render();
+    sincronizarReloj();
+  }
+
   function tic(ts) {
     rafId = null;
     if (!debeCorrer()) {
@@ -4339,7 +4740,19 @@ function iniciar() {
     const avanceReloj = pasoRelojSuave(dtCrudo, app.atrasoReloj);
     app.atrasoReloj = avanceReloj.atraso;
     const dt = avanceReloj.paso;
-    if (app.modo === 'auto') {
+    if (app.restauracion) {
+      app.restauracion.ms = Math.min(app.restauracion.duracion, app.restauracion.ms + dt);
+      if (app.restauracion.ms >= app.restauracion.duracion) app.restauracion = null;
+    }
+    let silenciarRender = false;
+    if (app.modo === 'reinicio' && app.reinicio) {
+      app.reinicio.ms = Math.min(app.reinicio.duracion, app.reinicio.ms + dt);
+      if (app.reinicio.ms >= app.reinicio.duracion) {
+        reiniciarPasada();
+        ultimoTs = null;
+        silenciarRender = true;
+      }
+    } else if (app.modo === 'auto') {
       const tp = tiemposDe(opciones());
       const finCiclo = tp.finCiclo;
       let paso = dt;
@@ -4396,7 +4809,9 @@ function iniciar() {
         }
       }
     }
+    if (silenciarRender) silenciarAnimado = true;
     render();
+    if (silenciarRender) silenciarAnimado = false;
     if (debeCorrer()) rafId = window.requestAnimationFrame(tic);
     else {
       corriendo = false;
@@ -4416,35 +4831,173 @@ function iniciar() {
   }
 
   // Toda imagen del escenario queda oculta por CSS hasta que exista, cargue y
-  // se decodifique (data-lista); una imagen fallida queda oculta para siempre.
-  function marcarCuandoLista(img) {
-    if (!img || img.dataset.lista !== undefined || img.dataset.error !== undefined) return;
-    const marcar = () => {
-      if (!img.naturalWidth) {
-        img.dataset.error = '';
-        return;
-      }
-      if (typeof img.decode === 'function') {
-        img.decode().then(() => { img.dataset.lista = ''; }, () => { img.dataset.error = ''; });
-      } else {
-        img.dataset.lista = '';
-      }
+  // se decodifique (data-lista). Un error de red reintenta acotado (600 ms y
+  // 2000 ms) y un decode rechazado con imagen completa no es error. No quedan
+  // timers colgados después del éxito ni del fallo definitivo.
+  function descriptorFuentesImagen(img) {
+    const picture = img && typeof img.closest === 'function' ? img.closest('picture') : null;
+    const sources = picture
+      ? Array.from(picture.children || []).filter((n) => n.tagName && n.tagName.toLowerCase() === 'source')
+      : [];
+    return {
+      src: img.getAttribute('src'),
+      srcset: img.getAttribute('srcset'),
+      dataSrc: img.getAttribute('data-src'),
+      dataSrcM: img.getAttribute('data-src-m'),
+      sources: sources.map((el) => ({ el, srcset: el.getAttribute('srcset') })),
     };
-    img.addEventListener('error', () => {
-      delete img.dataset.lista;
-      img.dataset.error = '';
-    }, { once: true });
-    if (img.complete) {
-      if (img.naturalWidth > 0) marcar();
-      else img.dataset.error = '';
-    } else {
-      img.addEventListener('load', marcar, { once: true });
+  }
+
+  function reintentarFuentesImagen(img) {
+    const descriptor = descriptoresImagen.get(img);
+    if (!descriptor) return;
+    const plan = planReintentoImagen(descriptor, esMovil);
+    img.removeAttribute('src');
+    img.removeAttribute('srcset');
+    for (const s of descriptor.sources) {
+      if (s.el) s.el.removeAttribute('srcset');
     }
+    for (let i = 0; i < descriptor.sources.length; i += 1) {
+      const s = descriptor.sources[i];
+      const srcset = plan.sources && plan.sources[i] ? plan.sources[i].srcset : null;
+      if (s.el && srcset !== null && srcset !== undefined) s.el.setAttribute('srcset', srcset);
+    }
+    if (plan.srcset !== null && plan.srcset !== undefined) img.setAttribute('srcset', plan.srcset);
+    if (plan.src !== null && plan.src !== undefined) img.setAttribute('src', plan.src);
+  }
+
+  function imagenListaPara(el) {
+    if (!el) return false;
+    const rec = registrosImagen.get(el);
+    if (rec) return rec.estado().listo;
+    return Boolean(el.dataset && el.dataset.lista !== undefined && el.dataset.error === undefined);
+  }
+
+  function fotoNuevaDisponibleAhora() {
+    const a = imgs.foto ? imgs.foto.nueva : null;
+    const b = imgs.foto ? imgs.foto.nuevaSuelta : null;
+    const ra = a ? registrosImagen.get(a) : null;
+    const rb = b ? registrosImagen.get(b) : null;
+    if (!ra && !rb) return true;
+    const ea = ra ? ra.estado() : null;
+    const eb = rb ? rb.estado() : null;
+    if ((ea && ea.listo) || (eb && eb.listo)) return true;
+    const fa = ra ? Boolean(ea.fallido) : true;
+    const fb = rb ? Boolean(eb.fallido) : true;
+    return !(fa && fb);
+  }
+
+  function avisarCambioImagen() {
+    if (app.modo === 'cargando' || app.modo === 'reducido') return;
+    render();
+    sincronizarReloj();
+  }
+
+  function marcarCuandoLista(img) {
+    if (!img) return null;
+    if (registrosImagen.has(img)) return registrosImagen.get(img);
+    const descriptor = descriptorFuentesImagen(img);
+    descriptoresImagen.set(img, descriptor);
+    const rec = crearRecuperadorImagen({
+      imagen: img,
+      programar: (fn, ms) => window.setTimeout(fn, ms),
+      cancelar: (id) => window.clearTimeout(id),
+      reintentar: () => reintentarFuentesImagen(img),
+      alError: () => {
+        delete img.dataset.lista;
+        img.dataset.error = '';
+        recalcularGestosListos();
+        avisarCambioImagen();
+      },
+      alFallo: () => {
+        img.dataset.error = '';
+        recalcularGestosListos();
+        avisarCambioImagen();
+      },
+      alLista: () => {
+        img.dataset.lista = '';
+        delete img.dataset.error;
+        recalcularGestosListos();
+        avisarCambioImagen();
+      },
+    });
+    registrosImagen.set(img, rec);
+    rec.iniciar();
+    return rec;
   }
 
   // Carga diferida de las imágenes de los gestos (después del primer pintado).
   let gestosCargados = false;
   let timerCargaGestos = 0;
+  let lineasSvgEl = null;
+
+  function registrarImagenSvg(im) {
+    if (!im) return null;
+    if (registrosSvg.has(im)) return registrosSvg.get(im);
+    const descriptor = {
+      href: im.getAttribute('href'),
+      dataHref: im.getAttribute('data-href'),
+      dataHrefM: im.getAttribute('data-href-m'),
+    };
+    const probe = new Image();
+    let urlCargada = null;
+    const cargarProbe = () => {
+      const plan = planReintentoImagen(descriptor, esMovil);
+      urlCargada = plan.href;
+      probe.removeAttribute('src');
+      if (urlCargada !== null && urlCargada !== undefined) probe.src = urlCargada;
+    };
+    const rec = crearRecuperadorImagen({
+      imagen: probe,
+      programar: (fn, ms) => window.setTimeout(fn, ms),
+      cancelar: (id) => window.clearTimeout(id),
+      reintentar: () => {
+        im.removeAttribute('href');
+        delete im.dataset.lista;
+        cargarProbe();
+      },
+      alError: () => {
+        im.removeAttribute('href');
+        delete im.dataset.lista;
+        im.dataset.error = '';
+        recalcularGestosListos();
+        avisarCambioImagen();
+      },
+      alFallo: () => {
+        im.removeAttribute('href');
+        im.dataset.error = '';
+        recalcularGestosListos();
+        avisarCambioImagen();
+      },
+      alLista: () => {
+        if (urlCargada !== null && urlCargada !== undefined) im.setAttribute('href', urlCargada);
+        delete im.dataset.error;
+        im.dataset.lista = '';
+        recalcularGestosListos();
+        avisarCambioImagen();
+      },
+    });
+    registrosSvg.set(im, rec);
+    cargarProbe();
+    rec.iniciar();
+    return rec;
+  }
+
+  function recalcularGestosListos() {
+    if (!gestosCargados) return;
+    const listoSvg = (el) => {
+      const rec = el ? registrosSvg.get(el) : null;
+      return rec ? rec.estado().listo : false;
+    };
+    const okLineas = lineasSvgEl ? listoSvg(lineasSvgEl) : false;
+    const okEst = Boolean(placaEstEl && imagenListaPara(placaEstEl));
+    const okCont = Boolean(placaContEl && imagenListaPara(placaContEl))
+      && Object.values(gpiezas).every((p) => imagenListaPara(p.casa) || imagenListaPara(p.suelta))
+      && Object.values(gtextos).every((el) => imagenListaPara(el));
+    app.gestosListos.estructura = Boolean(okLineas && okEst);
+    app.gestosListos.contenido = Boolean(okCont);
+  }
+
   function asignarFuentesGesto() {
     for (const el of escenario.querySelectorAll('.hero-capas-gesto img[data-src]')) {
       const fuente = esMovil && el.dataset.srcM ? el.dataset.srcM : el.dataset.src;
@@ -4452,50 +5005,27 @@ function iniciar() {
       marcarCuandoLista(el);
     }
     for (const im of escenario.querySelectorAll('.hero-capas-gesto image[data-href]')) {
-      const fuente = esMovil && im.dataset.hrefM ? im.dataset.hrefM : im.dataset.href;
-      im.setAttribute('href', fuente);
+      if (!lineasSvgEl) lineasSvgEl = im;
+      registrarImagenSvg(im);
     }
   }
-  function precargarUrl(archivo) {
-    return new Promise((resolver) => {
-      const im = new Image();
-      im.onload = () => {
-        if (typeof im.decode === 'function') im.decode().then(() => resolver(true), () => resolver(true));
-        else resolver(true);
-      };
-      im.onerror = () => resolver(false);
-      im.src = URL_IMG(archivo);
-    });
-  }
+
   function decodificarLista(lista) {
     const items = lista.filter(Boolean);
     if (!items.length) return Promise.resolve(false);
-    return Promise.all(items.map((img) => new Promise((resolver) => {
-      const listo = () => {
-        if (typeof img.decode === 'function') img.decode().then(() => resolver(true), () => resolver(true));
-        else resolver(true);
-      };
-      if (img.complete && img.naturalWidth > 0) listo();
-      else {
-        img.addEventListener('load', listo, { once: true });
-        img.addEventListener('error', () => resolver(false), { once: true });
-      }
-    }))).then((oks) => oks.every(Boolean));
+    return Promise.all(items.map((img) => {
+      const rec = registrosImagen.get(img) || marcarCuandoLista(img);
+      return rec ? rec.cuandoTermine() : Promise.resolve(false);
+    })).then((oks) => oks.every(Boolean));
   }
-  async function cargarImagenesGesto() {
+
+  function cargarImagenesGesto() {
     if (gestosCargados) return;
     gestosCargados = true;
     asignarFuentesGesto();
-    const imgsEst = [placaEstEl].filter(Boolean);
-    const imgsCont = [placaContEl, ...Object.values(gpiezas).flatMap((p) => [p.sombra, p.casa, p.suelta]), ...Object.values(gtextos)].filter(Boolean);
-    const [okLineas, okEst, okCont] = await Promise.all([
-      precargarUrl('estructura-lineas.webp'),
-      decodificarLista(imgsEst),
-      decodificarLista(imgsCont),
-    ]);
-    app.gestosListos.estructura = okLineas && okEst;
-    app.gestosListos.contenido = okCont;
+    recalcularGestosListos();
   }
+
   function programarCargaGestos() {
     if (gestosCargados || timerCargaGestos) return;
     timerCargaGestos = window.setTimeout(() => {
@@ -4569,13 +5099,26 @@ function iniciar() {
       return;
     }
     if (app.modo === 'cargando') return;
-    const actual = estadoActual();
+    let actual;
+    if (app.modo === 'reinicio' && app.reinicio) {
+      // Elegir capa durante el velo de repetición: se cancela el reinicio, la
+      // instantánea vuelve suavemente a opacidad 1 y el gesto arranca de ella.
+      const opacidad = opacidadReinicio(app.reinicio.ms, app.reinicio.duracion, app.reinicio.opacidadInicial);
+      actual = app.reinicio.estado;
+      app.reinicio = null;
+      app.restauracion = { ms: 0, duracion: DURACION_REINICIO, desde: opacidad };
+      app.tiempoBase = tiemposDe(opciones()).finCiclo;
+      app.tiempo = app.tiempoBase;
+      app.terminado = true; // era el final: al elegir capa el control sigue en «Repetir»
+    } else {
+      actual = estadoActual();
+      if (app.modo !== 'capas' && app.modo !== 'retorno') {
+        app.tiempoBase = app.modo === 'fin' ? tiemposDe(opciones()).finCiclo : app.tiempo;
+      }
+    }
     const disponible = destino === 'diseno' ? true : app.gestosListos[destino] === true;
     const o = { ...opciones(), gestoDisponible: disponible };
     const duracion = duracionCapa(actual, poses, destino, o);
-    if (app.modo !== 'capas' && app.modo !== 'retorno') {
-      app.tiempoBase = app.modo === 'fin' ? tiemposDe(opciones()).finCiclo : app.tiempo;
-    }
     app.capaActual = destino;
     app.pausado = false;
     app.retorno = null;
@@ -4596,7 +5139,7 @@ function iniciar() {
   }
 
   function reanudarCiclo() {
-    if (app.terminado) return; // tras el reposo final no hay «Reanudar»
+    if (app.terminado) return; // el final se repite; no se reanuda
     const actual = estadoActual();
     const paso = reanudarEn(actual.fotoNueva === true, app.tiempoBase, opciones());
     app.modo = 'retorno';
@@ -4615,9 +5158,19 @@ function iniciar() {
     if (btn) btn.addEventListener('click', () => elegirCapa(capa, true));
   }
 
-  if (botonPausa) {
-    botonPausa.addEventListener('click', () => {
-      if (app.modo === 'reducido' || app.modo === 'fin') return;
+  if (botonControl) {
+    botonControl.addEventListener('click', () => {
+      if (app.modo === 'reducido') return;
+      if (app.terminado || app.modo === 'fin') {
+        iniciarRepeticion();
+        return;
+      }
+      if (app.modo === 'reinicio') {
+        app.pausado = !app.pausado;
+        render();
+        sincronizarReloj();
+        return;
+      }
       if (app.modo === 'capas' || app.modo === 'retorno') {
         reanudarCiclo();
         return;
@@ -4746,6 +5299,8 @@ function iniciar() {
       app.congelado = false;
       app.seleccion = null;
       app.retorno = null;
+      app.reinicio = null;
+      app.restauracion = null;
       render();
       tomarControlInicial();
       return;
@@ -4761,11 +5316,20 @@ function iniciar() {
       app.retorno = null;
       app.terminado = false;
       app.congelado = false;
+      app.reinicio = null;
+      app.restauracion = null;
       render();
       sincronizarReloj();
       programarCargaGestos();
       programarCargaTitulo();
     }
+  }
+
+  // Las imágenes eager se registran acá (con app, render y reloj ya definidos)
+  // para que cualquier recuperación pueda quedar visible en el próximo render.
+  const todasLasImagenes = Array.from(escenario.querySelectorAll('img'));
+  for (const img of todasLasImagenes) {
+    if (img.getAttribute('src')) marcarCuandoLista(img);
   }
 
   // ---------- Inicio y parámetros de URL ----------

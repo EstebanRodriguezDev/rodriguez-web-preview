@@ -42,18 +42,18 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800&amp;family=Host+Grotesk:wght@400;500;600&amp;display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/reset.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/layout.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/sections.css">
-  <link rel="stylesheet" href="assets/css/utilities.css">
-  <link rel="stylesheet" href="assets/css/motion.css">
-  <link rel="stylesheet" href="assets/hero-capas/hero-capas.css">
-  <script type="module" src="assets/hero-capas/hero-capas.js"
-    onerror="(() => { const raiz = document.documentElement; if (window.__heroCapasCancelarInicial) window.__heroCapasCancelarInicial(); else raiz.removeAttribute('data-hero-capas'); const restaurar = () => { const escenario = document.querySelector('.hero-capas'); if (escenario) { escenario.removeAttribute('data-prototipo'); escenario.removeAttribute('data-pose'); escenario.setAttribute('data-moment', 'rest'); } document.querySelectorAll('.hero-capas-capas, .hero-capas-controles, .hero-capas-guias-escritorio').forEach((nodo) => { nodo.hidden = true; }); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restaurar, { once: true }); else restaurar(); })()"></script>
-  <script type="module" src="assets/js/main.js"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css?v=c44678b9">
+  <link rel="stylesheet" href="assets/css/reset.css?v=c44678b9">
+  <link rel="stylesheet" href="assets/css/base.css?v=c44678b9">
+  <link rel="stylesheet" href="assets/css/layout.css?v=c44678b9">
+  <link rel="stylesheet" href="assets/css/components.css?v=c44678b9">
+  <link rel="stylesheet" href="assets/css/sections.css?v=c44678b9">
+  <link rel="stylesheet" href="assets/css/utilities.css?v=c44678b9">
+  <link rel="stylesheet" href="assets/css/motion.css?v=c44678b9">
+  <link rel="stylesheet" href="assets/hero-capas/hero-capas.css?v=c44678b9">
+  <script type="module" src="assets/hero-capas/hero-capas.js?v=c44678b9"
+    onerror="(() => { const raiz = document.documentElement; if (window.__heroCapasCancelarInicial) window.__heroCapasCancelarInicial(); else raiz.removeAttribute('data-hero-capas'); const restaurar = () => { const escenario = document.querySelector('.hero-capas'); if (escenario) { escenario.removeAttribute('data-prototipo'); escenario.removeAttribute('data-pose'); escenario.setAttribute('data-moment', 'rest'); } document.querySelectorAll('.hero-capas-capas, .hero-capas-control, .hero-capas-guias-escritorio').forEach((nodo) => { nodo.hidden = true; }); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restaurar, { once: true }); else restaurar(); })()"></script>
+  <script type="module" src="assets/js/main.js?v=c44678b9"></script>
 </head>
 
 <body class="rw-page hero-capas-prototipo">
@@ -100,6 +100,21 @@
         </div>
         <div class="rw-hero__visual">
           <div class="hero-capas-marco">
+            <button class="hero-capas-control" type="button" data-control data-estado="pausar" aria-label="Pausar animación" hidden>
+              <svg class="hero-capas-control__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <g data-icono="pausar">
+                  <path d="M9 5v14"></path>
+                  <path d="M15 5v14"></path>
+                </g>
+                <g data-icono="reanudar">
+                  <path d="M8 5.2 19 12 8 18.8Z"></path>
+                </g>
+                <g data-icono="repetir">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                </g>
+              </svg>
+            </button>
             <div class="hero-capas-zona">
               <div class="hero-capas" data-moment="rest">
                 <picture aria-hidden="true"><source media="(max-width: 607.98px)" srcset="assets/hero-capas/img/m/diseno-visual-plano-sombra.webp"><img class="hero-capas-original__sombra" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1600" height="1600" alt="" loading="eager" decoding="async"></picture>
@@ -249,18 +264,9 @@
                 </div>
               </div>
             </div>
-            <div class="hero-capas-controles" hidden>
-              <button class="hero-capas-pausa" type="button" data-control data-estado="pausar">
-                <svg class="hero-capas-pausa__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <g data-icono="pausar"><rect x="6.5" y="5" width="4" height="14" rx="1"></rect><rect x="13.5" y="5" width="4" height="14" rx="1"></rect></g>
-                  <g data-icono="reanudar"><path d="M8 5.2 19 12 8 18.8Z"></path></g>
-                </svg>
-                <span class="hero-capas-pausa__texto">Pausar</span>
-              </button>
-            </div>
           </div>
 
-          <p class="rw-visually-hidden" data-descripcion>Ilustración en capas de una página de ejemplo: primero aparece la estructura con su nombre, después el contenido y al final el diseño visual, que se arma con sus piezas, primero edita el título y después cambia la foto —el título y la foto los puede cambiar el dueño del sitio— y, al final, el título original y la foto original vuelven a su lugar. Al pulsar el botón «Ver destinos», las tarjetas Montaña y Lago se levantan una por una: Montaña vuelve a su lugar y Lago queda levantada mientras sale una consulta por un destino: «Hola, vi los destinos y me gustó el Lago. ¿Tienen lugar para dos?». Cada capa se puede elegir por su nombre o tocando la ilustración y hace su propio gesto: Estructura dibuja sus líneas; Contenido escribe primero sus textos y después baja sus fotos y tarjetas; Diseño visual levanta sus piezas. La animación se puede pausar mientras dura y está oculta para tecnologías de asistencia; los botones de capa y de pausa sí son accesibles.</p>
+          <p class="rw-visually-hidden" data-descripcion>Ilustración en capas de una página de ejemplo: primero aparece la estructura con su nombre, después el contenido y al final el diseño visual, que se arma con sus piezas, primero edita el título y después cambia la foto —el título y la foto los puede cambiar el dueño del sitio— y, al final, el título original y la foto original vuelven a su lugar. Al pulsar el botón «Ver destinos», las tarjetas Montaña y Lago se levantan una por una: Montaña vuelve a su lugar y Lago queda levantada mientras sale una consulta por un destino: «Hola, vi los destinos y me gustó el Lago. ¿Tienen lugar para dos?». Cada capa se puede elegir por su nombre o tocando la ilustración y hace su propio gesto: Estructura dibuja sus líneas; Contenido escribe primero sus textos y después baja sus fotos y tarjetas; Diseño visual levanta sus piezas. La animación se puede pausar y repetir, y está oculta para tecnologías de asistencia; los botones de capa y de control sí son accesibles.</p>
           <p class="rw-visually-hidden" role="status" aria-live="polite" data-anuncio></p>
         </div>
       </div>
