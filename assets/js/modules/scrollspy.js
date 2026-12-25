@@ -3,7 +3,8 @@ export function initScrollspy() {
   const navigation = document.querySelector('[data-rw-scrollspy]');
   if (!(navigation instanceof HTMLElement) || !('IntersectionObserver' in window)) return;
 
-  const links = [...navigation.querySelectorAll('a[href^="#"]')];
+  // El CTA del encabezado es una acción, no un enlace de sección: queda fuera del spy.
+  const links = [...navigation.querySelectorAll('a[href^="#"]:not(.rw-header-cta)')];
   // Convierte los destinos de los enlaces en secciones observables reales.
   const sections = links
     .map((link) => document.querySelector(link.getAttribute('href')))

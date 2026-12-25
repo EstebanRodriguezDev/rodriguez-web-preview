@@ -1,6 +1,5 @@
 // Coordina la inicialización de las mejoras interactivas del sitio.
 import { initContactForm } from './modules/form-validation.js';
-import { initWebFonts } from './modules/fonts.js';
 import { initNavigation } from './modules/navigation.js';
 import { initMotionPreferences } from './modules/motion-preferences.js';
 import { initProcessMotion } from './modules/process-motion.js';
@@ -16,8 +15,6 @@ import { initBackToTop } from './modules/back-to-top.js';
 initNavigation();
 // Valida los datos de contacto antes de intentar enviarlos.
 initContactForm();
-// Inserta las fuentes externas una vez que la página no las necesita para pintar.
-initWebFonts();
 
 // Comparte la preferencia de movimiento reducido entre las animaciones.
 const motionPreferences = initMotionPreferences();

@@ -13,6 +13,14 @@ export function initNavigation() {
     return;
   }
 
+  // El CTA del encabezado viaja fuera del panel para funcionar sin JavaScript.
+  // Al iniciar se mueve al <nav> para quedar último en la fila de escritorio y
+  // en el panel móvil, y así el clic en un enlace cierre el menú.
+  const cta = document.querySelector('.rw-header-cta');
+  if (cta instanceof HTMLAnchorElement && !navigation.contains(cta)) {
+    navigation.append(cta);
+  }
+
   const label = toggle.querySelector('.rw-visually-hidden');
   // Detecta en tiempo real cuándo CSS cambia a disposición de escritorio.
   const desktop = window.matchMedia(DESKTOP_QUERY);

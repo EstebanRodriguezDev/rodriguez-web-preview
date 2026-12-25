@@ -72,6 +72,13 @@
   [data-rw-nav-starting] .rw-site-header .rw-nav {
     display: none;
   }
+
+  /* El CTA se envía fuera del panel y navigation.js lo mueve adentro. Hasta
+     entonces es hijo directo del encabezado y no se pinta: sin JavaScript
+     queda oculto, igual que el menú móvil. Cuatro clases ganan a la regla base. */
+  .rw-site-header .rw-site-header__inner > .rw-header-cta.rw-button {
+    display: none;
+  }
 }
 
 .rw-nav__list {
@@ -90,6 +97,40 @@
   font-size: var(--rw-text-sm);
   font-weight: 500;
   text-decoration: none;
+}
+
+/* CTA del encabezado: botón primario compartido por la fila de escritorio y el
+   panel móvil. Bajo 64rem es el último ítem del panel, a todo el ancho; desde
+   64rem vuelve a su caja compacta a la derecha de los enlaces. */
+.rw-site-header .rw-header-cta.rw-button {
+  display: inline-flex;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rw-space-2);
+  margin-block-start: var(--rw-space-4);
+  padding: 0.5rem var(--rw-space-4);
+  border: var(--rw-border-thin) solid transparent;
+  border-radius: var(--rw-radius-md);
+  background: var(--rw-color-action);
+  color: var(--rw-color-on-action);
+  box-shadow: var(--rw-shadow-sm);
+  font-size: var(--rw-text-sm);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rw-skip-link:focus-visible,
+.rw-nav-toggle:focus-visible,
+.rw-site-header .rw-header-cta.rw-button:focus-visible,
+.rw-nav__link:focus-visible,
+.rw-logo:focus-visible {
+  outline: 2px solid var(--rw-color-focus);
+  outline-offset: 3px;
 }
 
 .rw-nav[data-enhanced="true"] {
@@ -139,6 +180,7 @@
   color: var(--rw-color-accent);
   font-size: var(--rw-text-sm);
   font-weight: 600;
+  text-wrap: balance;
 }
 
 .rw-hero__intro {
@@ -978,6 +1020,17 @@
   font-size: var(--rw-text-sm);
 }
 
+.rw-contact-form__privacy {
+  margin: 0;
+  color: var(--rw-color-text-subtle);
+  font-size: var(--rw-text-xs);
+}
+
+.rw-contact-form__privacy a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
 .rw-contact-form__intro {
   color: var(--rw-color-text);
   font-size: var(--rw-text-sm);
@@ -1159,6 +1212,13 @@
   .rw-nav__link:hover {
     background: var(--rw-color-surface-muted);
     color: var(--rw-color-action);
+  }
+
+  .rw-site-header .rw-header-cta.rw-button:hover {
+    background: var(--rw-color-action-hover);
+    color: var(--rw-color-on-action);
+    box-shadow: var(--rw-shadow-action);
+    transform: translateY(-1px);
   }
 
   .rw-site-footer__nav a:not(.rw-button):hover {
@@ -1345,6 +1405,17 @@
 
   .rw-nav__link {
     padding-inline: var(--rw-space-1);
+  }
+
+  .rw-site-header .rw-header-cta.rw-button {
+    inline-size: auto;
+    flex: 0 0 auto;
+    margin-block-start: 0;
+  }
+
+  /* Sin el módulo el CTA sigue siendo hermano del nav; se mantiene a la derecha. */
+  .rw-site-header__inner > .rw-header-cta {
+    order: 1;
   }
 
   .rw-hero {
