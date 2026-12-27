@@ -1,0 +1,470 @@
+/*
+ * Cabecera (Fase 7, T1): port del bloque de cabecera del estático con los
+ * tokens de theme.json.
+ *
+ * Origen medido: scratch/fase7-t1-reference/css/sections.css:1-117 (header,
+ * logo, toggle, nav y panel), components.css:1-17 (skip link),
+ * motion.css:91-129 y 406-429 (subrayado del enlace actual y panel),
+ * utilities.css:1-18 (visualmente oculto e icono) y base.css:73-75 y 93-95
+ * (:target y bloqueo de página). El §8 del preaudit es el baseline.
+ *
+ * Cascada: functions.php encola esta hoja en init, después de rw-style (el
+ * reset) y antes de que el render de los bloques encole sus estilos, así que
+ * el orden servido es reset -> cabecera -> bloques, el mismo del estático.
+ *
+ * DOM servido por core (medido en Local): el <nav> es `.wp-block-navigation`
+ * y el <ul> interno es `.wp-block-navigation__container`; el className del
+ * bloque y su layout generado se imprimen en los dos, y ese layout se encola
+ * después de esta hoja. Por eso las reglas de la navegación se escriben con
+ * selectores de mayor especificidad sobre el <nav> y sobre el contenedor, en
+ * lugar de confiar en la clase `.rw-nav` sola.
+ */
+
+/* Contrato de navegación: las secciones ancladas aterrizan debajo de la
+   cabecera fija (base.css:73 del estático; medido 95,8 px). */
+:target {
+  scroll-margin-block-start: calc(var(--wp--custom--rw--header--height, 4.5rem) + var(--wp--custom--rw--space--6, 1.5rem));
+}
+
+/* Bloqueo de página mientras el panel móvil está abierto (base.css:93). */
+.rw-page--nav-open {
+  overflow: hidden;
+}
+
+/* Utilidades usadas por el toggle (utilities.css:1-18 del estático). */
+.rw-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.rw-skip-link {
+  position: fixed;
+  inset-block-start: var(--wp--custom--rw--space--3, 0.75rem);
+  inset-inline-start: var(--wp--custom--rw--space--3, 0.75rem);
+  z-index: var(--wp--custom--rw--z--skip, 100);
+  padding: var(--wp--custom--rw--space--3, 0.75rem) var(--wp--custom--rw--space--4, 1rem);
+  border-radius: var(--wp--custom--rw--radius--md, 0.5rem);
+  background: var(--wp--preset--color--action);
+  color: var(--wp--preset--color--on-action);
+  font-weight: 700;
+  transform: translateY(calc(-100% - var(--wp--custom--rw--space--6, 1.5rem)));
+}
+
+.rw-skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Cabecera fija: 73 px = 4.5rem (72) + 1 px de borde, nunca transparente y
+   sin estado de scroll (preaudit §1 y §9.10). */
+.rw-site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--wp--custom--rw--z--header, 50);
+  min-block-size: var(--wp--custom--rw--header--height, 4.5rem);
+  border-block-end: var(--wp--custom--rw--border--thin, 1px) solid var(--wp--preset--color--border-soft);
+  background: var(--wp--custom--rw--color--semantic--header-backdrop, rgb(36 33 38 / 95%));
+  backdrop-filter: blur(12px);
+}
+
+/* Core separa los hijos de .wp-site-blocks con el blockGap global
+   (`:where(.wp-site-blocks) > * { margin-block-start: 1.5rem }`). El skip link
+   es el primer hijo, así que la cabecera recibía 24 px arriba y el main otros
+   24 px abajo: el medido arranca en 0 y el main en 73. El :where no suma
+   especificidad, así que estas dos reglas de clase ganan. */
+.wp-site-blocks > .rw-site-header,
+.wp-site-blocks > .rw-page-content {
+  margin-block-start: 0;
+}
+
+.rw-container {
+  inline-size: calc(100% - var(--wp--custom--rw--space--6, 1.5rem) * 2);
+  max-inline-size: var(--wp--custom--rw--container, 75rem);
+  margin-inline: auto;
+}
+
+.rw-site-header .rw-site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  min-block-size: var(--wp--custom--rw--header--height, 4.5rem);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wp--custom--rw--space--4, 1rem);
+}
+
+/* El layout de flujo de core separa hijos con el blockGap global; la cabecera
+   medida no tiene separación vertical entre logo, toggle y panel. */
+.rw-site-header .rw-site-header__inner > * + * {
+  margin-block-start: 0;
+}
+
+/* Logotipo: core imprime .custom-logo-link/.custom-logo dentro de
+   .wp-block-site-logo, con .is-default-size img a 120 px. La caja medida es
+   72x144 (72x176 desde 992) y la imagen 144x21 (176x25,7); el contrato visual
+   se reproduce por CSS sin tocar el markup de core (decisión del dueño D2).
+   Los selectores de tres clases ganan a `.wp-block-site-logo.is-default-size
+   img` (dos clases y un elemento), que core imprime después. */
+.rw-site-header .wp-block-site-logo {
+  line-height: 0;
+}
+
+.rw-site-header .wp-block-site-logo .custom-logo-link {
+  /* El estático pone el enlace como hijo flex de la fila y el navegador lo
+     blockifica: el valor computado medido es `flex`. En WP el enlace está un
+     nivel más adentro (.wp-block-site-logo) y conservaría `inline-flex`; se
+     fuerza `flex` para reproducir el contrato computado sin mover la caja
+     (el wrapper es un flex item de ancho max-content). */
+  display: flex;
+  min-block-size: 4.5rem;
+  align-items: center;
+  border-radius: var(--wp--custom--rw--radius--sm, 0.25rem);
+  text-decoration: none;
+}
+
+.rw-site-header .wp-block-site-logo .custom-logo {
+  inline-size: clamp(9rem, 18vw, 11rem);
+  block-size: auto;
+  max-block-size: 2.5rem;
+  object-fit: contain;
+}
+
+/* Toggle móvil: 44x44, oculto en el HTML hasta que el módulo mejora la
+   página (preaudit §1, §9.11). */
+.rw-nav-toggle {
+  display: inline-flex;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: var(--wp--custom--rw--border--thin, 1px) solid var(--wp--preset--color--border-control);
+  border-radius: var(--wp--custom--rw--radius--md, 0.5rem);
+  background: var(--wp--preset--color--surface-muted);
+  color: var(--wp--preset--color--text);
+}
+
+.rw-nav-toggle[hidden] {
+  display: none;
+}
+
+.rw-nav-toggle .rw-icon {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.rw-nav-toggle__menu,
+.rw-nav-toggle__close {
+  inline-size: var(--wp--custom--rw--text--xl, 1.25rem);
+  block-size: var(--wp--custom--rw--text--xl, 1.25rem);
+}
+
+/* El cierre compite con `.rw-nav-toggle .rw-icon { display: block }` (dos
+   clases), así que su selector iguala esa especificidad y va después; con una
+   sola clase el icono de cierre también pintaba en reposo. */
+.rw-nav-toggle .rw-nav-toggle__close {
+  display: none;
+}
+
+.rw-nav-toggle[aria-expanded="true"] .rw-nav-toggle__menu {
+  display: none;
+}
+
+.rw-nav-toggle[aria-expanded="true"] .rw-nav-toggle__close {
+  display: block;
+}
+
+/* Navegación móvil: el <nav> es el panel medido, en flujo y a todo el ancho
+   debajo del logo cuando no hay JavaScript. `display: block` (y no flex) es el
+   valor medido del estático; el layout generado de core imprime `display:flex`
+   después de esta hoja con una sola clase, así que el selector lleva el header
+   y el propio bloque para ganar la cascada. */
+.rw-site-header nav.wp-block-navigation {
+  display: block;
+  flex-basis: 100%;
+  padding-block-end: var(--wp--custom--rw--space--4, 1rem);
+}
+
+.rw-site-header .wp-block-navigation__container,
+.rw-nav .wp-block-navigation__container,
+.rw-nav__list {
+  display: grid;
+  gap: var(--wp--custom--rw--space--1, 0.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Bajo 64rem el grid medido llena el ancho del panel. Core alinea sus pistas a
+   flex-end y el enlace conserva su caja max-content (primer enlace a la
+   derecha); se alinea al inicio y el enlace crece dentro de su pista. */
+@media (width < 64rem) {
+  /* No se muestra el panel hasta adoptar su estado cerrado, sin animar ese paso. */
+  [data-rw-nav-starting] .rw-site-header nav.wp-block-navigation,
+  [data-rw-nav-starting] .rw-site-header .rw-nav {
+    display: none;
+  }
+
+  /* The CTA ships outside the <nav> and navigation.js moves it into the panel.
+     Until then it is a direct child of the header row and must not paint (the
+     closed header shows only logo and toggle). Once moved it no longer matches.
+     Four classes beat the base CTA rule's display. Without JS it stays hidden,
+     like the mobile menu itself. */
+  .rw-site-header .rw-site-header__inner > .rw-header-cta.rw-button {
+    display: none;
+  }
+
+  .rw-site-header nav.wp-block-navigation .wp-block-navigation__container {
+    justify-content: normal;
+  }
+
+  .rw-site-header nav.wp-block-navigation .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+    flex-grow: 1;
+  }
+}
+
+/* Enlaces: 14/500, 44 px de alto y 12 px de padding lateral en el panel.
+   `wp-block-navigation .wp-block-navigation-item__content
+   .wp-block-navigation-item__content` (tres clases) empata con la regla de
+   color de core y el elemento `nav` desempata; core imprime después. */
+.rw-site-header nav.wp-block-navigation .wp-block-navigation-item__content.wp-block-navigation-item__content,
+.rw-nav__link {
+  display: flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  padding-inline: var(--wp--custom--rw--space--3, 0.75rem);
+  border-radius: var(--wp--custom--rw--radius--sm, 0.25rem);
+  color: var(--wp--preset--color--text-muted);
+  font-size: var(--wp--custom--rw--text--sm, 0.875rem);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.rw-site-header nav.wp-block-navigation[data-enhanced="true"],
+.rw-nav[data-enhanced="true"] {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  /* El panel móvil se limita al alto visible restante para que los 5 enlaces
+     se alcancen desplazándose dentro del panel. */
+  max-block-size: calc(100vh - var(--wp--custom--rw--header--height, 4.5rem) - var(--wp--custom--rw--space--2, 0.5rem));
+  max-block-size: calc(100dvh - var(--wp--custom--rw--header--height, 4.5rem) - var(--wp--custom--rw--space--2, 0.5rem));
+  visibility: hidden;
+  padding: var(--wp--custom--rw--space--3, 0.75rem) 1.5rem var(--wp--custom--rw--space--6, 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-block-end: var(--wp--custom--rw--border--thin, 1px) solid var(--wp--preset--color--border-soft);
+  background: var(--wp--preset--color--surface);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-0.75rem) scale(0.97);
+  transform-origin: top right;
+}
+
+.rw-site-header nav.wp-block-navigation[data-enhanced="true"][data-open="true"],
+.rw-nav[data-enhanced="true"][data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* Estados de enlace medidos: reposo cream-500, actual cream-100 con subrayado
+   terracota de 2 px que crece con scaleX, hover solo con puntero fino
+   (preaudit §1 «Estados de enlace»). */
+.rw-site-header nav.wp-block-navigation .wp-block-navigation-item__content.wp-block-navigation-item__content,
+.rw-nav__link {
+  position: relative;
+  transition:
+    background-color var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--standard, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--standard, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+.rw-site-header nav.wp-block-navigation .wp-block-navigation-item__content.wp-block-navigation-item__content::after,
+.rw-nav__link::after {
+  position: absolute;
+  inset-block-end: 0.25rem;
+  inset-inline: var(--wp--custom--rw--space--1, 0.25rem);
+  block-size: 2px;
+  border-radius: var(--wp--custom--rw--radius--pill, 999px);
+  background: var(--wp--preset--color--accent);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--wp--custom--rw--motion--duration--base, 220ms) var(--wp--custom--rw--motion--ease--out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.rw-site-header nav.wp-block-navigation .wp-block-navigation-item__content.wp-block-navigation-item__content[aria-current="location"],
+.rw-nav__link[aria-current="location"] {
+  color: var(--wp--preset--color--text);
+}
+
+.rw-site-header nav.wp-block-navigation .wp-block-navigation-item__content.wp-block-navigation-item__content[aria-current="location"]::after,
+.rw-nav__link[aria-current="location"]::after {
+  transform: scaleX(1);
+}
+
+/* Header contact CTA: secondary button (S4 of the home hero task) that serves
+   both the desktop row and the mobile panel. It mirrors the hero secondary
+   variant tokens: surface box, control border and text label at rest;
+   surface-muted and text-subtle on hover. Below 64rem it is the last,
+   full-width panel item; from 64rem it collapses to its compact box at the
+   right of the nav links. */
+.rw-site-header .rw-header-cta.rw-button {
+  display: inline-flex;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wp--custom--rw--space--2, 0.5rem);
+  margin-block-start: var(--wp--custom--rw--space--4, 1rem);
+  padding: 0.5rem var(--wp--custom--rw--space--4, 1rem);
+  border: var(--wp--custom--rw--border--thin, 1px) solid transparent;
+  border-color: var(--wp--preset--color--border-control);
+  border-radius: var(--wp--custom--rw--radius--md, 0.5rem);
+  background: var(--wp--preset--color--surface);
+  color: var(--wp--preset--color--text);
+  font-size: var(--wp--custom--rw--text--sm, 0.875rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--standard, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--standard, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--standard, cubic-bezier(0.4, 0, 0.2, 1)),
+    box-shadow var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--standard, cubic-bezier(0.4, 0, 0.2, 1)),
+    transform var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.rw-site-header .rw-header-cta.rw-button:active:not(:disabled, [aria-disabled="true"]) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.rw-skip-link:focus-visible,
+.rw-nav-toggle:focus-visible,
+.rw-site-header .rw-header-cta.rw-button:focus-visible,
+.rw-site-header nav.wp-block-navigation .wp-block-navigation-item__content.wp-block-navigation-item__content:focus-visible,
+.rw-nav__link:focus-visible,
+.rw-site-header .wp-block-site-logo .custom-logo-link:focus-visible {
+  outline: 2px solid var(--wp--preset--color--focus);
+  outline-offset: 3px;
+}
+
+/* El panel se anima; con movimiento reducido aparece sin transformación. */
+.rw-site-header nav.wp-block-navigation[data-enhanced="true"],
+.rw-nav[data-enhanced="true"] {
+  transition:
+    opacity var(--wp--custom--rw--motion--duration--base, 220ms) var(--wp--custom--rw--motion--ease--out, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--wp--custom--rw--motion--duration--base, 220ms) var(--wp--custom--rw--motion--ease--out, cubic-bezier(0.22, 1, 0.36, 1)),
+    visibility 0s linear var(--wp--custom--rw--motion--duration--base, 220ms);
+}
+
+.rw-site-header nav.wp-block-navigation[data-enhanced="true"][data-open="true"],
+.rw-nav[data-enhanced="true"][data-open="true"] {
+  transition-delay: 0s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rw-site-header nav.wp-block-navigation .wp-block-navigation-item__content.wp-block-navigation-item__content:hover,
+  .rw-nav__link:hover {
+    background: var(--wp--preset--color--surface-muted);
+    color: var(--wp--preset--color--action);
+  }
+
+  .rw-site-header .rw-header-cta.rw-button:hover {
+    background: var(--wp--preset--color--surface-muted);
+    border-color: var(--wp--preset--color--text-subtle);
+  }
+}
+
+/* Breakpoint único medido: 64rem = 1024 px. La navegación vuelve al flujo,
+   en línea y con 5 enlaces; el toggle desaparece. El nav queda con flex:1
+   dentro del contenedor medido, así que su caja es 768 (1024) y 992 (1280)
+   con el logo de 176. */
+@media (min-width: 64rem) {
+  .rw-site-header .rw-site-header__inner {
+    flex-wrap: nowrap;
+    gap: var(--wp--custom--rw--space--8, 2rem);
+  }
+
+  .rw-nav-toggle {
+    display: none;
+  }
+
+  .rw-site-header nav.wp-block-navigation,
+  .rw-site-header nav.wp-block-navigation[data-enhanced="true"],
+  .rw-nav,
+  .rw-nav[data-enhanced="true"] {
+    position: static;
+    visibility: visible;
+    display: flex;
+    flex: 1;
+    flex-basis: auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--wp--custom--rw--space--8, 2rem);
+    padding: 0;
+    max-block-size: none;
+    overflow-y: visible;
+    overscroll-behavior: auto;
+    border: 0;
+    background: transparent;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    transition: none;
+  }
+
+  .rw-site-header .wp-block-navigation__container,
+  .rw-nav .wp-block-navigation__container,
+  .rw-nav__list {
+    display: flex;
+    align-items: center;
+    gap: var(--wp--custom--rw--space--4, 1rem);
+  }
+
+  .rw-site-header nav.wp-block-navigation .wp-block-navigation-item__content.wp-block-navigation-item__content,
+  .rw-nav__link {
+    padding-inline: var(--wp--custom--rw--space--1, 0.25rem);
+  }
+
+  .rw-site-header .rw-header-cta.rw-button {
+    inline-size: auto;
+    flex: 0 0 auto;
+    margin-block-start: 0;
+  }
+
+  /* Without the module the CTA stays a sibling of the nav; keep it on the right. */
+  .rw-site-header__inner > .rw-header-cta {
+    order: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-site-header nav.wp-block-navigation[data-enhanced="true"],
+  .rw-nav[data-enhanced="true"],
+  .rw-site-header nav.wp-block-navigation .wp-block-navigation-item__content.wp-block-navigation-item__content,
+  .rw-site-header nav.wp-block-navigation .wp-block-navigation-item__content.wp-block-navigation-item__content::after,
+  .rw-nav__link,
+  .rw-nav__link::after,
+  .rw-site-header .rw-header-cta.rw-button {
+    transition: none;
+  }
+
+  .rw-site-header nav.wp-block-navigation[data-enhanced="true"],
+  .rw-nav[data-enhanced="true"] {
+    transform: none;
+  }
+
+  .rw-site-header .rw-header-cta.rw-button:active {
+    transform: none;
+  }
+}

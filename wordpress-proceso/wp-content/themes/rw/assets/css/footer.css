@@ -1,0 +1,454 @@
+/*
+ * Pie de página (Fase 7, T2): port del bloque de pie del estático con los
+ * tokens de theme.json.
+ *
+ * Origen medido: scratch/fase7-t1-reference/css/sections.css:1201-1370 y
+ * 1562-1602 (pie, marca, navegación, cierre, legal y los dos breakpoints),
+ * components.css:18-52 y 374-378 (botón primario) y base.css:20-35 (h2 800 y
+ * tracking del heading). El §2, §8 y §9.8-9.9 del preaudit son el baseline.
+ *
+ * Cascada: functions.php encola esta hoja en init:20 con dependencia de
+ * rw-header, así que el orden servido es reset -> cabecera -> pie -> bloques.
+ * El .rw-container y el .rw-visually-hidden llegan de header.css (puerto de
+ * layout.css y utilities.css) y no se vuelven a declarar acá.
+ *
+ * G12/G18: core imprime un solo botón para «Servicios». El módulo del pie
+ * sincroniza hover y activación con aria-expanded; esta hoja usa ese mismo
+ * atributo para la lista y la flecha (90 cerrada / 270 abierta).
+ * No hay enlace padre ni selectores de visibilidad por :hover.
+ *
+ * G13/G3: el CTA y el enlace legal llevan href centinela en la parte
+ * (#rw-contact-cta y #rw-privacy) porque una parte no ejecuta PHP; los resuelve
+ * el filtro front-only rw_theme_footer_links() de functions.php.
+ */
+
+/* El gap raíz de core separa los hijos de .wp-site-blocks con el blockGap
+   global; el pie medido arranca pegado al main (header.css anula el del header
+   y el main por separado). */
+.wp-site-blocks > .rw-site-footer {
+  margin-block-start: 0;
+}
+
+/* Banda del pie: 64/24 de padding, borde superior de 1px y fondo profundo. */
+.rw-site-footer {
+  padding-block: var(--wp--custom--rw--space--16, 4rem) var(--wp--custom--rw--space--6, 1.5rem);
+  border-block-start: var(--wp--custom--rw--border--thin, 1px) solid var(--wp--preset--color--border-soft);
+  background: var(--wp--preset--color--surface-deep);
+  color: var(--wp--preset--color--text-muted);
+  font-size: var(--wp--custom--rw--text--sm, 0.875rem);
+}
+
+/* El reset del estático no llega al tema: márgenes y rellenos de lista se
+   anulan dentro del pie para que las cajas medidas no dependan del navegador, y
+   border-box reproduce el reset global del estático en el subárbol del pie. */
+.rw-site-footer,
+.rw-site-footer *,
+.rw-site-footer *::before,
+.rw-site-footer *::after {
+  box-sizing: border-box;
+}
+
+.rw-site-footer p,
+.rw-site-footer h2 {
+  margin-block: 0;
+}
+
+.rw-site-footer img {
+  display: block;
+  max-inline-size: 100%;
+}
+
+/* Las tres zonas del grid y la línea legal. */
+.rw-site-footer__inner {
+  display: grid;
+  gap: var(--wp--custom--rw--space--12, 3rem);
+}
+
+.rw-site-footer__grid {
+  display: grid;
+  gap: var(--wp--custom--rw--space--12, 3rem);
+}
+
+/* Marca: 24px de inset y borde izquierdo de 2px terracota (medidos). */
+.rw-site-footer__brand {
+  display: grid;
+  justify-items: start;
+  gap: var(--wp--custom--rw--space--4, 1rem);
+  padding-inline-start: var(--wp--custom--rw--space--6, 1.5rem);
+  border-inline-start: 2px solid var(--wp--preset--color--accent);
+}
+
+.rw-site-footer .rw-site-footer__positioning {
+  max-inline-size: 31rem;
+  color: var(--wp--preset--color--text);
+  font-family: var(--wp--custom--rw--font--title);
+  font-size: var(--wp--custom--rw--text--xl, 1.25rem);
+  font-weight: 700;
+  line-height: var(--wp--custom--rw--leading--heading, 1.2);
+}
+
+.rw-site-footer .rw-site-footer__location {
+  max-inline-size: 31rem;
+  color: var(--wp--preset--color--text-subtle);
+}
+
+/* Nav y cierre comparten caja: separador superior en una columna y separador
+   izquierdo desde 48rem (sections.css:1258-1274 y 1571-1578). */
+.rw-site-footer__nav,
+.rw-site-footer__closing {
+  display: grid;
+  gap: var(--wp--custom--rw--space--4, 1rem);
+  padding-block-start: var(--wp--custom--rw--space--8, 2rem);
+  border-block-start: var(--wp--custom--rw--border--thin, 1px) solid var(--wp--preset--color--border-soft);
+}
+
+.rw-site-footer .rw-site-footer__nav-title {
+  margin: 0;
+  color: var(--wp--preset--color--text);
+  font-family: var(--wp--custom--rw--font--title);
+  font-size: var(--wp--custom--rw--text--lg, 1.125rem);
+  line-height: var(--wp--custom--rw--leading--heading, 1.2);
+}
+
+/* El h2 del cierre conserva el 800 y el tracking -0,025em del heading medido
+   (base.css:32-33), por encima del h2 global de theme.json. */
+.rw-site-footer .rw-site-footer__closing h2 {
+  margin: 0;
+  color: var(--wp--preset--color--text);
+  font-family: var(--wp--custom--rw--font--title);
+  font-size: var(--wp--custom--rw--text--xl, 1.25rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: var(--wp--custom--rw--leading--heading, 1.2);
+  text-wrap: balance;
+}
+
+.rw-site-footer .rw-site-footer__closing p {
+  color: var(--wp--preset--color--text-muted);
+}
+
+/* Logotipo: el bloque de core imprime .custom-logo-link/.custom-logo dentro de
+   .wp-block-site-logo. La caja medida del pie es fija (12rem de ancho, 2,5rem
+   de alto máximo), no el clamp del header; el enlace mide 40 de alto. */
+.rw-site-footer .wp-block-site-logo {
+  line-height: 0;
+}
+
+.rw-site-footer .wp-block-site-logo .custom-logo-link {
+  display: inline-flex;
+  min-block-size: 2.5rem;
+  align-items: center;
+  border-radius: var(--wp--custom--rw--radius--sm, 0.25rem);
+}
+
+.rw-site-footer .wp-block-site-logo .custom-logo {
+  inline-size: 12rem;
+  block-size: auto;
+  max-block-size: 2.5rem;
+  object-fit: contain;
+}
+
+/* La navegación de core imprime su layout flex después de esta hoja: el <nav>
+   servido se fuerza a bloque (una sola clase del bloque no gana) y la lista se
+   reancla a .wp-block-navigation__container, igual que en la cabecera. */
+.rw-site-footer .rw-site-footer__nav nav.wp-block-navigation {
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+
+.rw-site-footer .rw-site-footer__nav .wp-block-navigation__container,
+.rw-site-footer .rw-site-footer__nav ul {
+  display: grid;
+  /* `normal` (usado 0) es lo que computa el estático, que no declara gap; el
+     valor explícito además desplaza el blockGap que core imprime después. */
+  gap: normal;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Core sirve cada ítem como flex y el enlace computa "flex" (la corrida real
+   devolvía flex); el estático mide inline-flex, así que el ítem vuelve a
+   bloque y la caja de línea queda igual que la del estático. */
+.rw-site-footer .rw-site-footer__nav ul li.wp-block-navigation-item {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+/* Enlaces del pie: 14/500, 44 de alto y flecha «→» medida, con el corrimiento
+   de 2px al pasar o al enfocar (sections.css:1324-1345). */
+.rw-site-footer .rw-site-footer__nav .wp-block-navigation-item__content.wp-block-navigation-item__content {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  color: var(--wp--preset--color--text-muted);
+  font-size: var(--wp--custom--rw--text--sm, 0.875rem);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.rw-site-footer .rw-site-footer__nav a.wp-block-navigation-item__content.wp-block-navigation-item__content::after {
+  content: "→";
+  margin-inline-start: var(--wp--custom--rw--space--2, 0.5rem);
+  color: var(--wp--preset--color--action);
+  font-size: 0.9em;
+  line-height: 1;
+  transition: transform var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--standard, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+.rw-site-footer .rw-site-footer__nav a.wp-block-navigation-item__content.wp-block-navigation-item__content:hover::after,
+.rw-site-footer .rw-site-footer__nav a.wp-block-navigation-item__content.wp-block-navigation-item__content:focus-visible::after {
+  transform: translateX(2px);
+}
+
+.rw-site-footer .rw-site-footer__nav .wp-block-navigation-item__content.wp-block-navigation-item__content:active {
+  color: var(--wp--preset--color--action-hover);
+}
+
+/* G12/G18 — el botón que reemplaza al <summary> del estático: sin chrome del
+   navegador, 44 de alto y la flecha medida girada 90 cerrada / 270 abierta.
+   El chevron de core se oculta; la apertura se lee solo de aria-expanded. */
+.rw-site-footer .rw-site-footer__nav .wp-block-navigation-submenu__toggle {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  margin-inline-start: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wp--preset--color--text-muted);
+  cursor: pointer;
+}
+
+.rw-site-footer .rw-site-footer__nav .wp-block-navigation-submenu__toggle svg,
+.rw-site-footer .rw-site-footer__nav .wp-block-navigation-submenu__toggle .wp-block-navigation__submenu-icon,
+.rw-site-footer .rw-site-footer__nav .wp-block-navigation-submenu__toggle + .wp-block-navigation__submenu-icon {
+  display: none;
+}
+
+.rw-site-footer .rw-site-footer__nav .wp-block-navigation-submenu__toggle::after {
+  content: "→" / "";
+  margin-inline-start: var(--wp--custom--rw--space--2, 0.5rem);
+  color: var(--wp--preset--color--action);
+  font-size: 0.9em;
+  line-height: 1;
+  transform: rotate(90deg);
+  transition: transform var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--standard, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+.rw-site-footer .rw-site-footer__nav .wp-block-navigation-submenu__toggle[aria-expanded="true"]::after {
+  transform: rotate(270deg);
+}
+
+/* Estado cerrado por omisión (el override obligatorio del estático: la lista
+   no depende del estilo del navegador ni de las reglas globales de listas). */
+.rw-site-footer .wp-block-navigation .wp-block-navigation-submenu > .wp-block-navigation__submenu-container,
+.rw-site-footer .wp-block-navigation .wp-block-navigation-submenu > ul,
+.rw-site-footer .wp-block-navigation .wp-block-navigation-item.has-child > .wp-block-navigation__submenu-container,
+.rw-site-footer .wp-block-navigation .wp-block-navigation-item.has-child > ul {
+  display: none;
+}
+
+/* Abierto según el aria-expanded del botón. La lista queda debajo de la fila
+   y suma los 140px medidos (8px de margen + tres enlaces de 44). */
+.rw-site-footer .wp-block-navigation .wp-block-navigation-submenu > .wp-block-navigation-submenu__toggle[aria-expanded="true"] ~ ul,
+.rw-site-footer .wp-block-navigation .wp-block-navigation-item.has-child > .wp-block-navigation-submenu__toggle[aria-expanded="true"] ~ ul {
+  display: grid;
+  gap: normal;
+  inline-size: auto;
+  min-inline-size: 0;
+  margin-block-start: var(--wp--custom--rw--space--2, 0.5rem);
+  margin-inline: 0;
+  padding: 0;
+  padding-inline-start: var(--wp--custom--rw--space--4, 1rem);
+  position: static;
+  inset: auto;
+  z-index: auto;
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  border: 0;
+  border-inline-start: var(--wp--custom--rw--border--thin, 1px) solid var(--wp--preset--color--border-soft);
+  background: transparent;
+  box-shadow: none;
+  list-style: none;
+}
+
+/* Submenú abierto: la caja del ítem se fija igual a la del estático. Core
+   7.1.5 trae en wp-includes/blocks/navigation/style.min.css (verificado en la
+   página servida):
+   `.wp-block-navigation .has-child .wp-block-navigation__submenu-container>
+   .wp-block-navigation-item>.wp-block-navigation-item__content{display:flex;
+   flex-grow:1;padding:.5em 1em}` — especificidad 0,5,0, con 7px 14px computados
+   a 14px. Un empate o menos pierde porque el estilo de bloques se imprime
+   después del tema; por eso el pin repite la misma ruta con la clase del
+   contenido duplicada (0,6,0) y la del ítem triplicada (0,6,0), y clava
+   padding 0, 44 de alto, 14/1,65, inline-flex y sin salto de flecha. Sin esto
+   cada fila envuelta crecía 14px (164,4 y 203,7 medidos contra 134,2/138,6). */
+.rw-site-footer .rw-site-footer__nav .wp-block-navigation__submenu-container .wp-block-navigation-item.wp-block-navigation-item.wp-block-navigation-item {
+  padding: 0;
+  margin: 0;
+  block-size: auto;
+  min-block-size: 2.75rem;
+  font-size: var(--wp--custom--rw--text--sm, 0.875rem);
+  line-height: var(--wp--custom--rw--leading--body, 1.65);
+}
+
+.rw-site-footer .rw-site-footer__nav .wp-block-navigation__submenu-container .wp-block-navigation-item > .wp-block-navigation-item__content.wp-block-navigation-item__content {
+  display: inline-flex;
+  padding: 0;
+  margin: 0;
+  flex-grow: 0;
+  flex-wrap: nowrap;
+  gap: 0;
+  block-size: auto;
+  min-block-size: 2.75rem;
+  font-size: var(--wp--custom--rw--text--sm, 0.875rem);
+  line-height: var(--wp--custom--rw--leading--body, 1.65);
+}
+
+.rw-site-footer .rw-site-footer__nav .wp-block-navigation__submenu-container .wp-block-navigation-item > .wp-block-navigation-item__content > .wp-block-navigation-item__label {
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
+  line-height: inherit;
+}
+
+/* Botón de cierre: port de components.css:18-38 (mismo alto de 44, radio y
+   tipografía que el estático). */
+.rw-site-footer .rw-button {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wp--custom--rw--space--2, 0.5rem);
+  padding: 0.7rem 1.25rem;
+  border: var(--wp--custom--rw--border--thin, 1px) solid transparent;
+  border-radius: var(--wp--custom--rw--radius--md, 0.5rem);
+  font-size: var(--wp--custom--rw--text--base, 1rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  /* S4: the static button motion (motion.css:55-61): the four properties run
+     on the fast token so the CTA hover and press stop snapping. */
+  transition:
+    background-color var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--standard, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--standard, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--standard, cubic-bezier(0.4, 0, 0.2, 1)),
+    transform var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+/* S4: the press is a 1px drop with no shadow, never on a disabled control
+   (motion.css:63-66). */
+.rw-site-footer .rw-button:active:not(:disabled, [aria-disabled="true"]) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* S4: a CTA that cannot be pressed dims to .55 (components.css:50-52). */
+.rw-site-footer .rw-button:disabled,
+.rw-site-footer .rw-button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rw-site-footer .rw-button--primary {
+  background: var(--wp--preset--color--action);
+  color: var(--wp--preset--color--on-action);
+  box-shadow: var(--wp--custom--rw--shadow--sm, 0 1px 2px rgb(0 0 0 / 18%));
+}
+
+/* Línea legal: 12px, separador de tarjeta y enlaces que heredan el color. */
+.rw-site-footer__bottom {
+  display: grid;
+  gap: var(--wp--custom--rw--space--4, 1rem);
+  padding-block-start: var(--wp--custom--rw--space--6, 1.5rem);
+  border-block-start: var(--wp--custom--rw--border--thin, 1px) solid var(--wp--preset--color--border-card);
+  color: var(--wp--preset--color--text-subtle);
+  font-size: var(--wp--custom--rw--text--xs, 0.75rem);
+}
+
+.rw-site-footer .rw-site-footer__legal-link {
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.rw-site-footer .rw-site-footer__legal-link:hover,
+.rw-site-footer .rw-site-footer__legal-link:focus-visible {
+  color: var(--wp--preset--color--action);
+  text-decoration: underline;
+}
+
+.rw-site-footer a:focus-visible,
+.rw-site-footer .wp-block-navigation-submenu__toggle:focus-visible {
+  outline: 2px solid var(--wp--preset--color--focus);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rw-site-footer .rw-site-footer__nav .wp-block-navigation-item__content.wp-block-navigation-item__content:hover {
+    color: var(--wp--preset--color--action);
+    text-decoration: underline;
+  }
+
+  .rw-site-footer .rw-button--primary:hover {
+    background: var(--wp--preset--color--action-hover);
+    box-shadow: var(--wp--custom--rw--shadow--action, 0 8px 20px rgb(0 0 0 / 22%));
+    transform: translateY(-1px);
+  }
+}
+
+/* Debajo de 480px el CTA ocupa todo el ancho (sections.css:1405-1407). */
+@media (max-width: 29.999rem) {
+  .rw-site-footer__closing .rw-button {
+    inline-size: 100%;
+  }
+}
+
+/* Dos columnas de 48rem a 63.99rem: la marca y el nav arriba, el cierre abajo a
+   la izquierda (auto-placement medido: 610.9 de alto en la home). */
+@media (min-width: 48rem) {
+  .rw-site-footer__grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: var(--wp--custom--rw--space--12, 3rem);
+    align-items: start;
+  }
+
+  .rw-site-footer__nav,
+  .rw-site-footer__closing {
+    padding-block-start: 0;
+    padding-inline-start: var(--wp--custom--rw--space--8, 2rem);
+    border-block-start: 0;
+    border-inline-start: var(--wp--custom--rw--border--thin, 1px) solid var(--wp--preset--color--border-soft);
+  }
+
+  .rw-site-footer__bottom {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+/* Tres columnas desde 64rem: 1.2/0.7/0.9 con 48 de separación (439.4 medido). */
+@media (min-width: 64rem) {
+  .rw-site-footer__grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.7fr) minmax(0, 0.9fr);
+    gap: var(--wp--custom--rw--space--12, 3rem);
+  }
+
+  .rw-site-footer__nav,
+  .rw-site-footer__closing {
+    padding-inline-start: var(--wp--custom--rw--space--8, 2rem);
+  }
+}
+
+/* S4: with reduced motion the CTA changes state without animating
+   (motion.css:398-412). */
+@media (prefers-reduced-motion: reduce) {
+  .rw-site-footer .rw-button {
+    transition: none;
+  }
+}
