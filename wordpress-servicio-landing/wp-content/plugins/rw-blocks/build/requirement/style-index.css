@@ -1,0 +1,1 @@
+.rw-requirement{color:var(--wp--preset--color--text-muted);display:grid;font-size:var(--wp--custom--rw--text--base,1rem);gap:var(--wp--custom--rw--space--3,.75rem);grid-template-columns:1.5rem minmax(0,1fr)}.rw-requirement:before{color:var(--wp--preset--color--accent);content:"\00b7";font-family:var(--wp--custom--rw--font--mono,monospace)}.rw-requirement__text{min-inline-size:0}
