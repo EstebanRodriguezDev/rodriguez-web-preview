@@ -1,0 +1,107 @@
+/*
+ * Migas de pan (Fase 7, T3): port del bloque de migas de las fichas del
+ * estático con los tokens de theme.json.
+ *
+ * Origen medido: landing-page.css:1-42 y 382-386 del estático (la hoja que las
+ * tres fichas cargan al final; copia en scratch/t2/landing-page.css). El §3,
+ * el §8 y el §9.6-9.7 del preaudit son el contrato: mono 12 px, tracking
+ * 0.1em, caja de 68 px (padding 20/24), separador «/» y colores por token.
+ * La copia de referencia de T1 (scratch/fase7-t1-reference/css) no incluye el
+ * bloque de migas: vive en la hoja de las fichas, no en sections.css.
+ *
+ * Cascada: functions.php encola esta hoja en init:30 con dependencia de
+ * rw-footer, así que el orden servido es reset -> cabecera -> pie -> migas ->
+ * bloques. El .rw-container llega de header.css (puerto de layout.css) y no se
+ * vuelve a declarar acá; el reset de style.css ya deja el <ol> sin margen ni
+ * relleno y con box-sizing: border-box.
+ *
+ * DOM: la parte emite el nav medido dentro de main, como su primer contenido,
+ * en las tres fichas y en ninguna otra página (lo decide el filtro de tema).
+ * El enlace «Inicio» y la etiqueta actual llevan centinelas que resuelve
+ * functions.php: una parte no ejecuta PHP.
+ */
+
+/* Caja medida: 20 px arriba + 24 abajo + una fila de 24 px = 68 px de alto. */
+.rw-lp-crumbs {
+  padding-block: var(--wp--custom--rw--space--5, 1.25rem) var(--wp--custom--rw--space--6, 1.5rem);
+}
+
+/* Fila de datos en mono, en mayúsculas y con el tracking medido. */
+.rw-lp-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wp--custom--rw--space--2, 0.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--wp--preset--color--text-subtle);
+  font-family: var(--wp--custom--rw--font--mono);
+  font-size: var(--wp--custom--rw--text--xs, 0.75rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Los marcadores del navegador no existen en el estático medido. */
+.rw-lp-crumbs li {
+  list-style: none;
+}
+
+/* Separador «/» entre ítems: nunca antes de «Inicio». */
+.rw-lp-crumbs li + li::before {
+  content: "/";
+  margin-inline-end: var(--wp--custom--rw--space--2, 0.5rem);
+  color: var(--wp--preset--color--border-control);
+}
+
+/* «Inicio»: 24 px de caja, subrayado como borde transparente (base.css del
+   estático) y color cream-500. */
+.rw-lp-crumbs a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.5rem;
+  border-block-end: var(--wp--custom--rw--border--thin, 1px) solid transparent;
+  color: var(--wp--preset--color--text-muted);
+  text-decoration: none;
+}
+
+/* S12: 44px touch area over the 24px drawing without moving it. The absolute
+   box is anchored to the 23px padding box (the link has a 1px bottom border),
+   so the bottom extends 1px through that border: 23 + 20 above + 1 below = 44.
+   The top stays at -20px because -21px would start 1px above the nav top edge
+   (y=72 against nav y=73), overlapping the sticky header; the area stays inside
+   the measured 68px box and never enters a wrapped second line. */
+.rw-lp-crumbs a::after {
+  position: absolute;
+  inset-block-start: calc(var(--wp--custom--rw--space--5, 1.25rem) * -1);
+  inset-block-end: -1px;
+  inset-inline: 0;
+  content: "";
+}
+
+/* Foco visible global del estático (base.css:76-79), acotado a las migas. */
+.rw-lp-crumbs a:focus-visible {
+  outline: 2px solid var(--wp--preset--color--focus);
+  outline-offset: 3px;
+}
+
+/* El hover solo existe con puntero fino, como en el estático. */
+@media (hover: hover) and (pointer: fine) {
+  .rw-lp-crumbs a:hover {
+    border-block-end-color: var(--wp--preset--color--action);
+  }
+}
+
+/* Hasta 480 px: las migas ceden altura al hero. La caja queda en 44 px
+   (8 + 24 + 12) y el área táctil de «Inicio» llena esa misma caja: 23 px de
+   padding box + 8 arriba + 12 abajo + 1 px que atraviesa el borde inferior. */
+@media (max-width: 30rem) {
+  .rw-lp-crumbs {
+    padding-block: var(--wp--custom--rw--space--2, 0.5rem) var(--wp--custom--rw--space--3, 0.75rem);
+  }
+
+  .rw-lp-crumbs a::after {
+    inset-block-start: calc(var(--wp--custom--rw--space--2, 0.5rem) * -1);
+    inset-block-end: calc(var(--wp--custom--rw--space--3, 0.75rem) * -1 - 1px);
+  }
+}
