@@ -105,3 +105,15 @@
     inset-block-end: calc(var(--wp--custom--rw--space--3, 0.75rem) * -1 - 1px);
   }
 }
+
+/* Hasta 340 px: «INICIO / DESARROLLO WORDPRESS AVANZADO» mide 296 px a 12 px
+   con tracking 0.1em y no entra en los 272 px útiles de 320. Baja a 11 px
+   (0.6875rem) y tracking 0.08em para quedar en una línea (~261 px) sin tocar
+   el texto. Solo cambia la tipografía: los paddings y el área táctil de 44 px
+   siguen viniendo del bloque <=30rem. */
+@media (max-width: 21.25rem) {
+  .rw-lp-crumbs ol {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+  }
+}
