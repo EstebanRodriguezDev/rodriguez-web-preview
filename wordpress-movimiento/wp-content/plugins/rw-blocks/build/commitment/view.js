@@ -1,0 +1,1 @@
+!function(){"use strict";const e=()=>{const e=Array.from(document.querySelectorAll(".rw-commitments")),t=window.matchMedia("(min-width: 48rem)"),n=()=>{e.forEach(e=>{e.querySelectorAll("details").forEach(e=>{e.open=t.matches})})};n(),t.addEventListener("change",n)};"loading"!==document.readyState?e():document.addEventListener("DOMContentLoaded",e,{once:!0})}();
