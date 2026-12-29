@@ -1,0 +1,151 @@
+/*
+ * Movimiento compartido del tema (S0, S1): tokens, respuesta al toque y
+ * foco/estados de los enlaces y botones de la cabecera, el pie y la portada.
+ *
+ * functions.php encola esta hoja en wp_enqueue_scripts:20, después de que el
+ * render de los bloques encoló sus estilos, así que la cascada servida termina
+ * acá (reset -> cabecera -> pie -> migas -> volver arriba -> bloques -> motion).
+ * Por eso las reglas que pisan una transición de bloque o de cabecera repiten
+ * la lista completa de propiedades ya declaradas: agregar transform nunca
+ * descarta background-color, border-color ni color.
+ *
+ * S0: la curva es el token existente ease.out; los tokens nuevos se consumen
+ * siempre con su fallback. Solo se animan transform, opacidad y color (incluye
+ * background-color y border-color). Sin JavaScript no hay nada oculto: esta
+ * hoja no esconde contenido y todo estado de :active sigue funcionando con
+ * movimiento reducido, donde se apagan solo las transiciones.
+ */
+
+a,
+button,
+summary {
+  touch-action: manipulation;
+}
+
+/*
+ * La duración de transform arranca en el token base (220 ms) y el estado
+ * :active la baja al token de presión (90 ms). Al soltar, el navegador vuelve
+ * a leer 220 ms, así la salida también usa el token existente. El custom
+ * property vive en :root para que reglas :active con distinta especificidad
+ * puedan cambiarlo sin pelear contra la regla base.
+ */
+:root {
+  --rw-press-duration: var(--wp--custom--rw--motion--duration--base, 220ms);
+}
+
+/* S1: base de los enlaces y botones; los controles con prensa propia
+   (.rw-button, hero control, capas, panel, volver arriba) quedan afuera. */
+:is(.rw-site-header, .rw-site-footer, .rw-page-content) a:not(.rw-button, .rw-service-hero__cta, .rw-contact-panel__open, .rw-back-to-top, .rw-skip-link),
+:is(.rw-site-header, .rw-site-footer, .rw-page-content) button:not(.rw-button, .rw-service-hero__cta, .rw-contact-panel__open, .rw-back-to-top, .rw-skip-link, .hero-capas-control, .hero-capas-capa),
+.rw-gallery__nav,
+.rw-browser__nav {
+  transition:
+    transform var(--rw-press-duration) var(--wp--custom--rw--motion--ease--out, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--standard, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--standard, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--standard, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+/* La cabecera ya declara background-color y color en sus enlaces; se repite
+   la lista con la misma especificidad para sumar transform sin perderlas. */
+.rw-site-header nav.wp-block-navigation .wp-block-navigation-item__content.wp-block-navigation-item__content {
+  transition:
+    transform var(--rw-press-duration) var(--wp--custom--rw--motion--ease--out, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--standard, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--standard, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--standard, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+/* S1: el enlace legal del pie es inline en el texto legal; inline-block le
+   permite bajar 1px sin cambiar el flujo, el ancho ni el alto de la caja
+   (line-height normal reproduce la caja de contenido de 16px del inline). */
+.rw-site-footer .rw-site-footer__legal-link {
+  display: inline-block;
+  line-height: normal;
+}
+
+/* S1: la prensa compartida. Noventa milisegundos para entrar, con el token
+   press y su fallback; los enlaces en texto corrido que no son inline-block o
+   inline-flex no aplican transform y quedan como están. */
+:is(.rw-site-header, .rw-site-footer, .rw-page-content) a:not(.rw-button, .rw-service-hero__cta, .rw-contact-panel__open, .rw-back-to-top, .rw-skip-link):active:not(:disabled, [aria-disabled="true"]),
+:is(.rw-site-header, .rw-site-footer, .rw-page-content) button:not(.rw-button, .rw-service-hero__cta, .rw-contact-panel__open, .rw-back-to-top, .rw-skip-link, .hero-capas-control, .hero-capas-capa):active:not(:disabled, [aria-disabled="true"]),
+.rw-gallery__nav:active:not(:disabled, [aria-disabled="true"]),
+.rw-browser__nav:active:not(:disabled, [aria-disabled="true"]) {
+  --rw-press-duration: var(--wp--custom--rw--motion--duration--press, 90ms);
+  transform: translateY(1px);
+}
+
+/* S1: el correo dentro del texto corrido ("O escribime directo a …") no se
+   mueve; el enlace conserva su estado y su área táctil. La especificidad
+   supera a la regla de prensa general. */
+.rw-page-content .rw-contact__channel .rw-text-link.rw-text-link:active:not(:disabled, [aria-disabled="true"]) {
+  transform: none;
+}
+
+/* S1: flechas de texto (→) de los enlaces de la portada. Usan 220 ms al
+   soltar y 90 ms al presionar, igual que la referencia. */
+.rw-problem-cards__closing .rw-text-link > span[aria-hidden="true"],
+.rw-services__link > span[aria-hidden="true"],
+.rw-service-card__link > span[aria-hidden="true"] {
+  transition: transform var(--wp--custom--rw--motion--duration--base, 220ms) var(--wp--custom--rw--motion--ease--out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.rw-problem-cards__closing .rw-text-link:active > span[aria-hidden="true"],
+.rw-services__link:active > span[aria-hidden="true"],
+.rw-service-card__link:active > span[aria-hidden="true"] {
+  transform: translateX(3px);
+  transition-duration: var(--wp--custom--rw--motion--duration--press, 90ms);
+}
+
+/* S1: flecha de los enlaces del pie; el hover conserva su corrimiento y la
+   prensa suma el corrimiento de 3px con el token press. */
+.rw-site-footer .rw-site-footer__nav a.wp-block-navigation-item__content.wp-block-navigation-item__content::after {
+  transition: transform var(--wp--custom--rw--motion--duration--base, 220ms) var(--wp--custom--rw--motion--ease--out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.rw-site-footer .rw-site-footer__nav a.wp-block-navigation-item__content.wp-block-navigation-item__content:active::after {
+  transform: translateX(3px);
+  transition-duration: var(--wp--custom--rw--motion--duration--press, 90ms);
+}
+
+/* S1: el resumen del FAQ pinta solo el fondo, 140 ms; cerrado va de field a
+   surface-muted, abierto de surface-muted a surface-raised, y nunca se mueve. */
+.rw-faq__summary {
+  background-color: var(--wp--preset--color--field);
+  transition: background-color var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.rw-faq[open] .rw-faq__summary {
+  background-color: var(--wp--preset--color--surface-muted);
+}
+
+.rw-faq__summary:active {
+  background-color: var(--wp--preset--color--surface-muted);
+}
+
+.rw-faq[open] .rw-faq__summary:active {
+  background-color: var(--wp--preset--color--surface-raised);
+}
+
+/* S0: con movimiento reducido no hay transiciones; los estados (:active, el
+   fondo del FAQ, las flechas movidas) siguen aplicándose. El media query se
+   reevalúa en vivo si la preferencia cambia con la página abierta. */
+@media (prefers-reduced-motion: reduce) {
+  a,
+  button,
+  summary,
+  :is(.rw-site-header, .rw-site-footer, .rw-page-content) a:not(.rw-button, .rw-service-hero__cta, .rw-contact-panel__open, .rw-back-to-top, .rw-skip-link),
+  :is(.rw-site-header, .rw-site-footer, .rw-page-content) button:not(.rw-button, .rw-service-hero__cta, .rw-contact-panel__open, .rw-back-to-top, .rw-skip-link, .hero-capas-control, .hero-capas-capa),
+  .rw-gallery__nav,
+  .rw-browser__nav,
+  .rw-site-header nav.wp-block-navigation .wp-block-navigation-item__content.wp-block-navigation-item__content,
+  .rw-problem-cards__closing .rw-text-link > span[aria-hidden="true"],
+  .rw-services__link > span[aria-hidden="true"],
+  .rw-service-card__link > span[aria-hidden="true"],
+  .rw-site-footer .rw-site-footer__nav a.wp-block-navigation-item__content.wp-block-navigation-item__content::after,
+  .rw-site-footer .rw-site-footer__nav .wp-block-navigation-submenu__toggle::after,
+  .rw-faq__summary,
+  .rw-faq {
+    transition: none;
+  }
+}

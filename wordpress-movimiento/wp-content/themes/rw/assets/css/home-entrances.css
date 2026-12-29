@@ -1,0 +1,45 @@
+/*
+ * Entradas de la portada (S0, S8, S9).
+ *
+ * Solo se encola en la portada (functions.php, is_front_page()). El servidor y
+ * esta hoja muestran todo por defecto: la única regla que esconde algo exige
+ * la clase .is-armed que agrega assets/js/home-entrances.js en el momento de
+ * observar una unidad que está debajo del viewport, y solo con movimiento
+ * permitido. Si el script falla, tarda o no existe, la clase nunca está.
+ */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .is-armed {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-armed {
+    opacity: 1 !important;
+  }
+}
+
+/* Imprimir muestra todas las unidades aunque una entrada esté armada o a
+   mitad de camino. */
+@media print {
+  .is-armed,
+  .rw-problem-cards__intro,
+  .rw-problem-cards__closing,
+  .rw-projects__header,
+  .rw-projects__title,
+  .rw-projects__intro,
+  .rw-services__header,
+  .rw-process__header,
+  .rw-about__title,
+  .rw-faq-list__header,
+  .rw-faq-list__title,
+  .rw-faq-list__intro,
+  .rw-contact__intro,
+  .rw-projects__closing,
+  .rw-projects__guide,
+  .rw-projects__cue {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
