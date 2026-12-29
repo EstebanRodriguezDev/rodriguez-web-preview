@@ -65,13 +65,16 @@
   text-decoration: none;
 }
 
-/* S12: 44px touch area over the 24px drawing without moving it. The area grows
-   upward into the nav's 20px top padding (space-5), so it stays inside the
-   measured 68px box and never enters a wrapped second line. */
+/* S12: 44px touch area over the 24px drawing without moving it. The absolute
+   box is anchored to the 23px padding box (the link has a 1px bottom border),
+   so the bottom extends 1px through that border: 23 + 20 above + 1 below = 44.
+   The top stays at -20px because -21px would start 1px above the nav top edge
+   (y=72 against nav y=73), overlapping the sticky header; the area stays inside
+   the measured 68px box and never enters a wrapped second line. */
 .rw-lp-crumbs a::after {
   position: absolute;
   inset-block-start: calc(var(--wp--custom--rw--space--5, 1.25rem) * -1);
-  inset-block-end: 0;
+  inset-block-end: -1px;
   inset-inline: 0;
   content: "";
 }
@@ -86,5 +89,31 @@
 @media (hover: hover) and (pointer: fine) {
   .rw-lp-crumbs a:hover {
     border-block-end-color: var(--wp--preset--color--action);
+  }
+}
+
+/* Hasta 480 px: las migas ceden altura al hero. La caja queda en 44 px
+   (8 + 24 + 12) y el área táctil de «Inicio» llena esa misma caja: 23 px de
+   padding box + 8 arriba + 12 abajo + 1 px que atraviesa el borde inferior. */
+@media (max-width: 30rem) {
+  .rw-lp-crumbs {
+    padding-block: var(--wp--custom--rw--space--2, 0.5rem) var(--wp--custom--rw--space--3, 0.75rem);
+  }
+
+  .rw-lp-crumbs a::after {
+    inset-block-start: calc(var(--wp--custom--rw--space--2, 0.5rem) * -1);
+    inset-block-end: calc(var(--wp--custom--rw--space--3, 0.75rem) * -1 - 1px);
+  }
+}
+
+/* Hasta 340 px: «INICIO / DESARROLLO WORDPRESS AVANZADO» mide 296 px a 12 px
+   con tracking 0.1em y no entra en los 272 px útiles de 320. Baja a 11 px
+   (0.6875rem) y tracking 0.08em para quedar en una línea (~261 px) sin tocar
+   el texto. Solo cambia la tipografía: los paddings y el área táctil de 44 px
+   siguen viniendo del bloque <=30rem. */
+@media (max-width: 21.25rem) {
+  .rw-lp-crumbs ol {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
   }
 }
