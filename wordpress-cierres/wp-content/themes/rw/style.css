@@ -1,0 +1,180 @@
+/*
+Theme Name: Rodríguez Web
+Theme URI: https://estebanrodriguez.dev/
+Author: Esteban Rodríguez
+Author URI: https://estebanrodriguez.dev/
+Description: Tema de bloque del sitio de Esteban Rodríguez. Declara la paleta semántica, las tipografías locales Chivo y Host Grotesk con sus licencias OFL y los tokens rw-* en theme.json; el diseño de las secciones del frontend llega en las fases siguientes.
+Requires at least: 7.1
+Tested up to: 7.1
+Requires PHP: 8.0
+Version: 0.1.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: rw
+Tags: full-site-editing, block-patterns, custom-colors, editor-style, translation-ready
+*/
+
+/*
+ * Los estilos globales, las variables y las fuentes se declaran en theme.json.
+ * Este archivo queda como cabecera del tema y como punto de entrada para el
+ * CSS de las fases siguientes; no declara colores fuera del sistema de diseño.
+ */
+
+/*
+ * Reservas locales con las métricas de las webfonts, portadas verbatim desde el
+ * estático (assets/css/tokens.css, L1-78). theme.json declara Chivo y Host
+ * Grotesk con font-display: swap; hasta que llega el WOFF2 el texto se pinta con
+ * Arial y, sin estas reservas, el intercambio movía el H1 33,64 px de ancho y
+ * 11 px de alto. Cada reserva usa Arial con el ancho de avance (size-adjust) y
+ * las métricas verticales de su webfont; si Arial no existe, la pila sigue con
+ * las familias de siempre.
+ */
+@font-face {
+  font-family: "Chivo Fallback";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 101.73%;
+  ascent-override: 92.4%;
+  descent-override: 24.58%;
+  line-gap-override: 0%;
+}
+
+/* El 800 del hero se ajusta al H1: 26 caracteres a 54 px con letter-spacing -0,035em. */
+@font-face {
+  font-family: "Chivo Fallback";
+  font-style: normal;
+  font-weight: 800;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 104.49%;
+  ascent-override: 89.96%;
+  descent-override: 23.93%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Host Grotesk Fallback";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 102.83%;
+  ascent-override: 98.71%;
+  descent-override: 30.63%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Host Grotesk Fallback";
+  font-style: normal;
+  font-weight: 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 102.95%;
+  ascent-override: 98.6%;
+  descent-override: 30.6%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Host Grotesk Fallback";
+  font-style: normal;
+  font-weight: 600;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 94.89%;
+  ascent-override: 106.97%;
+  descent-override: 33.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Host Grotesk Fallback";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 93.3%;
+  ascent-override: 108.79%;
+  descent-override: 33.76%;
+  line-gap-override: 0%;
+}
+
+/*
+ * Reset global portado verbatim desde el sitio estático
+ * (assets/css/reset.css, servido en http://127.0.0.1:8080/assets/css/reset.css).
+ * El estático lo carga antes que base/components/sections; el tema lo encola
+ * antes de los estilos de bloque desde functions.php para que la cascada
+ * coincida. Sin él WordPress calcula box-sizing: content-box en todos los
+ * bloques y las alturas con padding (por ejemplo los CTA del hero) crecen.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+body {
+  min-block-size: 100vh;
+}
+
+ul,
+ol {
+  padding: 0;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+summary {
+  cursor: pointer;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/*
+ * S8 — global focus ring, ported verbatim from base.css:76-79: every focusable
+ * element keeps the 2px ring of the focus colour 3px away from its box. The
+ * block sheets that need a different ring (the field control replaces it with a
+ * box-shadow) override it with a more specific selector.
+ */
+:focus-visible {
+  outline: 2px solid var(--wp--preset--color--focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

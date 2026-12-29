@@ -1,0 +1,101 @@
+/*
+ * «Volver arriba» (Fase 7, T4): port del píldora medido del estático con los
+ * tokens de theme.json.
+ *
+ * Origen medido: scratch/fase7-t1-reference/css/motion.css:201-236 (píldora,
+ * estado oculto, anillo de foco y movimiento reducido) y utilities.css:13-18
+ * (.rw-icon, 20 px). El §7 del preaudit fija los destinos por contexto y el
+ * ancla de la home; el orden de la hoja es el de la cascada servida
+ * (reset -> cabecera -> pie -> migas -> volver arriba -> bloques).
+ *
+ * Mejora progresiva: SIN JavaScript el enlace queda visible y usable (es el
+ * estado base del estático: `opacity: 1`, sin `visibility`), y recién el módulo
+ * lo oculta mientras el hero siga en pantalla. La única regla que lo esconde
+ * exige las dos marcas que escribe assets/js/back-to-top.js
+ * ([data-rw-enhanced="true"][data-rw-visible="false"]), así que sin script se
+ * imprime siempre el estado medido visible.
+ *
+ * No toca la geometría del pie: la píldora es `position: fixed`, sale del flujo
+ * y no declara nada sobre las zonas del pie (la sonda de paridad vuelve a medir
+ * la caja del pie contra el estático).
+ */
+
+.rw-back-to-top {
+  position: fixed;
+  z-index: var(--wp--custom--rw--z--header, 50);
+  inset-block-end: max(var(--wp--custom--rw--space--4, 1rem), env(safe-area-inset-bottom));
+  inset-inline-end: clamp(var(--wp--custom--rw--space--4, 1rem), 3vw, 1.75rem);
+  display: inline-flex;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: var(--wp--custom--rw--border--thin, 1px) solid var(--wp--preset--color--border-control);
+  border-radius: var(--wp--custom--rw--radius--pill, 999px);
+  background: var(--wp--preset--color--surface-muted);
+  box-shadow: var(--wp--custom--rw--shadow--sm, 0 1px 2px rgb(0 0 0 / 18%));
+  color: var(--wp--preset--color--accent);
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--out, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--wp--custom--rw--motion--duration--fast, 140ms) var(--wp--custom--rw--motion--ease--out, cubic-bezier(0.22, 1, 0.36, 1)),
+    visibility 0s linear 0s;
+}
+
+/* El chevron medido mira hacia arriba y mide 20 px dentro de la píldora. */
+.rw-back-to-top .rw-icon {
+  display: block;
+  flex: 0 0 auto;
+  inline-size: var(--wp--custom--rw--text--xl, 1.25rem);
+  block-size: var(--wp--custom--rw--text--xl, 1.25rem);
+  transform: rotate(180deg);
+}
+
+/* Estado oculto: solo después de que el módulo confirme que el hero salió de
+   pantalla. El visibility se retrasa 140 ms para no parpadear al scrollear. */
+.rw-back-to-top[data-rw-enhanced="true"][data-rw-visible="false"] {
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition-delay: 0s, 0s, var(--wp--custom--rw--motion--duration--fast, 140ms);
+}
+
+/* Anillo medido de 3 px en action. La clase va duplicada a propósito: el pie
+   declara `a:focus-visible` con 2 px y una especificidad mayor, y la píldora
+   conserva el anillo del estático. */
+.rw-back-to-top.rw-back-to-top:focus-visible {
+  outline: 3px solid var(--wp--preset--color--action);
+  outline-offset: 3px;
+}
+
+/*
+ * Abajo de 48rem la píldora deja de tapar la lectura: una vez pasado el hero,
+ * el módulo la esconde mientras el visitante baja (data-rw-scroll="down").
+ * El ocultamiento es solo visual (opacidad y pointer-events, sin
+ * `visibility: hidden`) para que el enlace siga en el orden de tabulación y
+ * el foco de teclado la devuelva con su anillo medido. Sin JavaScript las
+ * marcas no existen y el enlace conserva el estado visible de siempre.
+ */
+@media (width < 48rem) {
+  .rw-back-to-top[data-rw-enhanced="true"][data-rw-scroll="down"] {
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(6px);
+    transition-delay: 0s, 0s, var(--wp--custom--rw--motion--duration--fast, 140ms);
+  }
+
+  .rw-back-to-top[data-rw-enhanced="true"][data-rw-scroll="down"]:focus-visible {
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s, 0s, 0s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-back-to-top {
+    transition: none;
+  }
+}
