@@ -43,6 +43,13 @@
     visibility 0s linear 0s;
 }
 
+/* Con el módulo activo el anillo es el borde de la píldora: se quita el borde
+   propio para que no se vean dos círculos con una separación en medio. Sin
+   JavaScript la marca no existe y el borde medido sigue ahí. */
+.rw-back-to-top[data-rw-enhanced="true"] {
+  border-width: 0;
+}
+
 /* El chevron medido mira hacia arriba y mide 20 px dentro de la píldora. */
 .rw-back-to-top .rw-icon {
   position: relative;
@@ -54,23 +61,33 @@
   transform: rotate(180deg);
 }
 
-/* S12: anillo de lectura de 52 px con 2 px de trazo, centrado en la píldora
-   de 44 px. Vive dentro del enlace, es decorativo y nunca intercepta el
-   puntero, así que no tapa contenido ni otros botones. */
+/* S12: anillo de lectura de 2 px de trazo sobre el borde de la píldora de
+   44 px: ocupa la misma caja, así que se lee como un solo círculo, sin
+   separación y sin nada afuera de los 44 px (el borde exterior del trazo cae
+   justo en los 44 px). Vive dentro del enlace, es decorativo y nunca intercepta
+   el puntero, así que no tapa contenido ni otros botones. */
 .rw-back-to-top .rw-back-to-top__ring {
   position: absolute;
-  inset: -4px;
-  inline-size: 3.25rem;
-  block-size: 3.25rem;
+  inset: 0;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
   max-inline-size: none;
   overflow: visible;
   transform: rotate(-90deg);
   pointer-events: none;
 }
 
+/* El SVG conserva el viewBox de 52 del módulo y se dibuja en 44 px: el radio y
+   el trazo se corrigen en unidades de usuario (21 * 52 / 44 y 2 * 52 / 44), así
+   que el trazo mide 2 px reales, su centro cae en el borde de la píldora
+   (21 + 1 px = 22 px = radio de 44 px) y los dashes se miden en las mismas
+   unidades que el arco. Sin `vector-effect: non-scaling-stroke`: Chrome mide
+   ahí los dashes en píxeles de pantalla y el arco crecía 52/44 (59 % pintado al
+   50 % de la página). */
 .rw-back-to-top .rw-back-to-top__ring circle {
   fill: none;
-  stroke-width: 2;
+  r: calc(21px * 52 / 44);
+  stroke-width: calc(2px * 52 / 44);
 }
 
 .rw-back-to-top .rw-back-to-top__ring-track {
@@ -82,6 +99,18 @@
   stroke-linecap: round;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
+}
+
+/* En colores forzados el anillo puede no pintarse: vuelve el borde medido y el
+   anillo se corre 1 px para seguir cubriendo el mismo borde exterior. */
+@media (forced-colors: active) {
+  .rw-back-to-top[data-rw-enhanced="true"] {
+    border: var(--wp--custom--rw--border--thin, 1px) solid var(--wp--preset--color--border-control);
+  }
+
+  .rw-back-to-top .rw-back-to-top__ring {
+    inset: -1px;
+  }
 }
 
 /* Ruta principal: animación ligada al scroll del documento cuando el navegador
